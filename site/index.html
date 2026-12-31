@@ -995,7 +995,12 @@ html.rot{overflow:hidden;background:#0b1012;touch-action:none}
 html.rot body{position:fixed;left:0;top:0;margin:0;width:var(--rw);height:var(--rh);transform-origin:0 0;transform:translateX(var(--rh)) rotate(90deg);padding:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}
 #tourne{position:absolute;left:50%;top:50%;z-index:99;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:12px;background:#0b1012ee;border:2px solid var(--or);color:#fff;font:700 19px/1.2 "Alegreya Sans",sans-serif;pointer-events:none;white-space:nowrap;animation:tvu 3.6s forwards}
 #tourne i{width:22px;height:38px;border:3px solid #ffd77a;border-radius:6px;animation:tphone 1.5s ease-in-out 2}@keyframes tphone{0%,20%{transform:rotate(90deg)}70%,to{transform:rotate(0)}}@keyframes tvu{0%{opacity:0}10%,82%{opacity:1}to{opacity:0;visibility:hidden}}
-</style><script>
+/* Mode test : repère persistant et sortie explicite, sans couvrir les contrôles. */
+    .qa-mode{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:32px;padding:4px 10px;border:1px solid #e1b76a;border-radius:4px;background:#30251e;color:#ffe9b6;font:700 14px/1.1 "Alegreya Sans",sans-serif;text-decoration:none;white-space:nowrap;pointer-events:auto}
+    .qa-mode:hover{background:#59402a;color:#fff4d8}
+    .qa-mode:focus-visible{outline:2px solid #ffdc8c;outline-offset:2px}
+    @media(max-width:900px){.qa-mode{font-size:12px;padding:3px 6px;min-height:28px}}
+    </style><script>
 (()=>{const E=document.documentElement,mm=window.matchMedia.bind(window),acc=(o,k)=>{while(o&&!Object.getOwnPropertyDescriptor(o,k))o=Object.getPrototypeOf(o);return Object.getOwnPropertyDescriptor(o,k)},IW=acc(window,'innerWidth').get,IH=acc(window,'innerHeight').get,iw=()=>IW.call(window),ih=()=>IH.call(window);
 let rot=false,VW=0,VH=0;const doigt=mm('(pointer:coarse)'),RG=[],MQ=[];
 const num=s=>{const m=s.split('/');return m[1]?m[0]/m[1]:parseFloat(s)};
@@ -1973,9 +1978,11 @@ function drawFx(f){const u=f.a/f.l,x=f.x,y=f.yy-f.z-28;c.save();c.globalAlpha=1-
 
 const NODES={"1-1":[190,345],"1-2":[310,240],"1-3":[430,440],"1-4":[535,640],"1-5":[640,520],"2-1":[910,555],"2-2":[1030,660],"2-3":[1150,460],"2-4":[1255,260],"2-5":[1360,380],"3-1":[1630,345],"3-2":[1750,240],"3-3":[1870,440],"3-4":[1975,640],"3-5":[2080,520],"4-1":[2350,555],"4-2":[2470,660],"4-3":[2590,460],"4-4":[2695,260],"4-5":[2800,380],"5-1":[3070,345],"5-2":[3190,240],"5-3":[3310,440],"5-4":[3415,640],"5-5":[3520,520]};
 /* ---------- Réglages ---------- */
-const OPT={mus:.6,sfx:.8,shake:.7,flash:1,gros:0,pixel:1};
-try{Object.assign(OPT,JSON.parse(localStorage.getItem('derniere-secte-reglages')||'{}'))}catch(_){}
-function setOpt(k,v){if(k)OPT[k]=v;document.body.classList.toggle('gros',!!OPT.gros);if(AU){AU.mus.gain.value=OPT.mus**2*2.3;AU.sfx.gain.value=OPT.sfx**2*1.3}if(k)try{localStorage.setItem('derniere-secte-reglages',JSON.stringify(OPT))}catch(_){}}
+const QA_MODE=new URLSearchParams(location.search).get('qa')==='1',qaKey=k=>QA_MODE?k+'-qa':k;
+    const QA_LINK='<a class="qa-mode" href="?" title="Progression de test distincte de ta sauvegarde normale" aria-label="Mode test, quitter et retrouver la partie normale">Mode test · Quitter</a>';
+    const OPT={mus:.6,sfx:.8,shake:.7,flash:1,gros:0,pixel:1};
+try{Object.assign(OPT,JSON.parse(localStorage.getItem(qaKey('derniere-secte-reglages'))||'{}'))}catch(_){}
+function setOpt(k,v){if(k)OPT[k]=v;document.body.classList.toggle('gros',!!OPT.gros);if(AU){AU.mus.gain.value=OPT.mus**2*2.3;AU.sfx.gain.value=OPT.sfx**2*1.3}if(k)try{localStorage.setItem(qaKey('derniere-secte-reglages'),JSON.stringify(OPT))}catch(_){}}
 /* ---------- Son ----------
    Tout est synthétisé : corde pincée (Karplus-Strong), tambour, gong, souffle. Deux groupes réglables, musique et effets,
    puis un compresseur. Les gros coups baissent un instant la musique pour rester lisibles. */
@@ -2111,11 +2118,11 @@ const WC={};function waveAt(w){const k=cur.id+cur.m+cur.mods+w;if(WC[k])return W
 /* ---------- Sauvegarde ----------
    Dans le navigateur, et dans la base privée de la page quand elle existe. La plus avancée des deux gagne. */
 const NEW=()=>({v:1,t:0,jade:0,xp:0,lv:{},mer:{},ma:{},vu:{},tot:{},ach:{},day:null,tour:{},se:{},team:['paume','epee','arc','ruban'],news:{},intro:0,fem:1});
-let S=NEW(),base=null,saveT=0,isNew=true;const KEY='derniere-secte';
+let S=NEW(),base=null,saveT=0,isNew=true;const KEY=qaKey('derniere-secte');
 const adopt=o=>{if(o&&o.v==1&&(o.t||0)>=(S.t||0)&&o.lv){S={...NEW(),...o};isNew=false;if(!o.fem){S.news={...S.news,ruban:1};if(S.team.length<6&&!S.team.includes('ruban'))S.team=[...S.team,'ruban']}return true}};
-function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}clearTimeout(saveT);if(base)saveT=setTimeout(()=>base.set({s:JSON.stringify(S),t:S.t}).catch(()=>{}),900)}
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}clearTimeout(saveT);if(!QA_MODE&&base)saveT=setTimeout(()=>base.set({s:JSON.stringify(S),t:S.t}).catch(()=>{}),900)}
 try{adopt(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(_){}
-async function cloud(){try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.doc(`data/users/${id}/sauvegarde`),sn=await ref.get();if(sn.exists){const d=sn.data();if(d.t>(S.t||0)&&adopt(JSON.parse(d.s)))onSave?.()}else if(sn.metadata?.fromCache)return;base=ref;if(S.t)save()}catch(_){}}
+async function cloud(){if(QA_MODE)return;try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.doc(`data/users/${id}/sauvegarde`),sn=await ref.get();if(sn.exists){const d=sn.data();if(d.t>(S.t||0)&&adopt(JSON.parse(d.s)))onSave?.()}else if(sn.metadata?.fromCache)return;base=ref;if(S.t)save()}catch(_){}}
 let onSave=null;
 
 /* ---------- Progression ---------- */
@@ -2129,7 +2136,13 @@ const MXP=[0,20,60,130,230,370,560,800,1100,1500],MP=['','La voie céleste s’o
 let loan=null;const mlv=k=>{const x=S.ma[k]||0;let l=1;while(l<10&&x>=MXP[l])l++;return l},ml=k=>loan?Math.max(loan,mlv(k)):mlv(k),mb=k=>{const l=ml(k);return 1+(l>9?.25:(l-1)*.02)},can3=(k,b)=>ml(k)>=(b=='d'?3:2);
 /* grade de la secte */
 const RANKS=['Survivant','Novice','Disciple externe','Disciple interne','Disciple d’élite','Protecteur','Ancien','Grand ancien','Maître de secte','Patriarche','Demi-immortel','Immortel'],rx=n=>Math.round(70*n**1.55),rank=()=>{let r=0;while(S.xp>=rx(r+1))r++;return r},rname=r=>RANKS[Math.min(RANKS.length-1,Math.floor(r/2))];
-/* méridiens : quatre lignes de six points, chacun demande le précédent */
+if(QA_MODE&&isNew){
+     S.lv=Object.fromEntries(IDS.map(id=>[id,[1,1,1]]));
+     S.ma=Object.fromEntries(Object.keys(D).map(k=>[k,MXP[2]]));
+     S.vu=Object.fromEntries(Object.keys(E).map(k=>[k,1]));
+     S.jade=5000;S.xp=rx(2*(RANKS.length-1));isNew=false;save()
+    }
+    /* méridiens : quatre lignes de six points, chacun demande le précédent */
 const MER={poing:{n:'Méridien du Poing',z:'拳',k:'#ff7b5c',l:[['Poing ferme','Dégâts +5 %',{dmg:.05}],['Talon de pierre','Impact +20 %',{smash:.2}],['Tueur de rois','Dégâts +15 % contre les boss',{boss:.15}],['Sang brûlant','Poison et feu +25 %',{dot:.25}],['Poing parfait','Dégâts +10 %',{dmg:.1}],['Onde du tigre','L’impact projette les voisins 2 coups plus tôt',{echo:2}]]},
  souffle:{n:'Méridien du Souffle',z:'息',k:'#6fd0ff',l:[['Souffle long','Cadence +5 %',{spd:.05}],['Œil clair','Portée +5 %',{rng:.05}],['Corps léger','Chaque coup en vol compte un peu plus',{air:.03}],['Apesanteur','Les ennemis retombent 10 % plus lentement',{plume:.1}],['Souffle parfait','Cadence +8 %',{spd:.08}],['Cœur de la Triade','Décharge aérienne de la Triade +70 %',{tri:.7}]]},
  fortune:{n:'Méridien de la Fortune',z:'财',k:'#ffd257',l:[['Bourse pleine','+20 d’argent au départ',{start:20}],['Bon marché','Disciples et évolutions 5 % moins chers',{uc:.05}],['Butin','+10 % d’argent',{silver:.1}],['Audace','Vague anticipée payée 50 % de plus',{early:.5}],['Coffre secret','+45 d’argent au départ',{start:45}],['Premier serment','Le premier disciple de la partie est gratuit',{free:1}]]},
@@ -2514,7 +2527,7 @@ addEventListener('keydown',e=>{if(!attract&&G.ph=='over'&&!SH.hidden&&e.key=='r'
 const ro=new ResizeObserver(()=>{const r=$('stage').getBoundingClientRect();W=r.width;H=r.height;taille()});ro.observe($('stage'));
 /* appareil trop lent : on baisse la finesse du rendu, puis on coupe les rayons */
 let last=0,fps=16,lowT=0;
-function qualite(n,garde){low=clamp(n,0,3);lowT=-40;fps=16;taille();dirty=true;if(garde)try{localStorage.setItem('lds_q',JSON.stringify([low,Date.now()]))}catch(e){}}
+function qualite(n,garde){low=clamp(n,0,3);lowT=-40;fps=16;taille();dirty=true;if(garde)try{localStorage.setItem(qaKey('lds_q'),JSON.stringify([low,Date.now()]))}catch(e){}}
 /* plus d'une demi-seconde sous 48 images par seconde : on baisse d'un cran, et on s'en souvient une semaine */
 function pace(ms){if(document.hidden||ms>250||attract||!H1.hidden)return;fps+=(ms-fps)*.06;if(fps>21){if(++lowT>(fps>34?22:45)&&low<3&&!window.LDSfixe)qualite(low+1,1)}else{lowT=Math.min(lowT+(lowT<0),0);hautT=fps<18?hautT+ms:0;/* dix secondes fluides : on remonte d'un cran, une seule fois par cran */if(hautT>1e4&&low&&!hautF[low]&&!window.LDSfixe&&!OPT.fluide){hautF[low]=1;hautT=0;qualite(low-1,1)}}}
 let hautT=0;const hautF={};
@@ -2538,7 +2551,7 @@ if(APPL){for(const[r,h]of[['manifest','manifest.webmanifest'],['icon','app/icone
  addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>{if(POSE())ranger()}).catch(()=>{}),1500));
  document.addEventListener('click',async e=>{if(!e.target.closest?.('[data-inst]'))return;if(INV){const i=INV;INV=null;i.prompt();await i.userChoice;voir();return}
   const mac=/Macintosh/.test(navigator.userAgent)&&!navigator.maxTouchPoints;SH.innerHTML=`<div class="silk sh reg" role="dialog" aria-label="Installer le jeu"><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2>Installer le jeu</h2><p class="insp"><img src="app/icone-192.png" alt="">${mac?'Dans Safari, ouvre le menu Fichier, puis choisis « Ajouter au Dock ».':'Dans Safari, touche le bouton Partager, puis « Sur l’écran d’accueil ».'}</p></div>`;SH.hidden=false;SH.classList.add('open')})}
-const top_=(t,z='')=>{const r=rank(),a=r?rx(r):0,b=rx(r+1);return`<header class="tb">${t?`<button class="bk" data-go="accueil" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h1>${t}</h1>`:''}<i></i>${t?'':'<button class="inst" data-inst><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>Installer</button>'}<button class="gr" data-reg aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></button><div class="rk" title="${S.xp} points d’expérience"><b>${r+1}</b><span>${rname(r)}<em style="--v:${((S.xp-a)/(b-a)*100).toFixed(0)}%"></em></span></div><div class="cu">${ico('lanterne')}${starSum()}</div><div class="cu">${ico('jade')}<b id="jd">${S.jade}</b></div></header>`};
+const top_=(t,z='')=>{const r=rank(),a=r?rx(r):0,b=rx(r+1);return`<header class="tb">${t?`<button class="bk" data-go="accueil" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h1>${t}</h1>`:''}${QA_MODE?QA_LINK:''}<i></i>${t?'':'<button class="inst" data-inst><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>Installer</button>'}<button class="gr" data-reg aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></button><div class="rk" title="${S.xp} points d’expérience"><b>${r+1}</b><span>${rname(r)}<em style="--v:${((S.xp-a)/(b-a)*100).toFixed(0)}%"></em></span></div><div class="cu">${ico('lanterne')}${starSum()}</div><div class="cu">${ico('jade')}<b id="jd">${S.jade}</b></div></header>`};
 const DOCK=[['disciples','disciples','Disciples'],['meridiens','meridiens','Méridiens'],['quetes','quetes','Quêtes'],['defis','defi','Défis'],['bestiaire','bestiaire','Bestiaire']];
 const dot=k=>k=='quetes'&&claimable()?claimable():k=='meridiens'&&merOk()?'!':k=='disciples'&&Object.keys(S.news).length?'!':k=='defis'&&won('1-3')&&!daily().done?'!':'';
 const dock=()=>`<nav class="dock">${DOCK.map(([k,i,n])=>`<button data-go="${k}">${ico(i)}<span>${n}</span>${dot(k)?`<u>${dot(k)}</u>`:''}</button>`).join('')}</nav>`;
@@ -2897,7 +2910,7 @@ else if(a.e){show('bestiaire',a.e);H1.querySelector(`[data-e="${a.e}"]`)?.focus(
 let busy=false,last_=null;async function play(o){if(busy)return;busy=true;last_=o;$('ld').hidden=false;const m=o.m||'camp',d=daily();setCur(o.id,o.dif||0,m,m=='defi'?d.mods:[]);cur.o=o;loan=m=='defi'?5:null;cur.team=m=='defi'?d.team:[...S.team];cur.gates=gatesU();$('ld').style.backgroundImage=`linear-gradient(#0a1614b0,#0a1614d0),url(assets/chibi/monde_${o.id[0]}.webp)`;await Promise.all([needMap(o.id,orient()),needAtt(cur.team)]);setMap(o.id,orient());hr=null;departMonde();H1.hidden=true;closeSheet();mkBar();attract=false;lowT=-60;fps=16;reset();seen=S.vu.vol?2:0;slow=0;$('foot').inert=false;$('ld').hidden=true;busy=false;
  if(cur.mods.length)banner(cur.mods.map(k=>MOD[k].n).join(' et '))}
 /* Partie gardée au début de chaque vague et quand la page se ferme pendant la préparation. Effacée à la fin ou quand on quitte. */
-const RUN='lds_partie',oubli=()=>{try{localStorage.removeItem(RUN)}catch(_){}};
+const RUN=qaKey('lds_partie'),oubli=()=>{try{localStorage.removeItem(RUN)}catch(_){}};
 const nu=t=>Object.fromEntries(Object.entries(t).filter(([k,v])=>v===null||typeof v!='object'));
 function garde(){if(attract||!cur.o||!/prep|pick/.test(G.ph)||!G.w&&!G.to.length)return;try{localStorage.setItem(RUN,JSON.stringify({t:Date.now(),o:cur.o,G:{...G,en:[],pr:[],q:[],to:G.to.map(nu)}}))}catch(_){}}
 addEventListener('pagehide',garde);document.addEventListener('visibilitychange',()=>{if(document.hidden)garde()});
@@ -2936,8 +2949,8 @@ ${mem.length?`<h3>Garde un souvenir et recommence</h3><div class="opts">${mem.ma
 /* particules de l'accueil : pétales, poussière dorée */
 function homeFx(){const v=$('hp');if(!v||calm)return;const w=v.clientWidth,h=v.clientHeight;if(v.width!=w||v.height!=h){v.width=w;v.height=h}const x=v.getContext('2d');x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';for(const d of DUST){const t=clock*.018*d.z,X=((d.x+Math.sin(clock*.3+d.s)*.03+t*.4)%1)*w,Y=(((d.y-t)%1+1)%1)*h,z=9*d.z;x.globalAlpha=.35+.35*Math.sin(clock*1.3+d.s*3);x.drawImage(glo('255,226,150'),X-z,Y-z,z*2,z*2)}x.globalCompositeOperation='source-over';x.globalAlpha=.95;for(const p of PET)for(let j=0;j<2;j++){const t=clock*p.v*1.3+p.y+j*.5,z=1+(p.s%4)*.42,X=((p.x+j*.37+t*.6)%1)*(w+60)-30,Y=(t%1)*(h+40)-20;x.save();x.translate(X,Y);x.rotate(clock*.9+p.s+j);x.scale(z,z*(.5+.45*Math.sin(clock*1.7+p.s)));x.fillStyle=p.s%3?'#ffb3d1':'#ffe0ec';x.beginPath();x.moveTo(-7,0);x.quadraticCurveTo(0,-7,7,0);x.quadraticCurveTo(0,6,-7,0);x.fill();x.restore()}}
 window.LDS={newcomer,FAM,ECK,pot,primeImpact,impactZone,perO,craint,launch,avance,end,force(x){LDSF=x},pas:step,sim,banc,SIG,EVO,CARD,signe,post:()=>[!!PL,low,window.LDSpost||''],CARD,pick,learn,vue:()=>({K,OX,OY,UU}),att:()=>Promise.all([loadMarche(),loadB(Object.keys(BD))]),dt(t,u,x){const o=c;c=x;drawTower(t,u);c=o},de(e,u,x){const o=c;c=x;drawEnemy(e,u);c=o},OPT,audio,jouer,SON,get AU(){return AU},get ac(){return ac},upgrade,end,TU,open(t){tw=t;dirty=true},gate,build,TUNE,play,show,sheet,get G(){return G},get S(){return S},set S(v){S=v},get cur(){return cur},get map(){return map},IDS,LV,GR,GIFT,save,at:(x,y)=>[OX+x*K,OY+y*K],get rel(){return[!!RL,relOff,window.LDSrel]},get ter(){return{gl2:!!TR,off:trOff,n:TR&&TR.n,low}},get fps(){return fps},get low(){return low},qualite,lent:()=>[dpr,cv.width,cv.height]};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>attract?{}:{G:{...G,pr:[],to:G.to.map(t=>({...t,j:null}))},o:cur.o,key:map.key});
-async function start(d){setOpt();if(/[?&]pixel\b/.test(location.search))setOpt('pixel',1);pxLoad();try{const q=JSON.parse(localStorage.getItem('lds_q'));if(q&&Date.now()-q[1]<6048e5)low=clamp(q[0]|0,0,3)}catch(e){}if(OPT.fluide)low=Math.max(low,2);skin='chi/';show('accueil');cloud();await loadSF();loadMarche();const r=$('stage').getBoundingClientRect();W=r.width;H=r.height;setCur('1-1');cur.team=['paume','epee','arc'];cur.gates=['lames'];if(d&&d.G&&d.o){await play(d.o);G=d.G;paused=true;seen=2;dirty=true;if(G.ph=='pick')pick();if(G.ph=='over')toMenu()}else reset();$('ld').hidden=true;requestAnimationFrame(frame);if(!d?.G)reprise();document.fonts?.load('30px "Ma Shan Zheng"','轟破斬合爆雷炎一掌翻天金末代宗门').catch(()=>{});window.LDS.ready=1}
+const hot=QA_MODE?null:window.claude?.hot;hot?.snapshot?.(()=>attract?{}:{G:{...G,pr:[],to:G.to.map(t=>({...t,j:null}))},o:cur.o,key:map.key});
+async function start(d){if(QA_MODE){d=null;$('hud').querySelector(':scope>i').insertAdjacentHTML('beforebegin',QA_LINK)}setOpt();if(/[?&]pixel\b/.test(location.search))setOpt('pixel',1);pxLoad();try{const q=JSON.parse(localStorage.getItem(qaKey('lds_q')));if(q&&Date.now()-q[1]<6048e5)low=clamp(q[0]|0,0,3)}catch(e){}if(OPT.fluide)low=Math.max(low,2);skin='chi/';show('accueil');cloud();await loadSF();loadMarche();const r=$('stage').getBoundingClientRect();W=r.width;H=r.height;setCur('1-1');cur.team=['paume','epee','arc'];cur.gates=['lames'];if(d&&d.G&&d.o){await play(d.o);G=d.G;paused=true;seen=2;dirty=true;if(G.ph=='pick')pick();if(G.ph=='over')toMenu()}else reset();$('ld').hidden=true;requestAnimationFrame(frame);if(!d?.G)reprise();document.fonts?.load('30px "Ma Shan Zheng"','轟破斬合爆雷炎一掌翻天金末代宗门').catch(()=>{});window.LDS.ready=1}
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script></body></html>
