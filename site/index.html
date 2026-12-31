@@ -828,6 +828,33 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 :root{--g:"Protest Revolution","Reggae One","Alegreya Sans",sans-serif}
 :root :is(.logo h1,.tb h1,.big b,.fb h2,.hd h2,.fin h2,.sh.reg h2,.reg h2,#dlg .card>h2,#ban b,.nd em,.cartouche b,.annonce){font-family:var(--g)!important;font-weight:400!important;letter-spacing:.01em}
 @media(max-height:560px) and (max-width:780px){:root .fiche dd{font-size:20px;letter-spacing:-.03em}}
+
+/* Rôles courts cohérents Wuxia ; --g reste réservé aux titres au pinceau.
+ * --t = nom, grade, action courte, rang ; Alegreya Sans = explication, valeur
+ * à lire vite, effet, état et aide. Aucun changement de disposition ou d'icône. */
+:root :is(.rk span,.dock button>span,.df button>b,.fin .gift b,.fin .gf,#dlg .opts b,.fin .opts b,#evo b,#tw>div:not(.doc)>b,#tw .ev b,#up button>b,#fic h3,.sh.reg .sw b){font-family:var(--t)!important;font-weight:400!important}
+:root .rk span{font-size:clamp(13px,calc(.8*var(--vw)),15px);letter-spacing:-.02em}
+:root :is(#hub.meridiens .mrow .mrank,.fiche .mp b,.disciples .fm small,.disciples .pc b,.bestiaire .pc b,.ln b,.fin .gain b){font-family:var(--t)!important;font-weight:400!important}
+/* Réserver le nom décoratif aux espaces effectivement lisibles sur PC.
+ * Les petits compteurs d'état et coûts du HUD, le texte des réglages et des
+ * effets restent utilitaires ; en paysage compact les libellés serrés aussi. */
+@media(min-height:621px) and (min-width:1200px){
+ :root :is(#hub .btn.go,.sh .btn.go,.fin .act .btn,#act #bGo,#act #bPer.per b,#dlg #dO button> b){font-family:var(--t)!important;font-weight:400!important}
+ :root :is(.sh .tm small,.tp button>small,.p1-loan>span,#hub.meridiens .mrow .mname){font-family:var(--t)!important;font-weight:400!important;letter-spacing:-.02em}
+ /* Noms de combat : lecture rapide en grille dense (jusqu'à 9 cartes),
+    contrairement aux noms des fiches de disciples. Pas de glyphes tronqués. */
+ :root #foot #bar .t>span:not(.ty){font-family:"Alegreya Sans",sans-serif!important;font-weight:700!important;font-size:clamp(15.5px,calc(1.15*var(--vw)),16px);letter-spacing:-.01em}
+ /* Les trois portes ont une colonne plus étroite dans le HUD antérieur. */
+ :root #foot #bar .t.g>span:not(.ty){font-size:14px;padding-inline:1px}
+}
+
+/* Résultats 720p : maîtrise et serments gardent une première ligne visible,
+ * sans réduire le texte ni modifier la région défilante ou les actions. */
+@media(min-width:1200px) and (max-height:790px){
+ #sheet .fin.win .mas{margin-top:4px}
+ #sheet .fin.win .mas+.nt{margin-top:3px}
+ #sheet .fin.win h3{margin-top:7px;margin-bottom:4px}
+}
 /* ----------- Fin de partie : un rouleau, une image et une colonne de lecture ----------- */
 /* Le zoom global des autres .sh n'est pas appliqué : dimensions physiques, bornées par l'écran. */
 #sheet:has(>.sh.fin){display:grid;place-items:center;overflow:hidden;padding:0}
@@ -1043,35 +1070,41 @@ html.rot #sheet .finDetail{touch-action:none}
  :root #hud #tps svg{width:24px;height:24px}
  :root #hud #tps b{font-size:16.5px}
  :root #hud #tps em{font-size:14.5px}
- :root #foot{grid-template:minmax(24px,auto) 82px/minmax(0,1fr) 252px;column-gap:14px;padding:0 12px 6px;border-top:1px solid #b98a46;box-shadow:0 -4px 10px #0008}
+ :root #foot{grid-template:minmax(24px,auto) 116px/minmax(0,1fr) 252px;column-gap:14px;padding:0 12px 6px;border-top:1px solid #b98a46;box-shadow:0 -4px 10px #0008}
  #hint #hT{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.16;font-size:15px;margin-top:1px;color:#f6e8ce}
- #bar:not([hidden]){justify-content:center;align-items:center;gap:9px;height:82px}
+ #bar:not([hidden]){justify-content:center;align-items:center;gap:9px;height:116px}
  #bar .gd,#bar .gp{gap:6px;min-width:0}
  #bar .gd{max-width:calc(var(--nd)*110px)}
  #bar .gp{max-width:calc(var(--ng)*102px);padding-left:9px;border-left:1px solid #b98a4666}
- :root #foot #bar .t,:root #foot #bar .t.g{height:82px!important;border-radius:4px!important;box-shadow:0 2px 6px #0008;overflow:hidden;background:linear-gradient(180deg,#22363a,#0b171c 62%)}
+ :root #foot #bar .t,:root #foot #bar .t.g{height:116px!important;border-radius:4px!important;box-shadow:0 2px 6px #0008;overflow:hidden;background:linear-gradient(180deg,#22363a,#0b171c 62%)}
  :root #foot #bar .t.g{background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--k) 22%,#14232a),#10191d 74%)}
  :root #foot #bar .t:not(.g):after,:root #foot #bar .t.g:after{border:1px solid #b98a46;border-radius:4px;border-image:none;box-shadow:inset 0 0 0 1px #0a1114b0}
  :root #foot #bar .t.g:after{border-color:color-mix(in srgb,var(--k) 62%,#b98a46)}
  :root #foot #bar .t.ctr:after{border-color:#9ee3ac;box-shadow:inset 0 0 0 1px #9ee3ac}
- #foot #bar .po{inset:0 0 31px}
- :root #foot #bar .t.g canvas{width:44px;height:44px;top:13px;margin-left:-22px}
- :root #foot #bar .t>b{left:2px;top:2px;transform:none;padding:2px 5px 2px 3px;gap:2px;font-size:14px;line-height:14px;border-radius:3px;color:#ffc65b;background:#08191fee;box-shadow:inset 0 0 0 1px #b98a4680}
+ #foot #bar .po{inset:33px 0 36px}
+ :root #foot #bar .t[data-hud-etat=""] .po{inset:28px 0 41px}
+ :root #foot #bar .t.g canvas{width:46px;height:46px;top:33px;margin-left:-23px}
+ :root #foot #bar .t.g[data-hud-etat=""] canvas{top:28px}
+ :root #foot #bar .t>b{left:2px;top:1px;transform:none;padding:1px 5px 1px 3px;gap:2px;font-size:13px;line-height:13px;border-radius:3px;color:#ffc65b;background:#08191fee;box-shadow:inset 0 0 0 1px #b98a4680}
  :root #foot #bar .t>b:before{width:14px;height:14px}
- :root #foot #bar .t>span:not(.ty),:root #foot #bar .t.g>span:not(.ty){height:32px;padding:2px 2px 0;font:700 14.5px/1.05 "Alegreya Sans",sans-serif;letter-spacing:-.01em;background:#08191ff2;color:#fff4dc;white-space:nowrap;box-shadow:inset 0 1px 0 #b98a464d}
- :root #foot #bar .t .ty{top:auto;bottom:2px;left:2px;right:2px;display:flex;justify-content:center;gap:2px;font-size:12px!important;font-weight:600;line-height:14px;white-space:nowrap;color:#e5d7bd}
+ :root #foot #bar .t>span:not(.ty),:root #foot #bar .t.g>span:not(.ty){height:36px;padding:1px 2px 0;font:700 14.5px/1.05 "Alegreya Sans",sans-serif;letter-spacing:-.01em;background:#08191ff2;color:#fff4dc;white-space:nowrap;box-shadow:inset 0 1px 0 #b98a464d}
+ :root #foot #bar .t .ty{top:auto;bottom:1px;left:2px;right:2px;display:flex;justify-content:center;gap:2px;font-size:12px!important;font-weight:600;line-height:14px;white-space:nowrap;color:#e5d7bd}
  :root #foot #bar .t .ty .ei{width:13px;height:13px;flex:none}
  :root #foot #bar .t.g .ty.pi{display:flex;color:#f6e8ce}
- :root #foot #bar .t .eco,:root #foot #bar .t.ctr .eco{top:3px;bottom:auto;right:3px;width:18px;height:18px}
+ :root #foot #bar .t .eco,:root #foot #bar .t.ctr .eco{top:1px;bottom:auto;right:3px;width:17px;height:17px}
  :root #foot #bar .t.poor>b{color:#ffb5a3}
  :root #foot #bar .t:hover{transform:none;filter:brightness(1.09);box-shadow:0 0 0 1px #d5ab61,0 3px 9px #000a}
  :root #foot #bar .t.on{transform:none!important;box-shadow:0 0 0 2px #ffc65b,0 0 10px #b98a4680}
  :root #foot #bar .t:focus-visible,:root #foot #bar #ult:focus-visible,:root #act .btn:focus-visible,:root #hud button:focus-visible{outline:2px solid #ffe6a3;outline-offset:3px}
- /* Étiquette textuelle d'état, hors du prix et du nom. Aucune carte désactivée artificiellement. */
- :root #foot #bar .t[data-hud-etat]:not([data-hud-etat=""]):before{content:attr(data-hud-etat);display:block;position:absolute;left:50%;top:29px;transform:translateX(-50%);width:max-content;height:auto;max-width:calc(100% - 6px);z-index:3;box-sizing:border-box;padding:1px 5px;background:#282116f2;border:1px solid #b98a46;border-radius:3px;color:#ffe9b6;font:700 11.5px/1.1 "Alegreya Sans",sans-serif;white-space:nowrap;pointer-events:none}
+ /* Trois zones : prix/école + état, silhouette intégrale sans badge, nom + rôle. */
+ :root #foot #bar .t[data-hud-etat]:not([data-hud-etat=""]):before{content:attr(data-hud-etat);display:block;position:absolute;left:50%;top:19px;transform:translateX(-50%);width:max-content;height:auto;max-width:calc(100% - 6px);z-index:3;box-sizing:border-box;padding:0 4px;background:#282116f2;border:1px solid #b98a46;border-radius:3px;color:#ffe9b6;font:700 11px/11px "Alegreya Sans",sans-serif;white-space:nowrap;pointer-events:none}
  :root #foot #bar .t.poor[data-hud-etat]:before{background:#591e18;color:#ffe6dd;border-color:#cf8472}
  :root #foot #bar .t.on:not(.poor)[data-hud-etat]:before{background:#315247;color:#f6e8ce;border-color:#c7e4bf}
  :root #foot #bar #ult{width:65px!important;height:65px!important;margin:0 2px 0 0;align-self:center}
+ /* Le symbole seul s'écoule lentement à l'intérieur du cadre et de la jauge fixes. */
+ :root #foot #bar #ult .tj{transform-origin:50% 50%;animation:hudQiFluide 18s linear infinite;image-rendering:auto}
+ :root body:has(#bPau[aria-label="Reprendre"]) #foot #bar #ult .tj{animation-play-state:paused}
+ @keyframes hudQiFluide{0%{transform:rotate(0turn) scale(1);filter:brightness(1)}25%{transform:rotate(.25turn) scale(1.018);filter:brightness(1.05)}50%{transform:rotate(.5turn) scale(1);filter:brightness(1)}75%{transform:rotate(.75turn) scale(1.018);filter:brightness(1.05)}100%{transform:rotate(1turn) scale(1);filter:brightness(1)}}
  #ult .rp{top:-3px;gap:2px}
  #ult .rp i{width:4px;height:4px}
  #ult b{bottom:-2px;font-size:14px;padding:2px 6px}
@@ -1102,7 +1135,7 @@ html.rot #sheet .finDetail{touch-action:none}
  .gros #foot #bar .t>span:not(.ty){font-size:16px}
 }
 @media(min-width:1200px) and (min-height:621px) and (prefers-reduced-motion:reduce){
- :root #foot #bar .t.nudge,#act #bGo.nudge,:root #foot #bar #ult.ready{animation:none}
+ :root #foot #bar .t.nudge,#act #bGo.nudge,:root #foot #bar #ult.ready,:root #foot #bar #ult .tj{animation:none!important;transform:none}
 }
 
 /* Cohérence des silhouettes de combat sur les écrans et le HUD. */
@@ -1123,6 +1156,158 @@ html.rot #sheet .finDetail{touch-action:none}
 #act #nx>i:has(>u)>.eco{grid-column:3;grid-row:1;margin:0}
 #act #nx>i>u:not(.enc u){position:static;inset:auto;transform:none;grid-column:2/4;grid-row:2;justify-self:start;align-self:center;font-size:10px;line-height:12px;padding:0 3px}
 }
+/* Disciples : illustration éditoriale, sans changer les cartes/sprites de jeu. */
+.disciples .heroArt,.disciples .heroPixelLabel{display:none}
+@media(min-width:1200px) and (min-height:621px) and (pointer:fine){
+ .disciples .fb.pxfic.hasHero:not(.heroFail){height:auto;min-height:clamp(240px,calc(var(--u)*268),330px);background:#0b1c27}
+ .disciples .fb.hasHero:not(.heroFail) .heroArt{position:absolute;inset:0 0 0 50%;display:block;pointer-events:none;overflow:hidden}
+ .disciples .fb.hasHero:not(.heroFail) .heroArt img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:none;font-size:0}
+ .disciples .fb.hasHero:not(.heroFail):not(.heroBan) .heroArt{background:radial-gradient(ellipse at 50% 50%,#263b43,#0b1c27 76%);padding:8px 8px;box-sizing:border-box}
+ .disciples .fb.hasHero:not(.heroFail):not(.heroBan) .heroArt img{width:auto;max-width:100%;margin-inline:auto;border:1px solid #cda45c80;border-radius:7px;box-sizing:border-box;box-shadow:0 6px 14px #0007}
+ .disciples .fb.heroBan:not(.heroFail) .heroArt{left:0}
+ .disciples .fb.heroBan:not(.heroFail) .heroArt img{object-position:center right}
+ .disciples .fb.heroBan:not(.heroFail) .heroArt:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#081721 0%,#081721ef 22%,#081721b8 38%,#08172100 61%)}
+ .disciples .fb.hasHero:not(.heroFail) .ft{width:53%;height:auto;min-height:clamp(240px,calc(var(--u)*268),330px);justify-content:flex-start;padding:clamp(14px,calc(var(--u)*20),28px) 2% clamp(112px,calc(var(--u)*125),150px) clamp(24px,calc(var(--u)*38),48px)}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2{font-size:clamp(34px,calc(var(--u)*50),58px);line-height:1.04}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2.l2{font-size:clamp(29px,calc(var(--u)*40),47px)}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2.l3{font-size:clamp(25px,calc(var(--u)*34),40px)}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft p{font-size:clamp(16px,calc(var(--u)*19),23px);line-height:1.2}
+ #hub.disciples .fiche:has(.fb.hasHero:not(.heroFail)) .fm button{height:clamp(100px,calc(var(--u)*142),164px)}
+ .disciples .fb.hasHero:not(.heroFail) .ft .tys{margin:clamp(6px,calc(var(--u)*9),12px) 0}
+ .disciples .fb.pxfic.hasHero:not(.heroFail) .pt{z-index:1;left:clamp(24px,calc(var(--u)*38),48px);top:auto;right:auto;bottom:clamp(12px,calc(var(--u)*16),19px);width:clamp(112px,calc(var(--u)*145),174px);height:clamp(85px,calc(var(--u)*92),112px);background:#081721d9;border:1px solid #cda45c80;border-radius:8px;overflow:hidden}
+ .disciples .fb.pxfic.hasHero:not(.heroFail) .pt>:is(img,svg.spriteUi){display:block;width:100%;height:calc(100% - 19px);object-fit:contain;padding:2px;box-sizing:border-box;margin:0;animation:none;transform:none;max-width:100%;max-height:calc(100% - 19px);position:static}
+ .disciples .fb.hasHero:not(.heroFail) .heroPixelLabel{display:block;position:absolute;bottom:0;left:0;right:0;height:19px;line-height:19px;text-align:center;color:#f7e8d0;font:600 13px/19px "Alegreya Sans",sans-serif;background:#081721;pointer-events:none}
+}
+@media(min-width:1200px) and (min-height:621px) and (max-height:800px) and (pointer:fine){
+ #hub.disciples .fb.pxfic.hasHero:not(.heroFail){min-height:204px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft{min-height:190px;padding:10px 1.5% 72px 22px;width:55%}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2{font-size:36px;line-height:1.04}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2.l2{font-size:29px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft h2.l3{font-size:25px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft .tys{margin:4px 0}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft .ty{padding:3px 8px 3px 6px;gap:4px;font-size:15px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft .ty .ei{width:24px;height:24px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .ft p{font-size:15px;line-height:1.14}
+ #hub.disciples .fb.pxfic.hasHero:not(.heroFail) .pt{left:22px;bottom:8px;width:90px;height:60px}
+ #hub.disciples .fb.hasHero:not(.heroFail) .heroPixelLabel{height:16px;line-height:16px;font-size:12px}
+ #hub.disciples .fb.pxfic.hasHero:not(.heroFail) .pt>:is(img,svg.spriteUi){height:calc(100% - 16px);max-height:calc(100% - 16px);padding:1px}
+ #hub.disciples .fiche:has(.fb.hasHero:not(.heroFail)) .fm button{height:98px}
+ #hub.disciples .fiche:has(.fb.hasHero:not(.heroFail)) .fi{padding-top:8px}
+ #hub.disciples .fiche:has(.fb.hasHero:not(.heroFail)) .fil{margin-block:5px}
+}
+@media(min-width:1200px) and (min-height:621px) and (pointer:fine){
+ /* Une forme évoluée dispose de trois espaces sans recouvrir le portrait : texte / pixel / peinture. */
+ #hub.disciples .fb.hasHero:not(.heroFail):not(.heroBan) .ft{width:52%;padding-bottom:18px;justify-content:center}
+ #hub.disciples .fb.hasHero:not(.heroFail):not(.heroBan) .heroArt{left:65%}
+ #hub.disciples .fb.pxfic.hasHero:not(.heroFail):not(.heroBan) .pt{left:53%;width:clamp(90px,calc(var(--u)*112),132px);bottom:clamp(12px,calc(var(--u)*16),19px)}
+}
+@media(min-width:1200px) and (min-height:621px) and (max-height:800px) and (pointer:fine){
+ #hub.disciples .fb.hasHero:not(.heroFail):not(.heroBan) .ft{padding-bottom:10px}
+ #hub.disciples .fb.pxfic.hasHero:not(.heroFail):not(.heroBan) .pt{left:53%;width:76px;bottom:8px}
+}
+
+/* Fiche de préparation uniquement. Le parchemin encadre, l'image reste dedans. */
+#sheet:has(>.sh.precombat){padding:0;place-items:center;overflow:hidden}
+:root #sheet>.sh.precombat{
+ box-sizing:border-box;zoom:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;
+ width:min(calc(100*var(--vw) - 48px),clamp(1100px,calc(76*var(--vw)),1400px));max-width:none;
+ height:auto;max-height:calc(100*var(--dvh) - 44px);min-height:0;
+ margin:0;padding:22px 30px 20px;overflow:hidden;isolation:isolate;
+ border-image-outset:0!important;border-image-width:30px 30px!important;
+}
+#sheet>.sh.precombat>.hd{width:100%;margin:0;position:relative;overflow:hidden;border-radius:4px;background:#10272e;box-shadow:0 0 0 1px #8b6636}
+#sheet>.sh.precombat>.hd img{display:block;width:100%;height:clamp(112px,calc(12.4*var(--dvh)),146px);object-fit:cover;object-position:50% 40%}
+#sheet>.sh.precombat>.hd>div{inset:auto 0 0;padding:28px 72px 11px 20px;background:linear-gradient(transparent,#08191fbb 50%,#08191ff0)}
+#sheet>.sh.precombat>.hd small{font:700 clamp(15px,calc(1.05*var(--vw)),17px)/1.1 "Alegreya Sans",sans-serif;color:#f6d88e}
+#sheet>.sh.precombat>.hd h2{color:#fff3dc;font-size:clamp(30px,calc(2.4*var(--vw)),40px);margin:3px 0 0;line-height:1.04;overflow-wrap:anywhere;text-wrap:balance;text-align:left}
+:root #sheet>.sh.precombat>.x{box-sizing:border-box;top:26px;right:34px;width:44px;height:44px;min-width:44px;min-height:44px;z-index:5}
+#sheet>.sh.precombat>.bd{
+ display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:auto;gap:20px;
+ min-width:0;min-height:0;margin:0;padding:2px 6px 6px;overflow:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#977040 transparent;
+}
+#sheet .precombat .pre-intel,#sheet .precombat .pre-config{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#sheet .precombat .pre-intel{border-right:1px solid #aa865478;padding-right:20px}
+#sheet .precombat .inf,#sheet .precombat .df,#sheet .precombat .ser,#sheet .precombat .tm,#sheet .precombat .tp{grid-area:auto;min-width:0}
+:root #sheet .precombat .bd h3{margin:0 0 5px!important;padding-bottom:4px;border-bottom:1px solid #a9865459;font:400 clamp(18px,calc(1.42*var(--vw)),24px)/1.1 var(--t);color:#4b3320}
+#sheet .precombat .bd p{font-size:clamp(15px,calc(1.05*var(--vw)),17px);line-height:1.25;color:#4f3926;margin:0 0 5px}
+#sheet .precombat .pre-boss{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#sheet .precombat .pre-boss b{font:700 14px/1.1 "Alegreya Sans",sans-serif;color:#922f23;text-transform:uppercase;letter-spacing:.03em}
+#sheet .precombat .en{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;max-width:100%;margin:3px 0 6px;align-items:stretch}
+:root #sheet .precombat .en>span{box-sizing:border-box;width:auto;height:74px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 4px;gap:1px}
+#sheet .precombat .en>span img,#sheet .precombat .en>span svg.spriteUi{width:42px;height:42px;object-fit:contain;flex:none}
+#sheet .precombat .en>span::after{content:attr(data-pre-n);display:block;text-align:center;max-width:100%;color:#fff0d6;font:700 12.5px/1.02 "Alegreya Sans",sans-serif;white-space:normal;overflow-wrap:anywhere}
+#sheet .precombat .ser{gap:4px;margin:0;padding:0}
+#sheet .precombat .ser li{min-width:0;font-size:15.5px;line-height:1.18;color:#4f3926;gap:7px}
+#sheet .precombat .ser li span{min-width:0;overflow-wrap:anywhere}
+#sheet .precombat .ser i{width:27px;height:27px;line-height:27px;font-size:17px}
+#sheet .precombat .ser li b{font-size:14px;white-space:nowrap;flex:none}
+#sheet .precombat .df{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;align-items:stretch;align-self:stretch;width:100%}
+:root #sheet>.sh.precombat .df button{position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 12px!important;border-image-width:11px 16px!important;transform:none!important;transition:none;white-space:normal}
+:root #sheet>.sh.precombat .df button.on:not(:focus-visible){outline:none!important;filter:brightness(1.1)}
+:root #sheet>.sh.precombat .df button.on::after{content:"";position:absolute;inset:5px 13px;border-top:1px solid #ffc65b;border-bottom:1px solid #ffc65b;pointer-events:none}
+:root #sheet>.sh.precombat .df button:focus-visible{outline:2px dashed #922f23!important;outline-offset:3px}
+#sheet .precombat .df button b{font-size:clamp(19px,calc(1.45*var(--vw)),23px);line-height:1.3;margin:0}
+#sheet .precombat .df button .i{width:24px;height:24px;flex:none}
+#sheet .precombat .df small{font:600 14px/1.15 "Alegreya Sans",sans-serif;max-width:100%;color:#fff2d6}
+#sheet .precombat .df .p1-chosen{font-size:14px;line-height:1.15;min-height:16px}
+#sheet .precombat .df .on .p1-chosen{color:#ffe09a}
+#sheet .precombat .df button:disabled .p1-chosen{color:#e2d4ba}
+#sheet .precombat .pre-dif-note{font:600 14.5px/1.2 "Alegreya Sans",sans-serif;color:#654321;margin:0;padding:3px 5px;min-height:25px;border-bottom:1px solid #a986543b}
+#sheet .precombat .tm{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-self:stretch}
+:root #sheet .precombat .tm button{height:82px;min-width:0;padding:4px 3px 6px}
+#sheet .precombat .tm img,#sheet .precombat .tm svg.spriteUi{height:52px;max-width:100%;object-fit:contain}
+:root #sheet .precombat .tm small{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;white-space:normal}
+#sheet .precombat .tp{margin-top:0;padding:7px 8px;max-width:100%}
+#sheet .precombat .p1-pick-head{gap:6px;flex-wrap:wrap}
+#sheet .precombat .p1-options{gap:5px}
+:root #sheet .precombat .p1-options button{height:94px;padding:3px 4px;gap:2px}
+#sheet .precombat .p1-options img,#sheet .precombat .p1-options svg.spriteUi{height:52px;max-width:100%;object-fit:contain}
+:root #sheet .precombat .p1-options small{font-size:13.5px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+:root #sheet>.sh.precombat>.big{position:relative;top:auto;bottom:auto;justify-self:center;align-self:end;width:min(420px,100%);min-height:52px;margin:0;padding:6px 20px 8px!important;border-image-width:12px 24px!important}
+#sheet>.sh.precombat>.big b{font-size:clamp(24px,calc(1.95*var(--vw)),32px)}
+#sheet>.sh.precombat .bd button:focus-visible,#sheet>.sh.precombat>.x:focus-visible,#sheet>.sh.precombat>.big:focus-visible{outline-offset:2px}
+@media(min-width:1500px) and (min-height:850px){
+ #sheet>.sh.precombat>.hd img{height:160px}
+ :root #sheet .precombat .en>span{height:86px}
+ #sheet .precombat .en>span img,#sheet .precombat .en>span svg.spriteUi{width:56px;height:56px}
+ #sheet .precombat .en>span::after{font-size:14px}
+ :root #sheet>.sh.precombat .df button{min-height:124px}
+ :root #sheet .precombat .tm button{height:100px}
+ #sheet .precombat .tm img,#sheet .precombat .tm svg.spriteUi{height:64px}
+ #sheet .precombat .pre-dif-note{font-size:16px}
+ #sheet .precombat .ser li{font-size:17px}
+}
+@media(min-width:1200px) and (max-height:790px){
+ :root #sheet>.sh.precombat:has(.tp){gap:8px;padding-block:16px 14px;max-height:calc(100*var(--dvh) - 24px);width:calc(100*var(--vw) - 48px)}
+ :root #sheet>.sh.precombat:has(.tp)>.hd img{height:72px}
+ :root #sheet>.sh.precombat:has(.tp)>.hd>div{padding-block:12px 8px}
+ :root #sheet>.sh.precombat:has(.tp)>.bd{padding-block:0;grid-template-columns:minmax(0,.70fr) minmax(0,1.30fr)}
+ #sheet .precombat:has(.tp) .pre-config,#sheet .precombat:has(.tp) .pre-intel{gap:4px}
+ :root #sheet .precombat:has(.tp) .bd h3{margin-bottom:3px!important}
+ :root #sheet .precombat:has(.tp) .tp{padding-block:5px}
+ :root #sheet .precombat:has(.tp) .p1-pick-head{margin-bottom:4px}
+ :root #sheet>.sh.precombat:has(.tp) .df button{min-height:94px;padding-block:5px!important}
+ :root #sheet .precombat:has(.tp) .tm button{height:82px;padding-block:3px 4px}
+ #sheet .precombat:has(.tp) .tm img,#sheet .precombat:has(.tp) .tm svg.spriteUi{height:45px}
+ :root #sheet .precombat:has(.tp) .p1-options button{height:88px;padding:3px 4px;gap:2px}
+}
+@media(max-width:850px),(max-height:620px){
+ :root #sheet>.sh.precombat{width:calc(100*var(--vw) - 20px);max-height:calc(100*var(--dvh) - 16px);padding:10px 16px 10px;gap:7px;border-image-width:18px!important}
+ #sheet>.sh.precombat>.hd img{height:78px}
+ #sheet>.sh.precombat>.hd h2{font-size:25px}
+ :root #sheet>.sh.precombat>.x{top:12px;right:17px}
+ #sheet>.sh.precombat>.bd{grid-template-columns:minmax(0,1fr);gap:10px;padding-inline:4px}
+ #sheet .precombat .pre-intel{border-right:none;padding-right:0}
+ #sheet .precombat .en{grid-template-columns:repeat(var(--pre-foes,4),minmax(0,1fr));max-width:100%}
+ #sheet .precombat .df button{min-height:88px}
+ #sheet .precombat .tm button{height:74px}
+ #sheet .precombat .tm img,#sheet .precombat .tm svg.spriteUi{height:43px}
+ :root #sheet>.sh.precombat>.big{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#sheet>.sh.precombat{animation:none!important}}
+
+
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -2871,7 +3056,7 @@ function sim(o={ult:1}){const sv=attract,a0=cur;attract=true;if(o.lv){setCur(o.l
 
 /* ---------- Écrans hors combat ---------- */
 const H1=$('hub'),hub={k:null},pic=k=>`assets/chibi/${k}.webp`,ico=(k,c='')=>`<img class="i ${c}" src="${pic('ico_'+k)}" alt="">`,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const UI_BANNERS=new Set(["arc", "dagues", "epee", "eventail", "guqin", "ivrogne", "lance", "paume", "poison", "ruban", "talisman", "tambour"]);
+const UI_BANNERS=new Set(["anneaux", "arc", "dagues", "epee", "eventail", "guqin", "ivrogne", "lance", "paume", "poison", "ruban", "taiji", "talisman", "tambour"]);
 /* Portraits et miniatures UI : une cellule repos exacte, jamais une planche entière. */
 function spriteUi(k,label='',extra='',unknown=false,oldArt=k){
  const n=k+'_repos',p=OPT.pixel&&PXP[n],cls=(extra?' '+extra:'')+(unknown?' spriteUnknown':'');
@@ -2899,6 +3084,28 @@ function uiFaceSprite(cv,k,l,b){
  uiFaceSheets.get(n).then(im=>{if(im){paint(im);return}uiFaceFailed.add(n);if(valid())face(cv,k,l,b)});
  return true
 }
+/* Fiche : illustration éditoriale PC + miniature pixel du personnage de jeu. */
+const HERO_MEDIA='(min-width:1200px) and (min-height:621px) and (pointer:fine)';
+function heroKeyUi(s,f,form,unlocked){
+ if(!OPT.pixel||!unlocked)return null;
+ if(!f&&UI_BANNERS.has(s))return 'ban_'+s;
+ return ILL.has('illu_'+form)?'illu_'+form:null;
+}
+function heroArtUi(k){
+ if(!k)return '';
+ return `<picture class="heroArt" aria-hidden="true"><source media="${HERO_MEDIA}" srcset="${pic(k)}"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" decoding="async" data-hero-key="${esc(k)}"></picture>`;
+}
+// Le picture choisit le visuel seulement sur PC; échec réel = repli pixel existant.
+// Une image déconnectée ou un événement du placeholder ne peut pas modifier la fiche courante.
+function syncHeroImage(e){
+ const im=e.target;
+ if(!im?.matches?.('.heroArt img[data-hero-key]')||!im.isConnected||!matchMedia(HERO_MEDIA).matches)return;
+ const expected=new URL(pic(im.dataset.heroKey),document.baseURI).href,fb=im.closest('.fb');
+ if(!fb||(!im.currentSrc&&e.type!=='error')||(im.currentSrc&&im.currentSrc!==expected))return;
+ fb.classList.toggle('heroFail',e.type==='error'||im.naturalWidth<=1);
+}
+document.addEventListener('load',syncHeroImage,true);
+document.addEventListener('error',syncHeroImage,true);
 const lx=k=>(k=='abbe'?'l’':'le ')+E[k].n,imgU=k=>pic(ILL.has('illu_'+k)?'illu_'+k:k);
 const starRow=(n,m=3)=>`<span class="st" aria-label="${n} lanterne${n>1?'s':''} sur ${m}">${Array.from({length:m},(_,i)=>ico(i<n?'lanterne':'lanterne_vide')).join('')}</span>`;
 /* ---------- Installer le jeu ---------- */
@@ -2924,14 +3131,14 @@ accueil(){const n=nextLv(),done=!!won('1-1');return`<div class="sky"><div class=
 <div class="logo"><p lang="zh" aria-hidden="true">末代宗门</p><h1><span>La Dernière</span><span>Secte</span></h1></div>
 <div class="start"><button class="big" data-play="${done?'':'1-1'}" ${done?'data-go="monde"':''}><b>Jouer</b><small>${done?`${WORLDS[n[0]-1].n}, niveau ${n[2]}`:'Ton premier combat'}</small></button></div>${dock()}`},
 monde:carteMonde,
-disciples(){const s=hub.a||'paume',U=Object.keys(D),h=hasU(s),l=mlv(s),x=S.ma[s]||0,f=hub.f||0,fm=[s,s+'_r2',s+'_r3o',s+'_r3d'],nx=l<10?MXP[l]:0,b=f==1?2:f==2?'o':'d',nom=f?FN[s][b]:D[s].n,il=ILL.has('illu_'+fm[f]),neuf=hub.vu!=s+f;hub.vu=s+f;delete S.news[s];
+disciples(){const s=hub.a||'paume',U=Object.keys(D),h=hasU(s),l=mlv(s),x=S.ma[s]||0,f=hub.f||0,fm=[s,s+'_r2',s+'_r3o',s+'_r3d'],nx=l<10?MXP[l]:0,b=f==1?2:f==2?'o':'d',nom=f?FN[s][b]:D[s].n,il=ILL.has('illu_'+fm[f]),neuf=hub.vu!=s+f;hub.vu=s+f;delete S.news[s];const hero=heroKeyUi(s,f,fm[f],h);
  const ins=t=>t.replace(/ (?=[%:;!?»])/g,'\u00a0').replace(/« /g,'«\u00a0');
  const cad='<svg class="cad" viewBox="0 0 24 28" aria-hidden="true"><path d="M6.5 13V8.500a5.500 5.500 0 0 1 11 0V13" fill="none" stroke="currentColor" stroke-width="3"/><path fill="currentColor" fill-rule="evenodd" d="M4 12h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2zm8 4.200a2.200 2.200 0 0 0-1.200 4.050V23.500h2.400v-3.250A2.200 2.200 0 0 0 12 16.200z"/></svg>';
  /* aperçu : les deux prochains rangs, ou les deux derniers quand tout est acquis */
  const ap=i=>l>9?i>8:i>l&&i<l+3;
  return top_('Disciples')+`<div class="two"><div class="gau"><div class="cpt"><h2>${U.filter(hasU).length} recrutés sur ${U.length}</h2><svg viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24H176"/><path d="M150 24c-9 0-9-12 1-12 1-10 16-12 20-3 8-6 19 0 16 9 11-3 17 9 7 13-6 3-14 0-13-6 1-5 8-5 8-1M160 31h20M171 9c4 3 4 9-1 10-4 1-6-4-2-5"/></svg></div>
 <div class="grid">${U.map(k=>{const o=hasU(k);return`<button class="pc${k==s?' on':''}${o?'':' off'}" data-u="${k}" aria-pressed="${k==s}">${spriteUi(k)}${o?'':cad}<b${D[k].n.length>9?' class="lg"':''}>${D[k].n}</b>${o?'':`<small>Niveau ${from(k)}</small>`}${S.news[k]?'<u>!</u>':''}</button>`}).join('')}</div></div>
-<section class="fiche${neuf?' neuf':''}${h?'':' ver'}${hub.r?' rg':''}"><div class="fb${OPT.pixel?' pxfic':!f&&UI_BANNERS.has(s)?' ban':''}"><div class="pt">${OPT.pixel?spriteUi(fm[f]):`<img src="${pic(!f&&UI_BANNERS.has(s)?'ban_'+s:il?'illu_'+fm[f]:fm[f])}" class="${il||!f&&UI_BANNERS.has(s)?'full':''}" ${HAUT[fm[f]]!=null?`style="--hc:${HAUT[fm[f]]}%"`:''} alt="">`}</div><div class="ft"><h2 class="${nom.length>15?'l3':nom.length>9?'l2':''}">${nom}</h2>${chips(s,f>1?3:f+1,f>1?b:null)}<p>${ins(f?EVO[s][b]+'.':D[s].t)}</p></div></div>
+<section class="fiche${neuf?' neuf':''}${h?'':' ver'}${hub.r?' rg':''}"><div class="fb${OPT.pixel?' pxfic':!f&&UI_BANNERS.has(s)?' ban':''}${hero?' hasHero':''}${hero?.startsWith('ban_')?' heroBan':''}">${heroArtUi(hero)}<div class="pt">${OPT.pixel?spriteUi(fm[f]):`<img src="${pic(!f&&UI_BANNERS.has(s)?'ban_'+s:il?'illu_'+fm[f]:fm[f])}" class="${il||!f&&UI_BANNERS.has(s)?'full':''}" ${HAUT[fm[f]]!=null?`style="--hc:${HAUT[fm[f]]}%"`:''} alt="">`}${hero?'<span class="heroPixelLabel" aria-hidden="true">En jeu</span>':''}</div><div class="ft"><h2 class="${nom.length>15?'l3':nom.length>9?'l2':''}">${nom}</h2>${chips(s,f>1?3:f+1,f>1?b:null)}<p>${ins(f?EVO[s][b]+'.':D[s].t)}</p></div></div>
 <div class="fi"><dl><div><dt>${f?'Évolution':'Prix'}</dt><dd>${f?Math.round(D[s].c*(f==1?1.15:2.6)):D[s].c}</dd></div><div><dt>Dégâts</dt><dd>${degF(s,f>1?3:f+1,f==3)||'Aucun'}</dd></div><div><dt>Portée</dt><dd>${D[s].R}</dd></div><div><dt>Cadence</dt><dd>${(1/D[s].r).toFixed(1).replace('.',',')}/s</dd></div></dl>
 <div class="fm">${['Départ','Rang 2',D[s].yy?'Yin':'Céleste',D[s].yy?'Yang':'Démoniaque'].map((n,i)=>`<button class="${i==f?'on':''}" data-f="${i}" aria-pressed="${i==f}">${spriteUi(fm[i])}<small>${n}</small>${h&&i>1&&l<i?`<span class="cl">${ico('cadenas')}Maîtrise ${i}</span>`:''}</button>`).join('')}</div>
 <div class="fil" aria-hidden="true"><i></i></div>
@@ -3307,12 +3514,24 @@ function mondeFx(dt){
 
 /* fiche d'un niveau */
 const SH=$('sheet');let sL={},p1SheetFrom=null;
-function sheet(id,o={}){p1SheetFrom=document.activeElement;sL={id,dif:0,...o};const l=LV[id],s=S.lv[id]||[0,0,0];if(o.dif==null)sL.dif=s[0]&&!s[1]?1:s[1]&&!s[2]?2:0;draw_();SH.querySelector('.df button.on')?.focus({preventScroll:true})}
+function sheet(id,o={}){p1SheetFrom=document.activeElement;sL={id,dif:0,...o};const l=LV[id],s=S.lv[id]||[0,0,0];if(o.dif==null||!DIF[sL.dif]||sL.dif&&!s[sL.dif-1])sL.dif=s[0]&&!s[1]?1:s[1]&&!s[2]?2:0;draw_();SH.querySelector('.df button.on')?.focus({preventScroll:true})}
+/* Toutes les autres données de la fiche sont indépendantes de la difficulté.
+   Préserver les nœuds, le picker, le défilement et l'image; actualiser seulement le choix. */
+const preDifNote=i=>{const d=DIF[i],pct=n=>n===1?'normale':('+'+Math.round((n-1)*100)+' %');return `PV ennemis ${d.hp===1?'normaux':pct(d.hp)} · vitesse ${pct(d.v)} · XP de combat ×${String(d.j).replace('.',',')}`};
+function preChoisirDif(i,b){
+ const p=SH.querySelector('.precombat'),s=S.lv[sL.id]||[0,0,0];
+ if(!p||!DIF[i]||i&&!s[i-1]||b.disabled)return;
+ if(i!==sL.dif){sL.dif=i;setCur(sL.id,i);
+  for(const d of p.querySelectorAll('.df button[data-d]')){const on=+d.dataset.d===i;d.classList.toggle('on',on);d.setAttribute('aria-pressed',String(on));const t=d.querySelector('.p1-chosen'),v=on?'✓ Choisie':d.disabled?'Verrouillée':'Disponible';if(t.textContent!==v)t.textContent=v}
+  const note=p.querySelector('[data-pre-dif-note]');if(note)note.textContent=preDifNote(i)
+ }
+ b.focus({preventScroll:true})
+}
 function draw_(){const{id,dif,pickAt}=sL,l=LV[id],s=S.lv[id]||[0,0,0];S.team=S.team.filter(k=>hasU(k)&&D[k]).slice(0,6);if(!S.team.length)S.team=['paume'];setCur(id,dif);const candidats=units().filter(k=>!S.team.includes(k)),cols=Math.max(1,candidats.length<=5?candidats.length:Math.ceil(candidats.length/2)),nomSlot=S.team[pickAt];const seen_=[...new Set([...l.m,...(l.mid?[l.mid]:[]),...(l.b?[l.b]:[])])],g=!won(id)&&GIFT[id];
- SH.innerHTML=`<div class="silk sh" role="dialog" aria-modal="true" aria-label="${l.n}"><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="hd"><img src="${pic(id=='1-1'?'map_large':`map_${id}_large`)}" alt=""><div><small>${WORLDS[id[0]-1].n}, niveau ${id[2]}</small><h2>${l.n}</h2></div></div>
-<div class="bd"><div class="inf"><p><b>${l.w} vagues</b>${l.b?`, et ${lx(l.b)} à la fin`:''}</p><div class="en">${seen_.map(k=>`<span class="${S.vu[k]?'':'off'}" title="${S.vu[k]?E[k].n+' : '+E[k].i:'Inconnu'}">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}</span>`).join('')}</div>${l.mod?`<p class="md"><b>${MOD[l.mod].n}</b> ${MOD[l.mod].t}</p>`:''}${g?`<p class="gf">${ico('coffre')}Première victoire : ${D[g[1]]?'le disciple '+D[g[1]].n:'le portail '+P[g[1]].n}</p>`:''}</div>
+ SH.innerHTML=`<div class="silk sh precombat" role="dialog" aria-modal="true" aria-label="${l.n}"><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="hd"><img src="${pic(id=='1-1'?'map_large':`map_${id}_large`)}" alt=""><div><small>${WORLDS[id[0]-1].n}, niveau ${id[2]}</small><h2>${l.n}</h2></div></div>
+<div class="bd"><section class="pre-intel" aria-label="Menaces et serments"><div class="inf"><h3>Menaces · ${l.w} vagues</h3>${l.b?`<p class="pre-boss"><b>Boss final</b> ${E[l.b].n}</p>`:''}<div class="en" style="--pre-foes:${Math.min(4,seen_.length)}">${seen_.map(k=>`<span class="${S.vu[k]?'':'off'}" data-pre-n="${S.vu[k]?E[k].n:'Inconnu'}" title="${S.vu[k]?E[k].n+' : '+E[k].i:'Inconnu'}">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}</span>`).join('')}</div>${l.mod?`<p class="md"><b>${MOD[l.mod].n}</b> ${MOD[l.mod].t}</p>`:''}${g?`<p class="gf">${ico('coffre')}Première victoire : ${D[g[1]]?'le disciple '+D[g[1]].n:'le portail '+P[g[1]].n}</p>`:''}</div><div class="pre-serments">${serl(id,S.se?.[id]||0)}</div></section><section class="pre-config" aria-label="Difficulté et équipe"><h3>Difficulté</h3>
 <div class="df">${DIF.map((d,i)=>{const o=!i||s[i-1];return`<button class="d${i}${dif==i?' on':''}" data-d="${i}" aria-pressed="${dif==i}" ${o?'':'disabled'}><b>${d.n}</b>${o?starRow(s[i]):ico('cadenas')}<small>${o?d.l+' vies':'Gagne en '+DIF[i-1].n}</small><span class="p1-chosen">${dif==i?'✓ Choisie':o?'Disponible':'Verrouillée'}</span></button>`}).join('')}</div>
-${serl(id,S.se?.[id]||0)}<h3>Ton équipe (${S.team.length}/6)</h3><div class="tm">${Array.from({length:6},(_,i)=>{const k=S.team[i];return`<button data-s="${i}" aria-pressed="${pickAt==i}" aria-label="${k?'Emplacement '+(i+1)+' : '+D[k].n:'Ajouter un disciple (emplacement '+(Math.min(i,S.team.length)+1)+'/6)'}" class="${pickAt==i?'on':''}">${k?`${spriteUi(k)}<small>${D[k].n}</small>`:'<em aria-hidden="true">+</em>'}</button>`}).join('')}</div>${pickAt!=null?`<div class="tp" role="group" aria-labelledby="p1-choix"><div class="p1-pick-head"><h4 id="p1-choix" data-p1-title aria-live="polite">${nomSlot?'Remplacer '+D[nomSlot].n:'Ajouter un disciple'} (emplacement ${pickAt+1}/6)</h4>${nomSlot&&S.team.length>1?`<button data-t="" data-p1-remove>Retirer ${D[nomSlot].n}</button>`:''}</div>${candidats.length?`<div class="p1-options${candidats.length<=5?' courte':''}" style="--p1-tracks:${cols*2};--p1-cols:${cols}">${candidats.map((k,i)=>`<button data-t="${k}"${candidats.length>5&&candidats.length%2&&i==cols?' class="p1-decale"':''}>${spriteUi(k)}<small>${D[k].n}</small></button>`).join('')}</div>`:'<p class="nt">Gagne des niveaux pour recruter d’autres disciples.</p>'}</div>`:''}</div>
+<p class="pre-dif-note" data-pre-dif-note aria-live="polite">${preDifNote(dif)}</p><h3>Ton équipe (${S.team.length}/6)</h3><div class="tm">${Array.from({length:6},(_,i)=>{const k=S.team[i];return`<button data-s="${i}" aria-pressed="${pickAt==i}" aria-label="${k?'Emplacement '+(i+1)+' : '+D[k].n:'Ajouter un disciple (emplacement '+(Math.min(i,S.team.length)+1)+'/6)'}" class="${pickAt==i?'on':''}">${k?`${spriteUi(k)}<small>${D[k].n}</small>`:'<em aria-hidden="true">+</em>'}</button>`}).join('')}</div>${pickAt!=null?`<div class="tp" role="group" aria-labelledby="p1-choix"><div class="p1-pick-head"><h4 id="p1-choix" data-p1-title aria-live="polite">${nomSlot?'Remplacer '+D[nomSlot].n:'Ajouter un disciple'} (emplacement ${pickAt+1}/6)</h4>${nomSlot&&S.team.length>1?`<button data-t="" data-p1-remove>Retirer ${D[nomSlot].n}</button>`:''}</div>${candidats.length?`<div class="p1-options${candidats.length<=5?' courte':''}" style="--p1-tracks:${cols*2};--p1-cols:${cols}">${candidats.map((k,i)=>`<button data-t="${k}"${candidats.length>5&&candidats.length%2&&i==cols?' class="p1-decale"':''}>${spriteUi(k)}<small>${D[k].n}</small></button>`).join('')}</div>`:'<p class="nt">Gagne des niveaux pour recruter d’autres disciples.</p>'}</div>`:''}</section></div>
 <button class="big" data-fight><b>Défendre</b></button></div>`;SH.hidden=false;SH.classList.add('open')}
 const serl=(id,m,z)=>`<h3>Serments</h3><ul class="ser">${oaths(id).map((x,i)=>`<li class="${m>>i&1?'ok':''}${z!=null&&m>>i&1&&!(z>>i&1)?' neuf':''}"><i lang="zh" aria-hidden="true">誓</i><span>${x[0]}</span>${m>>i&1?'<b>Tenu</b>':`<b>${ico('jade')}6</b>`}</li>`).join('')}</ul>`;
 let regBack=null;const RG=[['mus','Musique'],['sfx','Effets sonores'],['shake','Secousses de l’écran']],RB=[['num','Chiffres de dégâts','Au-dessus des ennemis touchés'],['flash','Flashs blancs','Éclair sur l’ennemi touché'],['gros','Grand texte','Dans les panneaux et les consignes'],['ips','Compteur de fluidité','Images par seconde et qualité en cours'],['pixel','Unités en pixel art','Personnages en pixel art (désactivable)'],['fluide','Mode fluide','Moins d’effets, pour les appareils lents']];
@@ -3322,7 +3541,7 @@ function reglages(back){p1SheetFrom=(back?[...$('dO').querySelectorAll('button')
 SH.addEventListener('keydown',e=>{if(e.key!='Tab'||SH.hidden||!SH.querySelector('.df,.reg'))return;const L=[...SH.querySelectorAll('button:not(:disabled),input[type=range]:not(:disabled)')].filter(b=>b.getClientRects().length),i=L.indexOf(document.activeElement);if(!L.length)return;if(i<0||(!e.shiftKey&&i==L.length-1)||(e.shiftKey&&i==0)){e.preventDefault();e.stopPropagation();L[e.shiftKey?L.length-1:0].focus({preventScroll:true})}});
 SH.addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;const v=e.target.value;setOpt(k,v/100);e.target.style.setProperty('--v',v+'%');e.target.setAttribute('aria-valuetext',v+' %');e.target.nextElementSibling.textContent=v+' %'});SH.addEventListener('change',e=>{if(e.target.dataset.o=='sfx')jouer('ecrase',5,1)});
 const closeSheet=(restoreP1=false)=>{const p1Orig=restoreP1&&!SH.hidden&&SH.querySelector('.df,.reg')?p1SheetFrom:null;p1SheetFrom=null;finObs?.disconnect();finObs=null;SH.hidden=true;SH.classList.remove('open');const f=regBack,p1Pause=p1Orig?.closest('#dO')?p1Orig.dataset.i:null;regBack=null;f?.();if(p1Orig?.isConnected&&p1Orig.getClientRects().length)p1Orig.focus({preventScroll:true});else if(f&&p1Pause!=null&&!$('dlg').hidden)[...$('dO').querySelectorAll('button')].find(b=>b.dataset.i===p1Pause)?.focus({preventScroll:true})};
-SH.onclick=e=>{const b=e.target.closest('button');if(e.target==SH){if(!SH.querySelector('.fin'))return closeSheet(true);return}if(b&&'x'in b.dataset)return closeSheet(true);if(!b)return;const a=b.dataset;click();if('d'in a){sL.dif=+a.d;draw_();SH.querySelector(`[data-d="${a.d}"]`)?.focus({preventScroll:true})}else if('s'in a){const i=Math.min(+a.s,S.team.length);sL.pickAt=sL.pickAt==i?null:i;draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('t'in a){const i=Math.min(sL.pickAt,S.team.length);if(a.t)S.team[i]=a.t;else S.team.splice(sL.pickAt,1);sL.pickAt=null;save();draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('r'in a){setOpt(a.r,+!OPT[a.r]);if(a.r=='pixel')pxLoad();if(a.r=='fluide')qualite(OPT.fluide?2:0,1);p1RegSync(a.r)}else if('fight'in a){closeSheet();play({id:sL.id,dif:sL.dif})}else if('act'in a)acts[a.act]?.()};
+SH.onclick=e=>{const b=e.target.closest('button');if(e.target==SH){if(!SH.querySelector('.fin'))return closeSheet(true);return}if(b&&'x'in b.dataset)return closeSheet(true);if(!b)return;const a=b.dataset;click();if('d'in a){preChoisirDif(+a.d,b)}else if('s'in a){const i=Math.min(+a.s,S.team.length);sL.pickAt=sL.pickAt==i?null:i;draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('t'in a){const i=Math.min(sL.pickAt,S.team.length);if(a.t)S.team[i]=a.t;else S.team.splice(sL.pickAt,1);sL.pickAt=null;save();draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('r'in a){setOpt(a.r,+!OPT[a.r]);if(a.r=='pixel')pxLoad();if(a.r=='fluide')qualite(OPT.fluide?2:0,1);p1RegSync(a.r)}else if('fight'in a){closeSheet();play({id:sL.id,dif:sL.dif})}else if('act'in a)acts[a.act]?.()};
 function click(){jouer('clic',0,1)}
 const claim=j=>{S.jade+=j;save();jouer('cadeau',0,1)};
 H1.onclick=e=>{const b=e.target.closest('button');if(!b||b.closest('.dr'))return;const a=b.dataset;click();
