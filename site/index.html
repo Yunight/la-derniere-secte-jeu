@@ -471,46 +471,78 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .tableau>img,.monde .air,.monde .air canvas,.merCiel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tableau>img{object-fit:cover}
 .monde .air{overflow:hidden;z-index:2}.echelle{position:absolute;left:calc(1*var(--vw));top:50%;transform:translateY(-50%);width:min(calc(13.1*var(--vw)),330px);display:flex;flex-direction:column-reverse;z-index:3}
-.echelle button{display:flex;align-items:center;text-align:center;padding:0 10%;gap:3%;height:clamp(78px,calc(5.8*var(--vw)),130px);color:var(--soie);background:url(assets/chibi/ui_tablette.webp) center/100% 100% no-repeat;font:700 clamp(14px,calc(1*var(--vw)),24px)/1 "Alegreya Sans",sans-serif;text-shadow:0 1px 2px #000}
-.echelle .ferme{background-image:url(assets/chibi/asc_tablette_fermee.webp);color:#c9c4ba}
-.echelle [aria-current=true]{background-image:url(assets/chibi/ui_tablette_on.webp)}
+.echelle button{position:relative;isolation:isolate;display:flex;align-items:center;text-align:center;padding:0 10%;gap:3%;height:clamp(78px,calc(5.8*var(--vw)),130px);color:var(--soie);background:url(assets/chibi/ui_tablette.webp) center/100% 100% no-repeat;font:700 clamp(14px,calc(1*var(--vw)),24px)/1 "Alegreya Sans",sans-serif;text-shadow:0 1px 2px #000;--coeur:#345b4b;--ferrure:#a28b53;--vernis:#214a35a0;--motif:linear-gradient(transparent,transparent)}
+/* Cinq matières dans la même tablette sculptée : couleur du veinage, ferrures et patine.
+ * Les états ne remplacent plus l'illustration. Seules cinq petites surfaces DOM sont composées,
+ * aucun filtre ni mélange avec le décor. Le masque conserve crochets, cordons et silhouette. */
+.echelle [data-monde="1"]{--coeur:#477c45;--ferrure:#a19b58;--vernis:#173925bb;--motif:repeating-linear-gradient(90deg,transparent 0 14%,#a2c78a15 14% 14.6%,transparent 14.6% 22%)}
+.echelle [data-monde="2"]{--coeur:#b0522c;--ferrure:#c78d4d;--vernis:#552118bb;--motif:linear-gradient(176deg,#fdaa5b1c,transparent 32%,#21100918 78%,transparent)}
+.echelle [data-monde="3"]{--coeur:#32669d;--ferrure:#cba456;--vernis:#193e6780;--motif:linear-gradient(180deg,#d9ba6340 0%,transparent 22% 78%,#ae873329 100%)}
+.echelle [data-monde="4"]{--coeur:#45383a;--ferrure:#a85c37;--vernis:#38252a80;--motif:repeating-linear-gradient(137deg,transparent 0 22%,#e9783d16 22% 22.5%,transparent 22.5% 29%)}
+.echelle [data-monde="5"]{--coeur:#557e89;--ferrure:#b6c8c0;--vernis:#132e3abc;--motif:radial-gradient(ellipse at 9% 28%,#dae1cf24,transparent 40%),radial-gradient(ellipse at 93% 77%,#d7e3de1c,transparent 36%)}
+@supports ((mask-image:url(assets/chibi/ui_tablette.webp)) or (-webkit-mask-image:url(assets/chibi/ui_tablette.webp))) {
+ .echelle button::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:var(--motif),linear-gradient(90deg,transparent 8%,var(--vernis) 19% 81%,transparent 92%),linear-gradient(90deg,var(--ferrure) 0% 12%,var(--coeur) 23% 77%,var(--ferrure) 88% 100%),url(assets/chibi/ui_tablette.webp);background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal,normal,color,normal;-webkit-mask:url(assets/chibi/ui_tablette.webp) center/100% 100% no-repeat;mask:url(assets/chibi/ui_tablette.webp) center/100% 100% no-repeat}
+ /* Deux nappes de jade pour la cinquième texture : conserver l'alignement des modes de composition. */
+ .echelle [data-monde="5"]::before{background-blend-mode:normal,normal,normal,color,normal}
+}
+.echelle .ferme{color:#eee6d4}
+.echelle .ferme small{color:#e4d4a9}
+.echelle [aria-current=true]::after{content:"";position:absolute;right:5.2%;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);background:#ffd878;border:1px solid #fff3c9;box-shadow:0 0 0 2px #302318;pointer-events:none}
+.echelle [aria-current=true]>b{color:#fff3ce;font-weight:700}
+#hub.monde .echelle button:focus-visible{outline:none}
+#hub.monde .echelle button:focus-visible>b{outline:2px solid #fff3c9;outline-offset:3px;border-radius:4px;box-shadow:0 0 0 4px #091a20}
 .echelle b{color:#ffe2a0;font:1.55em/1 var(--t)}.echelle span{flex:1}
 .echelle small{display:flex;justify-content:center;align-items:center;color:#ffdf91;gap:3px;font-size:.92em}
-.echelle img{height:1.3em;width:auto}.echelle .i{height:1em}.echelle button:hover{color:#ffdc91}
-.nd{--taille:max(104px,calc(8.5*var(--vw)));--d:var(--taille);position:absolute;transform:translate(-50%,-99.48%);width:var(--d);height:var(--d);color:#ffdf8c;font:calc(var(--d)*.18)/1 var(--t);text-shadow:0 1px 2px #000}
-.nd.boss{--d:calc(1.4 * var(--taille))}.nd.temple{transform:translate(-50%,-99.61%)}
+.echelle img{height:1.3em;width:auto}.echelle .i{height:1em}.echelle button:hover{color:#ffedc5}
+.nd{z-index:4;--taille:max(104px,calc(8.5*var(--vw)));--d:calc(var(--taille)*var(--porte-scale,1));--contact:#2d2b267d;position:absolute;transform:translate(-50%,-99.48%);width:var(--d);height:var(--d);color:#ffdf8c;font:max(16px,calc(var(--d)*.18))/1 var(--t);text-shadow:0 1px 2px #000}
+.nd.boss{--d:calc(1.4 * var(--taille)*var(--porte-scale,1))}.nd.temple{transform:translate(-50%,-99.61%)}
 .nd.off{opacity:1;color:#f4dfae}.nd>*{position:absolute;pointer-events:none}
+/* Seulement des contacts locaux, relevés sous les deux pieds de chaque PNG/WebP. */
+.nd[data-pays="1"]{--contact:#3a432c88}
+.nd[data-pays="2"]{--contact:#58302a84}
+.nd[data-pays="3"]{--contact:#28394e84}
+.nd[data-pays="4"]{--contact:#3a1c148c}
+.nd[data-pays="n"]{--contact:#38516e86}
+.nd[data-pays="5"]{--contact:#43516e70}
+.nd .socles{inset:auto 0 -2.4%;height:7%;background:radial-gradient(ellipse 12% 45% at 19% 55%,var(--contact) 6%,transparent 100%),radial-gradient(ellipse 12% 45% at 81% 55%,var(--contact) 6%,transparent 100%)}
+.nd.temple .socles{background:radial-gradient(ellipse 18% 45% at 15% 55%,var(--contact) 6%,transparent 100%),radial-gradient(ellipse 18% 45% at 85% 55%,var(--contact) 6%,transparent 100%)}
 .nd .porte{inset:0;width:100%;height:100%}.nd b{left:0;top:37%;width:100%;transform:translateY(-50%);font-weight:400}
 .nd.temple b{top:42%}.nd span{top:44%;left:21%;width:58%;display:flex;justify-content:space-evenly}
 .nd.temple span{top:50%}.nd span img{width:32%;height:auto;transform-origin:50% 0;animation:balance 2.2s ease-in-out infinite alternate}
 .nd span img+img{animation-delay:-1.3s}.nd span img:last-child{animation-delay:-2.7s}
 @keyframes balance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.nd .drapeau{width:26%;bottom:0;left:99%}.nd[data-lv="3-5"] .drapeau,.nd[data-lv="1-5"] .drapeau,.nd[data-lv="3-4"] .drapeau{left:-22%}
+.nd .drapeau{width:22%;bottom:0;left:91%}
+.nd .socle-drapeau{width:7%;height:2.5%;bottom:-.7%;left:94.7%;transform:translateX(-50%);background:radial-gradient(ellipse,var(--contact),transparent 72%)}
+.nd[data-lv="3-5"] .drapeau,.nd[data-lv="1-5"] .drapeau,.nd[data-lv="3-4"] .drapeau{left:-13%;transform:scaleX(-1)}
+.nd[data-lv="3-5"] .socle-drapeau,.nd[data-lv="1-5"] .socle-drapeau,.nd[data-lv="3-4"] .socle-drapeau{left:5.3%}
 .nd em{top:100%;left:50%;transform:translateX(-50%);padding:9px 26px;background:none;border:0 solid transparent;border-image:url(assets/chibi/ui_plaque.webp) 26 52 fill / 12px 24px stretch;color:#f6e8ce;font:clamp(16px,calc(1.2*var(--vw)),26px)/1.15 var(--t);white-space:nowrap;opacity:0}
 .nd[data-lv="3-5"] em,.nd[data-lv="1-5"] em{left:103%;transform:translateX(-100%);white-space:normal;width:calc(14.5*var(--vw));padding-inline:19px}
 .nd[data-lv="1-5"] em{left:148%;width:calc(17*var(--vw))}
 .nd[data-lv="2-4"] em,.nd[data-lv="2-5"] em{left:8%;transform:none}
 .nd[data-lv="4-5"] em{left:95%;transform:translateX(-100%);width:calc(14*var(--vw));white-space:normal;padding-inline:17px}
 .nd:hover em,.nd:focus em,.nd.nx em{opacity:1}.nd.jure b{color:#fff;text-shadow:0 0 4px #ffad21}
-.colosse{position:absolute;height:auto;transform-origin:50% 100%}.colosse.pale{opacity:.35}.colosse.ombre{opacity:.8}
-.voyageur{position:absolute;left:0;top:0;width:clamp(64px,calc(6.6*var(--vw)),170px);aspect-ratio:303/336;pointer-events:none;z-index:1}
+/* Une seule coupe du paysage devant chaque gardien. Les plans restent dans .wi. */
+.colosse{position:absolute;height:auto;transform-origin:50% 100%;z-index:0;pointer-events:none}
+.colosse-terrain{position:absolute;left:0;width:100%;aspect-ratio:16/9;object-fit:cover;z-index:1;pointer-events:none}.colosse.pale{opacity:.35}.colosse.ombre{opacity:.8}
+.voyageur{position:absolute;left:0;top:0;width:clamp(48px,calc(4.7*var(--vw)),114px);aspect-ratio:86/92;pointer-events:none;z-index:4}
+.voyageur::before{content:"";position:absolute;left:51.16%;top:98%;width:48%;height:9%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#292e4080,transparent 72%);pointer-events:none}
 .voyageur img,.voyageur canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .voyageur canvas{image-rendering:pixelated}
-.merCiel{top:auto;pointer-events:none;display:grid;place-items:center}
+.merCiel{top:auto;pointer-events:none;z-index:3;display:grid;place-items:center}
 .merCiel>i{position:absolute;inset:0 50% 0 0}.merCiel>i+i{inset:0 0 0 50%}.merCiel>i img{position:absolute;height:auto}
 .merCiel>i:before{content:"";position:absolute;inset:0;background:linear-gradient(#e3e4f300,#e3e4f39c 14%,#e3e4f3b8 32%,#e3e4f3b8 72%,#e3e4f38c 86%,#e3e4f300)}
 .cartouche,.annonce{position:relative;display:flex;align-items:center;gap:16px;padding:14px 28px 14px 20px;max-width:60%;background:#10272ef2;color:#f6e8ce;border:1px solid var(--or);border-radius:6px;box-shadow:0 0 0 4px #08191fb0,0 12px 26px #0006;font:500 clamp(16px,calc(1.2*var(--vw)),24px)/1.25 "Alegreya Sans",sans-serif}
 .cartouche b,.annonce{font:clamp(22px,calc(2*var(--vw)),40px)/1.1 var(--t)}.cartouche b{display:block;color:#ffe2a0}.cartouche .i{width:clamp(36px,calc(3*var(--vw)),60px);height:auto}
-.banc{position:absolute;aspect-ratio:700/300;pointer-events:none;opacity:.9}
+.banc{position:absolute;z-index:0;aspect-ratio:700/300;pointer-events:none;opacity:.9}
 .banc>*{display:block;width:100%;height:100%;animation:deriveMonde var(--duree) linear infinite alternate}
 .banc i{background:radial-gradient(ellipse 42% 31% at 48% 53%,#fffef3db,transparent),radial-gradient(ellipse 30% 26% at 70% 45%,#eef6f7ce,transparent),radial-gradient(ellipse 28% 22% at 24% 49%,#f8f6e8df,transparent)}
 @keyframes deriveMonde{from{transform:translateX(calc(-80px * var(--sens)))}to{transform:translateX(calc(80px * var(--sens)))}}
-.oiseaux{position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none}
-.vol{position:absolute;top:25%;pointer-events:none;width:96px;height:64px;animation:traversee 54s linear infinite;transform:translateX(-110px)}
-.vol.v1{top:41%;animation-delay:-27s}.vol{overflow:hidden}.vol img{display:block;width:400%;height:100%;animation:ailes .5s steps(4) infinite}
+.oiseaux{position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none;z-index:6}
+.vol{position:absolute;left:0;top:25%;pointer-events:none;width:var(--faune-w,96px);aspect-ratio:3/2;animation:traversee 54s linear infinite;transform:translateX(calc(-1 * var(--faune-w,96px) - 1px))}
+.vol.v1{top:41%;animation-delay:-27s}.vol{overflow:hidden}.vol[hidden]{display:none}.vol img{display:block;width:400%;height:100%;animation:ailes var(--faune-cycle,.6s) steps(4) infinite}
 @keyframes ailes{to{transform:translateX(-100%)}}
-@keyframes traversee{0%{transform:translateX(-110px)}23%,100%{transform:translate(calc(calc(100*var(--vw)) + 110px),-12vh)}}
-.lampion{position:absolute;pointer-events:none;animation:monteCiel var(--duree) linear infinite}.lampion img{width:100%;display:block;transform-origin:50% 0;animation:oscille 3.2s ease-in-out infinite alternate}
+@keyframes traversee{0%{transform:translateX(calc(-1 * var(--faune-w,96px) - 1px))}23%,100%{transform:translate(calc(var(--faune-ecran,calc(100*var(--vw))) + 1px),-12vh)}}
+.lampion{position:absolute;z-index:2;pointer-events:none;animation:monteCiel var(--duree) linear infinite}.lampion img{width:100%;display:block;transform-origin:50% 0;animation:oscille 3.2s ease-in-out infinite alternate}
 @keyframes monteCiel{0%{transform:none;opacity:0}10%,75%{opacity:1}to{transform:translate(calc(3*var(--vw)),-32vw);opacity:0}}@keyframes oscille{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .ouverture>i{animation:ecarte 1.7s 2.45s both}.ouverture>i+i{--ecart:105%}
 @keyframes ecarte{to{transform:translateX(var(--ecart,-105%));opacity:0}}
@@ -518,13 +550,22 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 @keyframes nomMonde{0%,100%{opacity:0}25%,80%{opacity:1}}
 .passer{position:absolute;z-index:6;right:14px;bottom:14px;zoom:var(--z);padding:10px 30px;background:none;border:0 solid transparent;border-image:url(assets/chibi/ui_plaque.webp) 26 52 fill / 12px 24px stretch;color:#f6e8ce;font:18px/1.2 var(--t);min-height:46px}
 .passer:hover{color:#ffdc91}
-.grimpe.enRoute .voyageur{animation:pasMonde .24s ease-in-out infinite alternate}
+.grimpe.enRoute .voyageur img,.grimpe.enRoute .voyageur canvas{animation:pasMonde .24s ease-in-out infinite alternate}
 @keyframes pasMonde{to{translate:0 -4px}}
 .grimpe .fissure:before{content:"";position:absolute;inset:0;background:#fff2b0;clip-path:polygon(47% 0,58% 40%,48% 50%,60% 100%,40% 49%,51% 38%);animation:fracture .85s both}
 @keyframes fracture{from{transform:scaleY(0)}70%{transform:scaleY(1)}to{opacity:0}}
 .monde.immobile *,.monde.immobile *:before{animation:none!important}
 .monde.immobile .vol,.monde.immobile .lampion,.monde.immobile .air canvas{display:none}
 @media(min-height:561px){
+ /* Paliers proches du rail : cartouche latéral, dans l'espace libre au-dessus de la porte voisine. */
+ /* Laisser le voyageur visible sur le côté d'arrivée : le titre se déporte à l'opposé. */
+ .nd[data-lv="1-2"] em,.nd[data-lv="5-2"] em{transform:translateX(-100%)}
+ .nd[data-lv="5-1"] em{transform:none}
+ .nd[data-lv="1-5"] em{left:168%}
+ .nd[data-lv="2-4"] em{left:104%;top:48%;transform:none;padding-inline:14px}
+ .nd[data-lv="3-5"] em{left:-3%;top:32%;transform:translateX(-100%);width:calc(14*var(--vw));padding-inline:16px;white-space:normal}
+ .nd[data-lv="4-5"] em{left:102%;top:10%;transform:none;width:calc(11*var(--vw));padding-inline:12px;white-space:normal}
+ .nd[data-lv="5-5"] em{left:75%}
  .echelle{width:min(calc(17.5*var(--vw)),400px)}
  .echelle button{padding:0 12%;gap:3%;height:clamp(88px,calc(5.8*var(--vw)),130px);font:700 clamp(14px,calc(.95*var(--vw)),21px)/1.04 "Alegreya Sans",sans-serif}
  .echelle button>span{min-width:0;font:400 clamp(15px,calc(1.02*var(--vw)),22px)/1.04 var(--g);letter-spacing:.01em}
@@ -532,13 +573,13 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 }
 @media(max-height:560px){
  .monde .tb{padding:4px 10px 12px}.monde .tb h1{font-size:21px}.monde .rk span{display:none}
- .echelle{width:100px;left:2px}.echelle button{height:50px;justify-content:center;gap:4px;font-size:0;padding:0 11px}.echelle b{font-size:17px}.echelle span{flex:none}.echelle small{font-size:12px}.echelle small .i{display:none}
+ .echelle{width:100px;left:2px}.echelle button{height:50px;justify-content:center;gap:4px;font-size:0;padding:0 11px}.echelle b{font-size:17px}.echelle span{flex:none}.echelle small{font-size:12px;gap:2px}.echelle small .i{display:inline-block;height:10px}.echelle [aria-current=true]::after{right:4%;width:5px;height:5px}
  .nd{--taille:max(64px,calc(8.5*var(--vw)))}.nd em{font-size:13px;padding:6px 21px}
  .nd.boss em{font-size:12px;padding:7px 14px}
  .cartouche,.annonce{padding:6px 10px}.passer{bottom:5px;right:5px}
 }
 /* le nom du prochain niveau passe devant la porte voisine */
-.nd.nx{z-index:3}
+.nd.nx{z-index:5}
 
 /* ---------- PC en 16/9 : tout suit --z ---------- */
 @media(min-width:1000px) and (min-height:621px){
@@ -1794,7 +1835,7 @@ function draw(dt){if(!BG)return;layout();for(c of[haut,bas]){c.setTransform(dpr,
  if(mv&&ghost)who(c,mv.k,ghost.x,ghost.y,TH*u,false,{al:.8});
  if(sel&&D[sel]&&ghost)who(c,sel,ghost.x,ghost.y,TH*u,false,{al:free(ghost.x,ghost.y)?.85:.35});
  parts(p=>!p.gr,u);const TXT=/^(coin|kill|gain|sfx)$/;for(const f of FX)if(!TXT.test(f.y))drawFx(f);
- if(!calm&&hr.n<.9&&'135'.includes(map.id[0])&&!(MTO?.pluie>.5))petals();meteo(dt);if(skin){lumiere(u);air()}for(const f of FX)if(TXT.test(f.y))drawFx(f);numbers(u);if(!attract)over(u);c.restore();coins();if(ultA)drawUlt(dt)}
+ if(!calm&&hr.n<.9&&'135'.includes(map.id[0])&&!hiver(map.id)&&!['neige','blizzard'].includes(tempsDe(map.id,G.w))&&!(MTO?.pluie>.5||MTO?.neige>.03||MTO?.bliz>.03))petals();meteo(dt);if(skin){lumiere(u);air()}for(const f of FX)if(TXT.test(f.y))drawFx(f);numbers(u);if(!attract)over(u);c.restore();coins();if(ultA)drawUlt(dt)}
 /* ---------- Lumière 2D HD ----------
    La scène est multipliée par une carte de lumière au quart de sa taille : couleur de l'heure, plus un halo par source.
    L'heure avance avec les vagues : matin, midi, couchant, crépuscule, nuit. */
@@ -2727,15 +2768,15 @@ onSave=()=>{if(!H1.hidden&&!SH.classList.contains('open'))show(hub.k||'accueil')
 /* L'ascension, de bas en haut. p : sentier peint, paliers compris ; n : niveaux ; l : lanternes et laves (x, y, rayon) ; c : cascades (x, y, largeur, hauteur). Tout en %. */
 /* g : centre x, haut, largeur du colosse puis les deux yeux dans son image, en %. */
 const ASC=[
- {k:'asc_1',g:[29,8,23,49,19.8,58,20],w:1,m:'petales',p:[[45.0,100.0],[45.9,89.4],[46.4,77.9],[54.4,77.7],[60.4,73.4],[65.8,68.5],[67.6,63.8],[65.2,60.6],[60.9,58.7],[54.4,57.4],[46.7,55.7],[40.1,53.2],[39.2,51.1],[41.3,48.1],[45.0,46.8],[52.6,47.2],[61.0,46.4],[69.4,44.3],[75.4,41.7],[76.8,38.3],[76.6,35.7],[72.4,34.0],[70.6,32.3],[73.6,29.4],[77.8,27.2],[87.5,26.0],[90.3,24.9],[93.5,21.9],[92.7,18.7],[89.1,15.3],[84.6,13.2],[85.5,10.6],[89.1,8.5],[93.3,7.2]],n:{"1-1":[46.4,77.9],"1-2":[60.9,58.7],"1-3":[45.0,46.8],"1-4":[76.8,38.3],"1-5":[87.5,26.0]},l:[[23.4,71.7,3.4],[58.2,38.1,3.3],[24.0,36.5,2.8],[83.0,55.8,2.6],[53.0,70.6,2.6],[57.2,82.2,2.6],[22.3,57.7,2.5],[94.3,48.2,2.5],[47.1,50.5,2.5],[58.8,66.5,2.5],[53.2,61.2,2.5],[88.9,56.5,2.5],[37.7,74.0,2.3],[53.6,55.4,2.3],[20.3,36.4,2.3],[52.2,83.9,2.3]],c:[[34.1,60.6,2.6,4.3]]},
- {k:'asc_2',g:[47,9,24,46.6,19.4,54,19.4],w:2,m:'feuilles',p:[[85.5,90.4],[81.3,84.0],[76.6,80.9],[68.7,78.9],[61.0,80.0],[56.2,77.7],[51.4,74.5],[48.4,70.2],[44.0,66.0],[38.3,64.9],[34.1,62.8],[29.9,59.6],[27.3,55.7],[28.0,50.6],[30.5,47.9],[31.3,45.1],[29.3,42.1],[24.5,39.6],[18.8,37.4],[16.5,35.1],[14.1,31.9],[15.0,29.4],[19.1,26.8],[29.6,25.1],[29.4,22.3],[27.5,20.6],[22.7,19.6],[17.9,17.9],[16.6,16.2],[17.3,13.8],[20.9,10.6],[21.9,6.8]],n:{"2-1":[68.7,78.9],"2-2":[44.0,66.0],"2-3":[28.0,50.6],"2-4":[18.8,37.4],"2-5":[29.6,25.1]},l:[[68.1,27.2,4.5],[69.4,20.1,4.5],[60.3,84.7,3.9],[19.5,54.9,3.9],[85.2,27.9,3.4],[34.4,69.9,3.2],[46.5,24.2,2.8],[80.1,52.1,2.7],[63.5,7.7,2.7],[43.0,75.2,2.6],[76.4,58.0,2.6],[40.6,28.6,2.6],[59.5,75.0,2.5],[26.3,64.6,2.5],[80.0,80.1,2.4],[76.4,75.2,2.4]],c:[[52.2,48.1,8.6,12.3]]},
- {k:'asc_3',g:[24,5,24,47.4,23.8,54.4,23.8],w:3,m:'pluie',p:[[21.5,88.9],[25.4,84.0],[31.6,77.9],[44.3,77.0],[52.6,74.5],[58.6,70.2],[60.2,65.5],[58.0,61.7],[54.8,58.3],[64.6,57.0],[70.0,54.3],[73.9,49.4],[73.0,45.1],[69.4,42.6],[66.4,40.4],[74.2,39.4],[82.5,37.2],[88.5,34.5],[90.6,31.5],[87.9,28.7],[79.8,26.0],[86.1,25.1],[93.3,22.3],[96.3,19.1],[95.7,16.6],[90.6,14.0],[92.7,12.3],[95.1,10.6],[95.5,8.9]],n:{"3-1":[31.6,77.9],"3-2":[54.8,58.3],"3-3":[66.4,40.4],"3-4":[79.8,26.0],"3-5":[90.6,14.0]},l:[[43.7,74.0,3.2],[20.0,74.4,3.1],[63.0,53.6,2.9],[44.8,56.3,2.8],[86.4,41.4,2.7],[16.1,80.8,2.6],[57.5,38.0,2.5],[39.7,67.5,2.5],[45.4,44.7,2.5],[67.1,62.6,2.4],[73.9,37.7,2.4],[71.5,24.1,2.4],[38.6,44.7,2.4],[88.1,77.5,2.3],[58.3,15.8,2.3],[77.2,82.5,2.3]],c:[[34.7,58.5,2.2,6.4],[78.3,45.1,4.8,6.8]]},
- {k:'asc_4',g:[54,-3,22,48.8,25.2,54.4,25.2],w:4,m:'braises',p:[[92.1,91.9],[88.5,87.7],[83.7,83.6],[78.0,79.1],[71.8,74.5],[67.0,70.2],[64.0,65.5],[61.2,61.3],[55.6,57.0],[51.4,53.2],[47.8,50.0],[46.2,45.5],[46.4,40.0],[44.3,36.2],[38.9,33.4],[34.0,31.5],[36.8,26.8],[34.7,24.5],[28.1,21.9],[23.0,20.0],[25.6,15.3],[25.8,13.2]],n:{"4-1":[78.0,79.1],"4-2":[61.2,61.3],"4-3":[46.2,45.5],"4-4":[34.0,31.5],"4-5":[23.0,20.0]},l:[[82.2,57.5,4.5],[55.2,88.5,4.5],[43.2,65.7,3.4],[50.6,32.0,3.1],[67.8,42.0,3.0],[57.2,18.0,2.9],[33.8,85.1,2.8],[90.0,74.4,2.8],[39.5,75.9,2.7],[85.2,81.4,2.7],[84.5,68.7,2.6],[25.4,52.7,2.6],[63.4,80.7,2.6],[84.1,76.6,2.6],[80.8,86.6,2.5],[75.9,39.8,2.5]],c:[[50.6,21.3,3.3,16.0],[82.3,47.2,2.9,18.1]]},
+ {k:'asc_1',g:[26,20,22,49,19.8,58,20],w:1,m:'petales',p:[[45.0,100.0],[45.9,89.4],[46.4,77.9],[54.4,77.7],[60.4,73.4],[65.8,68.5],[67.6,63.8],[65.2,60.6],[60.9,58.7],[54.4,57.4],[46.7,55.7],[40.1,53.2],[39.2,51.1],[41.3,48.1],[45.0,46.8],[52.6,47.2],[61.0,46.4],[69.4,44.3],[75.4,41.7],[76.8,38.3],[76.6,35.7],[72.4,34.0],[70.6,32.3],[73.6,29.4],[77.8,27.2],[87.5,26.0],[90.3,24.9],[93.5,21.9],[92.7,18.7],[89.1,15.3],[84.6,13.2],[85.5,10.6],[89.1,8.5],[93.3,7.2]],n:{"1-1":[46.4,77.9],"1-2":[60.9,58.7],"1-3":[45.0,46.8],"1-4":[76.8,38.3],"1-5":[87.5,26.0]},l:[[23.4,71.7,3.4],[58.2,38.1,3.3],[24.0,36.5,2.8],[83.0,55.8,2.6],[53.0,70.6,2.6],[57.2,82.2,2.6],[22.3,57.7,2.5],[94.3,48.2,2.5],[47.1,50.5,2.5],[58.8,66.5,2.5],[53.2,61.2,2.5],[88.9,56.5,2.5],[37.7,74.0,2.3],[53.6,55.4,2.3],[20.3,36.4,2.3],[52.2,83.9,2.3]],c:[[34.1,60.6,2.6,4.3]]},
+ {k:'asc_2',g:[52,15,21,46.6,19.4,54,19.4],w:2,m:'feuilles',p:[[85.5,90.4],[81.3,84.0],[76.6,80.9],[68.7,78.9],[61.0,80.0],[56.2,77.7],[51.4,74.5],[48.4,70.2],[44.0,66.0],[38.3,64.9],[34.1,62.8],[29.9,59.6],[27.3,55.7],[28.0,50.6],[30.5,47.9],[31.3,45.1],[29.3,42.1],[24.5,39.6],[18.8,37.4],[16.5,35.1],[14.1,31.9],[15.0,29.4],[19.1,26.8],[29.6,25.1],[29.4,22.3],[27.5,20.6],[22.7,19.6],[17.9,17.9],[16.6,16.2],[17.3,13.8],[20.9,10.6],[21.9,6.8]],n:{"2-1":[68.7,78.9],"2-2":[44.0,66.0],"2-3":[28.0,50.6],"2-4":[18.8,37.4],"2-5":[29.6,25.1]},l:[[68.1,27.2,4.5],[69.4,20.1,4.5],[60.3,84.7,3.9],[19.5,54.9,3.9],[85.2,27.9,3.4],[34.4,69.9,3.2],[46.5,24.2,2.8],[80.1,52.1,2.7],[63.5,7.7,2.7],[43.0,75.2,2.6],[76.4,58.0,2.6],[40.6,28.6,2.6],[59.5,75.0,2.5],[26.3,64.6,2.5],[80.0,80.1,2.4],[76.4,75.2,2.4]],c:[[52.2,48.1,8.6,12.3]]},
+ {k:'asc_3',g:[30,18,21,47.4,23.8,54.4,23.8],w:3,m:'pluie',p:[[21.5,88.9],[25.4,84.0],[31.6,77.9],[44.3,77.0],[52.6,74.5],[58.6,70.2],[60.2,65.5],[58.0,61.7],[54.8,58.3],[64.6,57.0],[70.0,54.3],[73.9,49.4],[73.0,45.1],[69.4,42.6],[66.4,40.4],[74.2,39.4],[82.5,37.2],[88.5,34.5],[90.6,31.5],[87.9,28.7],[79.8,26.0],[86.1,25.1],[93.3,22.3],[96.3,19.1],[95.7,16.6],[90.6,14.0],[92.7,12.3],[95.1,10.6],[95.5,8.9]],n:{"3-1":[31.6,77.9],"3-2":[54.8,58.3],"3-3":[66.4,40.4],"3-4":[79.8,26.0],"3-5":[90.6,14.0]},l:[[43.7,74.0,3.2],[20.0,74.4,3.1],[63.0,53.6,2.9],[44.8,56.3,2.8],[86.4,41.4,2.7],[16.1,80.8,2.6],[57.5,38.0,2.5],[39.7,67.5,2.5],[45.4,44.7,2.5],[67.1,62.6,2.4],[73.9,37.7,2.4],[71.5,24.1,2.4],[38.6,44.7,2.4],[88.1,77.5,2.3],[58.3,15.8,2.3],[77.2,82.5,2.3]],c:[[34.7,58.5,2.2,6.4],[78.3,45.1,4.8,6.8]]},
+ {k:'asc_4',g:[60,5,21,48.8,25.2,54.4,25.2],w:4,m:'braises',p:[[92.1,91.9],[88.5,87.7],[83.7,83.6],[78.0,79.1],[71.8,74.5],[67.0,70.2],[64.0,65.5],[61.2,61.3],[55.6,57.0],[51.4,53.2],[47.8,50.0],[46.2,45.5],[46.4,40.0],[44.3,36.2],[38.9,33.4],[34.0,31.5],[36.8,26.8],[34.7,24.5],[28.1,21.9],[23.0,20.0],[25.6,15.3],[25.8,13.2]],n:{"4-1":[78.0,79.1],"4-2":[61.2,61.3],"4-3":[46.2,45.5],"4-4":[34.0,31.5],"4-5":[23.0,20.0]},l:[[82.2,57.5,4.5],[55.2,88.5,4.5],[43.2,65.7,3.4],[50.6,32.0,3.1],[67.8,42.0,3.0],[57.2,18.0,2.9],[33.8,85.1,2.8],[90.0,74.4,2.8],[39.5,75.9,2.7],[85.2,81.4,2.7],[84.5,68.7,2.6],[25.4,52.7,2.6],[63.4,80.7,2.6],[84.1,76.6,2.6],[80.8,86.6,2.5],[75.9,39.8,2.5]],c:[[50.6,21.3,3.3,16.0],[82.3,47.2,2.9,18.1]]},
  {k:'asc_n',w:5,m:'neige',p:[[34.7,91.1],[37.8,84.7],[35.9,79.8],[31.6,72.8],[41.9,70.6],[50.2,69.1],[56.2,66.4],[57.9,63.8],[60.3,60.0],[56.2,53.2],[52.0,49.4],[49.0,46.8],[44.5,43.8],[52.6,42.6],[59.2,40.4],[62.0,37.9],[60.4,34.7],[57.2,30.6],[65.8,28.7],[71.2,26.6],[72.5,24.5],[70.6,21.3],[65.9,18.7],[71.8,16.6],[74.9,13.6],[77.8,8.5]],n:{"5-1":[60.3,60.0],"5-2":[57.2,30.6]},l:[[42.4,70.2,2.6],[50.2,57.0,2.4],[21.1,68.5,2.4],[34.9,41.0,2.4],[53.9,41.1,2.3],[69.2,57.4,2.2],[58.6,16.6,2.1],[50.0,28.6,2.1],[72.3,17.4,2.0],[74.8,43.3,2.0],[64.1,28.3,2.0]],c:[]},
- {k:'asc_5',g:[82,8,24,47,30.8,56,30.8],w:5,m:'or',p:[[87.8,87.7],[83.7,80.9],[78.9,75.5],[74.6,70.6],[68.2,73.4],[62.2,71.3],[56.2,67.0],[53.8,62.1],[57.9,53.6],[50.2,54.3],[45.5,51.1],[40.1,47.9],[37.3,45.7],[40.0,41.7],[46.7,41.7],[53.8,39.4],[57.4,36.2],[59.1,31.9],[52.6,31.9],[46.7,29.8],[41.4,26.6],[43.7,23.4],[51.0,22.3]],n:{"5-3":[74.6,70.6],"5-4":[40.0,41.7],"5-5":[51.0,22.3]},l:[[86.5,51.3,4.5],[97.6,51.9,4.0],[98.2,43.9,3.8],[70.0,24.5,3.3],[83.2,19.8,3.1],[39.3,20.4,3.1],[32.1,30.5,3.0],[30.2,45.7,2.7],[81.1,54.6,2.6],[69.2,34.9,2.6],[92.5,82.6,2.6],[80.5,30.6,2.5],[67.8,27.2,2.5],[87.3,79.0,2.5],[29.5,39.9,2.4],[38.8,26.5,2.4]],c:[[25.0,49.4,5.0,16.6],[36.6,65.5,4.8,10.6],[73.4,29.8,3.3,11.7],[71.4,40.9,3.1,11.7]]}
+ {k:'asc_5',g:[82,14,22,47,30.8,56,30.8],w:5,m:'or',p:[[87.8,87.7],[83.7,80.9],[78.9,75.5],[74.6,70.6],[68.2,73.4],[62.2,71.3],[56.2,67.0],[53.8,62.1],[57.9,53.6],[50.2,54.3],[45.5,51.1],[40.1,47.9],[37.3,45.7],[40.0,41.7],[46.7,41.7],[53.8,39.4],[57.4,36.2],[59.1,31.9],[52.6,31.9],[46.7,29.8],[41.4,26.6],[43.7,23.4],[51.0,22.3]],n:{"5-3":[74.6,70.6],"5-4":[40.0,41.7],"5-5":[51.0,22.3]},l:[[86.5,51.3,4.5],[97.6,51.9,4.0],[98.2,43.9,3.8],[70.0,24.5,3.3],[83.2,19.8,3.1],[39.3,20.4,3.1],[32.1,30.5,3.0],[30.2,45.7,2.7],[81.1,54.6,2.6],[69.2,34.9,2.6],[92.5,82.6,2.6],[80.5,30.6,2.5],[67.8,27.2,2.5],[87.3,79.0,2.5],[29.5,39.9,2.4],[38.8,26.5,2.4]],c:[[25.0,49.4,5.0,16.6],[36.6,65.5,4.8,10.6],[73.4,29.8,3.3,11.7],[71.4,40.9,3.1,11.7]]}
 ];
 /* chaque tableau descend de 15 % sur celui du dessous (bas fondu par outils/ascension.py) */
-const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_2", "asc_3", "asc_4", "asc_5", "asc_banniere", "asc_bosse_1", "asc_bosse_1_fermee", "asc_bosse_2", "asc_bosse_2_fermee", "asc_bosse_3", "asc_bosse_3_fermee", "asc_bosse_4", "asc_bosse_4_fermee", "asc_bosse_5", "asc_bosse_5_fermee", "asc_colosse_1", "asc_colosse_1_ombre", "asc_colosse_1_pale", "asc_colosse_2", "asc_colosse_2_ombre", "asc_colosse_2_pale", "asc_colosse_3", "asc_colosse_3_ombre", "asc_colosse_3_pale", "asc_colosse_4", "asc_colosse_4_ombre", "asc_colosse_4_pale", "asc_colosse_5", "asc_colosse_5_ombre", "asc_colosse_5_pale", "asc_lanterne_allumee", "asc_lanterne_eteinte", "asc_n", "asc_porte_1", "asc_porte_1_fermee", "asc_porte_2", "asc_porte_2_fermee", "asc_porte_3", "asc_porte_3_fermee", "asc_porte_4", "asc_porte_4_fermee", "asc_porte_5", "asc_porte_5_fermee", "asc_porte_n", "asc_porte_n_fermee", "asc_tablette_fermee", "ciel_carte", "ciel_grue", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_2", "ciel_nuage_3", "ciel_nuage_4"]),scoreMonde=id=>Math.max(stars(id,0),stars(id,1),stars(id,2));
+const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_2", "asc_3", "asc_4", "asc_5", "asc_banniere", "asc_bosse_1", "asc_bosse_1_fermee", "asc_bosse_2", "asc_bosse_2_fermee", "asc_bosse_3", "asc_bosse_3_fermee", "asc_bosse_4", "asc_bosse_4_fermee", "asc_bosse_5", "asc_bosse_5_fermee", "asc_colosse_1", "asc_colosse_1_ombre", "asc_colosse_1_pale", "asc_colosse_2", "asc_colosse_2_ombre", "asc_colosse_2_pale", "asc_colosse_3", "asc_colosse_3_ombre", "asc_colosse_3_pale", "asc_colosse_4", "asc_colosse_4_ombre", "asc_colosse_4_pale", "asc_colosse_5", "asc_colosse_5_ombre", "asc_colosse_5_pale", "asc_lanterne_allumee", "asc_lanterne_eteinte", "asc_n", "asc_porte_1", "asc_porte_1_fermee", "asc_porte_2", "asc_porte_2_fermee", "asc_porte_3", "asc_porte_3_fermee", "asc_porte_4", "asc_porte_4_fermee", "asc_porte_5", "asc_porte_5_fermee", "asc_porte_n", "asc_porte_n_fermee", "asc_tablette_fermee", "ciel_carte", "ciel_diablotin", "ciel_dragon", "ciel_faucon", "ciel_grue", "ciel_hirondelle", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_2", "ciel_nuage_3", "ciel_nuage_4"]),scoreMonde=id=>Math.max(stars(id,0),stars(id,1),stars(id,2));
 let ascension=null,avantMonde,marcheMonde,arriveeMonde=true;
 function quitteMonde(){if(ascension){ascension.ctrl.abort();ascension=null}}
 function departMonde(){avantMonde=nextLv();quitteMonde()}
@@ -2777,6 +2818,70 @@ function cheminMonde(T){
  }
  return {pos,point,h:hautM(T.length)*H}
 }
+/* Faune des cinq mondes : le monde visible commande les vols, pas la progression.
+ * Nœuds décodés et réutilisés par ouverture : un original, une seule réplique si deux vols. */
+const FAUNEM=[null,['hirondelle',80,2,'.6s'],['grue',96,2,'.6s'],['faucon',104,2,'.6s'],['diablotin',110,1,'.8s'],['dragon',140,1,'.8s']];
+function fauneMonde(a,vols){
+ const slots=[...vols.querySelectorAll('.vol')],cache=new Map();
+ let monde=0,revision=0;
+ const cacher=()=>slots.forEach(el=>{el.hidden=true;el.replaceChildren();delete el.dataset.faune;delete el.dataset.monde});
+ a.ctrl.signal.addEventListener('abort',cacher,{once:true});
+ return n=>{
+  if(n===monde||a.ctrl.signal.aborted||ascension!==a)return;
+  monde=n;const r=++revision;vols.dataset.monde=String(n);cacher();
+  const f=FAUNEM[n];if(!f)return;
+  const [nom,large,nb,cycle]=f,k='ciel_'+nom;if(!artMonde.has(k))return;
+  if(!cache.has(k)){
+   const im=new Image();im.alt='';im.src=pic(k);
+   cache.set(k,(async()=>{try{
+    const valide=i=>i.naturalWidth===768&&i.naturalHeight===128;
+    await im.decode();if(!valide(im)||a.ctrl.signal.aborted||ascension!==a)return null;
+    if(nb===1)return [im];
+    const replica=im.cloneNode();await replica.decode();
+    return valide(replica)&&!a.ctrl.signal.aborted&&ascension===a?[im,replica]:null
+   }catch{return null}})())
+  }
+  cache.get(k).then(images=>{
+   if(!images||r!==revision||a.ctrl.signal.aborted||ascension!==a)return;
+   slots.slice(0,nb).forEach((el,i)=>{
+    el.dataset.faune=nom;el.dataset.monde=String(n);el.style.setProperty('--faune-w',large+'px');el.style.setProperty('--faune-cycle',cycle);
+    el.replaceChildren(images[i]);el.hidden=false
+   })
+  })
+ }
+}
+/* Masques de premier plan relevés sur les cinq décors peints. Bustes sans jambes :
+ * le relief réel cache leur base, plutôt qu'une ombre ovale flottant sur le vide.
+ * Coordonnées locales au tableau 16/9 ; même image, même géométrie, aucune nouvelle texture. */
+const RELIEF_M={
+ 1:'13% 47%,17% 45%,19% 44%,21% 42%,22% 40%,23% 39%,25% 40%,27% 38%,29% 39%,30% 40%,32% 41%,33% 45%,35% 46%,39% 47%,40% 62%,13% 62%',
+ 2:'40% 43%,42% 41%,43% 38%,46% 38%,48% 37%,50% 39%,52% 40%,54% 39%,55% 40%,57% 41%,59% 42%,64% 44%,64% 60%,40% 60%',
+ 3:'15% 48%,18% 45%,20% 44%,22% 44%,24% 45%,25% 44%,26% 41%,27% 40%,28% 40%,29% 38%,31% 39%,31% 41%,34% 42%,35% 39%,36% 37%,38% 34%,40% 33%,42% 36%,43% 40%,43% 61%,15% 61%',
+ 4:'48% 43%,50% 42%,52% 41%,54% 41%,56% 42%,58% 41%,60% 41%,62% 40%,64% 39%,65% 38%,67% 38%,69% 35%,71% 31%,73% 33%,73% 53%,48% 53%',
+ 5:'69% 39%,72% 39%,74% 38%,76% 39%,78% 40%,80% 43%,82% 44%,84% 43%,86% 44%,88% 43%,90% 45%,93% 43%,95% 46%,96% 60%,69% 60%'
+};
+function colossesMonde(T,hT){
+ return T.map(({g,w,k},i)=>{
+  if(!g)return '';
+  const [x,y,d]=g,vaincu=scoreMonde(w+'-5')>0,ferme=!openLv(w+'-1'),haut=(T.length-1-i)*PASM*100/hT;
+  const colosse=`<img class="colosse${vaincu?' pale':ferme?' ombre':''}" data-plan="${i}" style="left:${x-d/2}%;top:${haut+y/hT}%;width:${d}%" src="${pic('asc_colosse_'+w+(vaincu?'_pale':ferme?'_ombre':''))}" alt="">`;
+  const relief=artMonde.has(k)&&RELIEF_M[w]?`<img class="colosse-terrain" data-plan="${i}" style="top:${haut}%;clip-path:polygon(${RELIEF_M[w]})" src="${pic(k)}" alt="" aria-hidden="true">`:'';
+  return colosse+relief
+ }).join('')
+}
+/* Proportions des paliers peints, de l'avant vers le lointain. Ne change ni C.pos ni le sentier. */
+const TAILLE_PORTES=[
+ [1,.88,.79,.80,.86],
+ [1,.92,.86,.82,.86],
+ [1.08,1.02,.92,.86,.85],
+ [1,.95,.90,.86,.80],
+ [1.02,.92,1.08,.94,.86]
+];
+function taillePorteMonde(id){const [w,n]=id.split('-').map(Number);return TAILLE_PORTES[w-1]?.[n-1]??1}
+/* Stationner sur le chemin juste avant la porte ; jamais décaler le pied sur le toit voisin. */
+// 3-5 : virage serré en bord de falaise ; 78 place les deux pieds dans la chaussée, avant le coude.
+const approcheMonde=id=>id==='3-5'?78:id?.endsWith('-5')?65:52;
+function pointVoyageur(C,p,id){return C.point(Math.max(0,p.l-approcheMonde(id)))}
 function carteMonde(){
  const T=tableauxMonde(),C=cheminMonde(T),nx=nextLv(),pas=marcheMonde,fixe=calm||!!OPT.fluide;
  marcheMonde=null;
@@ -2788,17 +2893,13 @@ function carteMonde(){
   const k=ciel.length&&ciel[i%ciel.length],s=i>>1,plan=i%4,l=[30,22][i%2],x=s%2?[46,80][i%2]:[-9,38][i%2];
   return `<div class="banc" data-plan="${plan}" style="top:${((1+s)*PASM+[.05,-.02][i%2])*100/hT}%;left:${x}%;width:${l}%;margin-top:-${l*.21}%;--sens:${i%2?-1:1};--duree:${160/[4,7,10,14][plan]}s">${k?`<img src="${pic(k)}" alt="">`:'<i></i>'}</div>`
  }).join('');
- const air=artMonde.has('ciel_grue')?[0,1].map(i=>`<div class="vol v${i}"><img src="${pic('ciel_grue')}" alt=""></div>`).join(''):'';
+ const air=[0,1].map(i=>`<div class="vol v${i}" hidden aria-hidden="true"></div>`).join('');
  const echelle=WORLDS.map((w,i)=>{
   const ids=IDS.filter(k=>parseInt(k)==i+1),s=ids.reduce((a,k)=>a+scoreMonde(k),0);
   const ferme=!openLv(ids[0]);
   return `<button data-monde="${i+1}" class="${ferme?'ferme':''}" aria-label="${esc(w.n)}, ${s} lanternes sur 15${ferme?', fermé':''}"><b>${i+1}</b><span>${w.n}<small><img src="${pic('asc_lanterne_allumee')}" alt="">${s}/15 ${ferme?ico('cadenas'):''}</small></span></button>`
  }).join('');
- const geants=T.map(({g,w},i)=>{
-  if(!g)return '';
-  const [x,y,d]=g,vaincu=scoreMonde(w+'-5')>0,ferme=!openLv(w+'-1');
-  return `<img class="colosse${vaincu?' pale':ferme?' ombre':''}" data-plan="${i}" style="left:${x-d/2}%;top:${((T.length-1-i)*PASM+y/100)*100/hT}%;width:${d}%" src="${pic('asc_colosse_'+w+(vaincu?'_pale':ferme?'_ombre':''))}" alt="">`
- }).join('');
+ const geants=colossesMonde(T,hT);
  const fonds=T.map(({w,k,m},i)=>`<div class="tableau${k==T[0].k?' pied':''}" style="z-index:${i}"><img src="${pic(artMonde.has(k)?k:'monde_'+w)}" alt=""></div>`).reverse().join('');
  const mer=c=>ciel.length?[[4,-22,10,96],[1,24,35,84],[2,-14,58,92]].map(([k,x,y,l])=>`<img src="${pic('ciel_nuage_'+k)}" alt="" style="${c?'right':'left'}:${x+c*7}%;top:${y+c*9}%;width:${l}%">`).join(''):'';
  const brume=WORLDS.map((w,i)=>{
@@ -2810,8 +2911,8 @@ function carteMonde(){
   const {x,y}=C.pos[k],o=openLv(k),[w,num]=k.split('-'),b=num=='5',s=scoreMonde(k),special=b&&artMonde.has('asc_bosse_'+w);
   const porte=(special?'asc_bosse_'+w:'asc_porte_'+(w==5&&num<3?'n':w))+(o?'':'_fermee');
   const lanternes=o?[1,2,3].map(j=>`<img src="${pic('asc_lanterne_'+(j<=s?'allumee':'eteinte'))}" alt="">`).join(''):'';
-  return `<button class="nd${ouvre&&k==pas.de?' fissure':''}${o?'':' off'}${b?' boss':''}${special?' temple':''}${k==nx?' nx':''}${oathN(k)>2?' jure':''}" data-lv="${k}" style="left:${x/10}%;top:${y/C.h*100}%" ${o?'':'disabled'} aria-label="${k}, ${esc(LV[k].n)}, ${s} lanternes sur 3">
-   <img class="porte" src="${pic(porte)}" alt=""><b>${num}</b>${o?`<span>${lanternes}</span>`:''}${s?`<img class="drapeau" src="${pic('asc_banniere')}" alt="">`:''}<em>${esc(LV[k].n)}</em></button>`
+  return `<button class="nd${ouvre&&k==pas.de?' fissure':''}${o?'':' off'}${b?' boss':''}${special?' temple':''}${k==nx?' nx':''}${oathN(k)>2?' jure':''}" data-lv="${k}" data-pays="${w==5&&num<3?'n':w}" style="left:${x/10}%;top:${y/C.h*100}%;--porte-scale:${taillePorteMonde(k)}" ${o?'':'disabled'} aria-label="${k}, ${esc(LV[k].n)}, ${s} lanternes sur 3">
+   <i class="socles" aria-hidden="true"></i><img class="porte" src="${pic(porte)}" alt=""><b>${num}</b>${o?`<span>${lanternes}</span>`:''}${s?`<i class="socle-drapeau" aria-hidden="true"></i><img class="drapeau" src="${pic('asc_banniere')}" alt="">`:''}<em>${esc(LV[k].n)}</em></button>`
  }).join('');
  const lampes=artMonde.has('ciel_lanterne')?[[30,.62],[52,.5],[72,.7],[40,.34],[63,.88],[86,.6]].map(([x,y],i)=>`<span class="lampion" style="left:${x}%;top:${((T.findIndex(t=>t.w==3)<0?1:T.length-1-T.findIndex(t=>t.w==3))*PASM+y)*100/hT}%;width:${2.2+i%3*.5}%;--duree:${34+i*5}s;animation-delay:-${i*9.7}s"><img src="${pic('ciel_lanterne')}" alt=""></span>`).join(''):'';
  return top_('Carte du monde').replace('ico_etoile.webp','asc_lanterne_allumee.webp')+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${geants}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
@@ -2823,13 +2924,16 @@ function wmap(){
  const a=ascension,{T,C,id,pas,ouvre,ctrl}=a,w=$('wm'),v=H1.querySelector('.air canvas'),nav=H1.querySelector('.echelle');
  const ecoute=(el,k,f,capture=false)=>el.addEventListener(k,f,{capture,signal:ctrl.signal});
  const vols=w.querySelector('.oiseaux'),bancs=[...w.querySelectorAll('.banc')],boutons=[...nav.children],acteur=w.querySelector('.voyageur');
+ const choisirFaune=fauneMonde(a,vols);
  const cible=C.pos[id],depart=C.pos[pas?.de]||cible,prochain=C.pos[nextLv()];
  a.x=v.getContext('2d');a.or=prochain.l;
  a.geants=[...w.querySelectorAll('.colosse')].map(el=>({el,i:+el.dataset.plan,vivant:!el.classList.contains('pale')}));
  a.prochain=prochain;
  a.qi=w.querySelector('.nd.nx');
  a.part=Array.from({length:45},(_,i)=>({x:Math.random(),y:Math.random(),z:.5+Math.random(),p:i*2.4}));
- const place=(x,y)=>{acteur.style.transform=`translate(${x*a.k}px,${y*a.k}px) translate(${x<400?a.d*.5:-a.d*.5}px,-84%) translateX(${x<400?0:-100}%)`};
+ // La case epee_repos 86×92 porte le pixel d'ancre [44,91] ; le fallback reste aligné à la base.
+ const place=(x,y)=>{acteur.style.transform=`translate(${x*a.k}px,${y*a.k}px) translate(-51.16%,-98.91%)`};
+ const placeProchain=()=>place(...pointVoyageur(C,prochain,nextLv()));
  // Marqueur du voyageur : planche epee_repos existante, sans charger tout le pack pixel.
  const vImg=acteur.querySelector('img'),vCan=acteur.querySelector('canvas');
  const p=typeof PXP!=='undefined'&&PXP.epee_repos;
@@ -2871,20 +2975,21 @@ function wmap(){
   a.scroll=w.scrollTop+a.haut/2;
   const i=clamp(T.length-1-Math.floor((a.scroll-.07*a.h)/a.p),0,T.length-1),n=T[i].w;
   if(i!=a.plan){a.plan=i;vols.style.transform=`translateY(${(T.length-1-i)*PASM*100}%)`}
-  if(n!=a.actif){a.actif=n;boutons.forEach((b,j)=>b.setAttribute('aria-current',j+1==n?'true':'false'))}
+  if(n!=a.actif){a.actif=n;choisirFaune(n);boutons.forEach((b,j)=>b.setAttribute('aria-current',j+1==n?'true':'false'))}
   if(!a.fixe)bancs.forEach((b,j)=>{const dy=a.scroll-a.p*(1+Math.floor(j/2));b.style.transform=`translateY(${clamp(dy,-a.h,a.h)*(.025+.025*Number(b.dataset.plan))}px)`})
  }
  function tailleMonde(){
   const y=a.k&&a.scroll/a.k;
   a.large=w.clientWidth;a.haut=w.clientHeight;a.k=a.large/1000;a.h=a.large*9/16;a.p=a.h*PASM;
+  vols.style.setProperty('--faune-ecran',a.large+'px');
   a.d=a.qi.offsetWidth;
   v.width=Math.min(1280,a.large);v.height=Math.round(v.width*a.haut/a.large);
   a.x.setTransform(v.width/a.large,0,0,v.height/a.haut,0,0);
-  centre(y||depart.y+decal(pas?.de||id));place(prochain.x,prochain.y);defile()
+  centre(y||depart.y+decal(pas?.de||id));placeProchain();defile()
  }
  function fin(){
   if(!a.film)return;
-  a.film=false;centre(cible.y+decal(id));place(prochain.x,prochain.y);
+  a.film=false;centre(cible.y+decal(id));placeProchain();
   H1.classList.remove('grimpe','revele','enRoute');w.querySelector('.fissure')?.classList.remove('fissure');H1.querySelectorAll('.ouverture,.annonce,.passer').forEach(e=>e.remove());
   if(a.fiche)sheet(a.fiche)
  }
@@ -2899,7 +3004,9 @@ function wmap(){
   const t=a.t,f=clamp(ouvre?(t-.75)/2.8:t/duree,0,1),q=f*f*(3-2*f);
   if(!pas){centre(cible.y+decal(id)+(1-q)*a.haut*.16/a.k);return}
   const [x,y]=C.point(lerp(depart.l,cible.l,q));
-  centre(y+lerp(decal(pas.de),decal(id),q));place(x,y);
+  centre(y+lerp(decal(pas.de),decal(id),q));
+  const trajet=lerp(depart.l,cible.l,q)-lerp(approcheMonde(pas.de),approcheMonde(id),q);
+  place(...C.point(Math.max(0,trajet)));
   if(ouvre){
    a.lumiere=lerp(depart.l,cible.l,clamp((t-.45)/2.55,0,1));
    if(t>=3.55&&t-dt<3.55)H1.classList.add('revele')
@@ -2958,10 +3065,10 @@ function mondeFx(dt){
  for(const {el,i,vivant} of a.geants){
   const yeux=T[i].g,[x,y,d]=yeux,D=d*W/100,Y=(T.length-1-i)*h+y*a.h/100-y0;
   if(Y>H+10||Y+D<0)continue;
-  const phase=t*TAU/5+i,dx=6*Math.sin(phase),z=1+.015*Math.cos(phase);
-  el.style.transform=`translateX(${dx}px) scale(${z})`;
+  const phase=t*TAU/5+i,z=1+.006*Math.cos(phase);
+  el.style.transform=`scale(${z})`;
   if(vivant)for(let j=3;j<7;j+=2){
-   const X=x*W/100+dx+(yeux[j]/100-.5)*D*z,V=Y+D+(yeux[j+1]/100-1)*D*z,R=D*.045;
+   const X=x*W/100+(yeux[j]/100-.5)*D*z,V=Y+D+(yeux[j+1]/100-1)*D*z,R=D*.045;
    c.globalAlpha=.78+.2*Math.sin(phase*2);c.drawImage(glo(i==3?'255,60,30':'255,157,39'),X-R,V-R,2*R,2*R);
    c.fillStyle='#fff5b0';c.beginPath();c.arc(X,V,D*.005,0,TAU);c.fill()
   }
