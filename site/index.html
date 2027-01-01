@@ -1922,7 +1922,6 @@ body.gros .tch .tl{font-size:20px}body.gros .tch .tdit{font-size:19px}
 #sheet .precombat .atg b{font:400 16px/1.1 var(--t);margin-right:6px}
 #sheet .precombat .atg em{font:700 13px/1.1 "Alegreya Sans",sans-serif;color:var(--k)}
 :root #sheet .precombat .atg small{display:block;font:500 13.5px/1.15 "Alegreya Sans",sans-serif;color:#e4d8bf;text-align:left;margin-top:1px}
-body.gros #sheet .precombat .atg small{font-size:14.5px}
 #sheet .precombat .atp .p1-pick-head{margin-bottom:3px;flex-wrap:nowrap}
 #sheet .precombat .atp .p1-pick-head h4{margin:0}
 :root #sheet .precombat .atp button.atf{flex:none;height:32px;min-height:0;padding:0 12px;border:1px solid #a9783a;border-image:none;border-radius:2px;background:linear-gradient(#24424a,#0d1f27);color:#f6e8ce;font:700 14px/1 "Alegreya Sans",sans-serif;cursor:var(--cua,pointer)}
@@ -1930,6 +1929,11 @@ body.gros #sheet .precombat .atg small{font-size:14.5px}
 @media (max-width:850px),(max-height:620px){:root #sheet .precombat .atp button.atf{height:44px}#sheet .precombat .eqh{flex-wrap:wrap}:root #sheet .precombat .atc button{height:50px}#sheet .precombat .atc i,#sheet .precombat .atc canvas{width:44px;height:44px}}
 @media (max-width:600px){#sheet .precombat .atg{grid-template-columns:1fr}}
 #sheet .precombat .atg .atn{margin:0 0 0 6px;vertical-align:1px}
+/* texte agrandi : le panneau garde sa hauteur, les lignes se resserrent */
+body.gros #sheet .precombat .atc>span{font-size:17px}body.gros #sheet .precombat .atg b{font-size:18px}body.gros #sheet .precombat .atg em,body.gros #sheet .precombat .atn{font-size:15px!important}
+:root body.gros #sheet .precombat .atg small{font-size:16px;line-height:1.05}:root body.gros #sheet .precombat .atg button{column-gap:6px;padding:0 22px 0 4px;min-height:46px}#sheet .precombat .atg b{white-space:nowrap}:root body.gros #sheet .precombat .atp button.atf{font-size:16px}
+:root body.gros #sheet .precombat .pre-dif-note{margin-bottom:0}:root body.gros #sheet .precombat .tp{margin-top:3px}
+@media (min-width:1000px) and (min-height:621px){:root body.gros #sheet .precombat .bd{padding-bottom:18px}}
 /* Curseur du joueur (specs/curseur.md) : --cu au repos, --cua sur ce qui se clique ou se prend. */
 html{cursor:var(--cu,auto)}a[href]{cursor:var(--cua,pointer)}
 .sh.reg .cbt{display:none}
@@ -2192,6 +2196,8 @@ Object.assign(P,{
  autel:{s:1,n:'Autel',c:60,k:'#ffd34a',t:'Rapporte de l’argent à la fin de chaque vague.',R:[0,0],v:[28,45],h:56,f:['28 argent à la fin de chaque vague','45 argent à la fin de chaque vague'],o:'Pose-le tôt. Il se revend 70 % de son prix.'},
  sceau:{s:1,n:'Sceau d’envol',c:50,k:'#7fe6c8',t:'Posé sur le chemin, il projette en l’air les ennemis qui passent.',R:[55,70],v:[1,2],cd:[6,4],h:34,f:['Projette les ennemis, puis se recharge 6 s','Se recharge en 4 s et soulève aussi les lourds'],o:'Tes disciples les frappent ensuite en plein vol.'},
  source:{s:1,n:'Source de qi',c:40,k:'#6fd8ff',t:'Chaque ennemi vaincu près d’elle charge ta technique ultime.',R:[150,150],v:[3,5],h:52,f:['3 qi par ennemi vaincu autour d’elle','5 qi par ennemi vaincu autour d’elle'],o:'Pose-la là où les ennemis tombent.'}});
+/* « 10 % » et « 8 s » ne se coupent jamais en fin de ligne. */
+for(const k in P)if(P[k].s){const q=P[k],i=t=>t.replace(/(\d) (?=%|s\b)/g,'$1\u00a0');q.f=q.f.map(i);q.o=i(q.o)}
 const solo=k=>!!P[k]?.s,atR=g=>P[g.k].R[g.l-1],atV=g=>P[g.k].v[g.l-1],vraiG=()=>G.ga.filter(g=>!solo(g.k));
 /* Un vrai portail donne deux faces, un objet une seule phrase. */
 const atFaces=(k,l=1)=>solo(k)?[['Effet',P[k].f[l-1]],['À savoir',P[k].o]]:PF[k].f;
@@ -2211,9 +2217,11 @@ const atRond=(x,y,R,k)=>{c.save();c.beginPath();c.arc(x,y,R,0,TAU);c.fillStyle=k
 const AT_I={},AT_P={},atIm=k=>AT_P[k]??=im_('atout_'+k,i=>{AT_I[k]=i;thumbs();dirty=true}),atH=k=>P[k].h;
 /* x, y : le pied de l'objet, h : sa hauteur. Sans image, un pilier à sa couleur. */
 function atDes(k,x,y,h,u){const i=AT_I[k];if(!i){atIm(k);post(x,y,P[k].k,u);return}const w=h*i.width/i.height;c.save();if(k!='sceau'){c.fillStyle='#15121a55';c.beginPath();c.ellipse(x,y-1,w*.46,w*.15,0,0,TAU);c.fill()}c.imageSmoothingQuality='high';c.drawImage(i,x-w/2,k=='sceau'?y-h/2:y-h+4*u,w,h);c.restore()}
+/* Un disciple placé juste derrière reste visible : l'objet devient transparent. */
+const atCache=(g,h,u)=>g.k!='sceau'&&G.to.some(t=>{const dx=Math.abs(t.x-g.p[0][0]),dy=g.p[0][1]-t.y;return dx<34*u&&dy>=0&&dy<h*.85});
 function atDraw(g,u){const k=g.k,[x,y]=g.p[0],h=atH(k)*u*(g.l>1?1.16:1),T=P[k].cd,pret=!(g.c>0);if(!paused)g.fl-=.016;if(tw==g&&atR(g))atRond(x,y,atR(g),P[k].k);
- if(g.l>1||g.fl>0){c.save();c.globalAlpha=g.fl>0?.85:.45;c.drawImage(glo([1,3,5].map(i=>parseInt(P[k].k.slice(i,i+2),16)).join()),x-h*.8,y-h*.95,h*1.6,h*1.5);c.restore()}
- c.save();if(k=='sceau'&&!pret)c.globalAlpha=.55;if(k=='cloche'&&g.fl>0&&!calm){c.translate(x,y);c.rotate(Math.sin(g.fl*40)*.06*g.fl*2);c.translate(-x,-y)}atDes(k,x,y,h,u);c.restore();
+ if(k!='sceau'||g.l>1||g.fl>0){c.save();c.globalAlpha=g.fl>0?.85:g.l>1?.45:.26;c.drawImage(glo([1,3,5].map(i=>parseInt(P[k].k.slice(i,i+2),16)).join()),x-h*.8,y-h*.95,h*1.6,h*1.5);c.restore()}
+ c.save();if(k=='sceau'&&!pret||atCache(g,h,u))c.globalAlpha=.55;if(k=='cloche'&&g.fl>0&&!calm){c.translate(x,y);c.rotate(Math.sin(g.fl*40)*.06*g.fl*2);c.translate(-x,-y)}atDes(k,x,y,h,u);c.restore();
  if(T&&!pret&&G.ph=='wave'){const r=1-g.c/T[g.l-1];c.save();c.lineCap='round';c.lineWidth=5*u;c.strokeStyle='#15121aaa';c.beginPath();c.ellipse(x,y+2*u,23*u,9*u,0,0,TAU);c.stroke();c.lineWidth=3*u;c.strokeStyle=P[k].k;c.beginPath();c.ellipse(x,y+2*u,23*u,9*u,0,-Math.PI/2,-Math.PI/2+TAU*r);c.stroke();c.restore()}
  if(tw==g){c.lineWidth=3*u;c.strokeStyle='#d4213d';c.beginPath();c.ellipse(x,y,26*u,11*u,0,0,TAU);c.stroke()}}
 function atFantome(u){const g=ghost,k=sel;if(k=='sceau'){c.save();c.lineWidth=52;c.lineJoin='round';c.strokeStyle=P.sceau.k+'33';c.beginPath();for(const r of RT)r.T.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.restore()}if(!g)return;const ok=atLibre(k,g.x,g.y),R=P[k].R[0];if(R)atRond(g.x,g.y,R,ok?P[k].k:'#d4213d');
@@ -5252,7 +5260,7 @@ function end(win){if(!attract)oubli();const av=avance(),re=Math.max(1,G.q.length
  setTimeout(()=>{SH.innerHTML=`<div class="silk sh fin ${win?'win':t?'win':'lose'}" role="dialog" aria-modal="true" aria-labelledby="titreFin"><div class="top"><img src="${pic('monde_'+cur.id[0])}" alt=""></div><div class="finSide"><div class="finDetail" tabindex="0" role="region" aria-label="Résultats et récompenses"><div class="finContent">${cur.m=='camp'&&win?`<div class="bigst">${[0,1,2].map(i=>`<img src="${pic(i<o.st?'ico_lanterne':'ico_lanterne_vide')}" class="${i<o.st?'y':''}" style="--i:${i}" alt="">`).join('')}</div>`:''}
 <h2 id="titreFin">${t?`Vague ${G.w}${o.rec?', nouveau record !':''}`:win?enfer_()?o.st==3?'L’Enfer plie devant toi':'Tu sors vivant de l’Enfer':o.st==3?'Défense parfaite':'La secte est sauvée':av>.9?'Si près du but !':enfer_()?'L’Enfer t’a repris':'Tu te réveilles, dix ans plus tôt'}</h2>${!win&&!t?defaite(av,b0,re,i):''}
 <div class="gain"><span>${ico('jade')}<b data-c="${o.jade}">+${o.jade}</b></span><span><i class="xp">XP</i><b>+${o.xp}</b></span></div>${merAide(win)}${win&&cur.m=='camp'&&cur.dif==3&&!nx&&IDS[i+1]?`<p class="gf enf">Niveau ${numLv(IDS[i+1])} en Enfer : gagne-le d’abord avec 3 lanternes, dans une autre difficulté.</p>`:''}${win&&cur.m=='camp'&&cur.dif<3&&o.st>2&&!o.enf0?`<p class="gf enf">Mode Enfer ouvert pour ce niveau${o.r1<GRADE_ENF?`. Grade conseillé : ${GRADE_ENF+1}, <span style="white-space:nowrap">${rname(GRADE_ENF)}</span>`:''}</p>`:''}${o.r1>o.r0?`<p class="gf">Ta secte passe au grade ${o.r1+1} : ${rname(o.r1)}</p>`:''}
-${g?`<div class="gift">${D[g[1]]?spriteUi(g[1]):`<img src="${pic('ico_coffre_ouvert')}" alt="">`}<div><small>${D[g[1]]?'Nouveau disciple':solo(g[1])?'Nouvel atout':'Nouveau portail'}</small><b>${(D[g[1]]||P[g[1]]).n}</b><span>${(D[g[1]]||P[g[1]]).t}${solo(g[1])?' Choisis tes trois atouts dans la fiche du niveau.':''}</span></div></div>`:''}
+${g?`<div class="gift">${D[g[1]]?spriteUi(g[1]):`<img src="${pic(solo(g[1])?'atout_'+g[1]:'ico_coffre_ouvert')}" alt=""${solo(g[1])?' style="object-fit:contain"':''}>`}<div><small>${D[g[1]]?'Nouveau disciple':solo(g[1])?'Nouvel atout':'Nouveau portail'}</small><b>${(D[g[1]]||P[g[1]]).n}</b><span>${(D[g[1]]||P[g[1]]).t}${solo(g[1])?' Choisis tes trois atouts dans la fiche du niveau.':''}</span></div></div>`:''}
 ${ultRewards(o.ultGifts,o.ultMissed)}<div class="mas">${o.ma.map(([k,a,b])=>{const x=S.ma[k],n=b<10?MXP[b]:x,p=MXP[b-1];return`<div data-k="${k}" class="${b>a?'up':''}">${spriteUi(k,D[k].n)}<div class="bar" style="--v:${b<10?(x-p)/(n-p)*100:100}%"></div><small>${b>a?`Maîtrise ${b} !`:`Maîtrise ${b}`}</small></div>`}).join('')}</div>${up.length?`<p class="nt">${up.map(m=>`${D[m[0]].n} : ${(t=>t.charAt(0).toLowerCase()+t.slice(1))(vy(m[0],MP[m[2]-1]))}`).slice(0,2).join('. ')}.</p>`:''}
 ${cur.m=='camp'&&win?serl(cur.id,S.se?.[cur.id]||0,o.s0):''}${bilan_(s,g)}
 ${mem.length?`<h3>Garde un souvenir et recommence</h3><div class="opts">${mem.map((k,i)=>`<button class="cd ${CARD[k].r}" data-act="m${i}">${cardIn(k,1)}</button>`).join('')}</div>`:''}
