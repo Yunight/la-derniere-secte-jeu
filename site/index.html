@@ -1741,6 +1741,37 @@ body.gros .ult-collection .ult-card-body>small,body.gros .ult-collection .ult-ca
 .ult-mark,.ult-summary>i,.ult-rewards span>i{border:0;background:none;border-radius:0}.ult-mark img,.ult-summary>i img,.ult-rewards span>i img{display:block;width:100%;height:100%;object-fit:contain}
 .ult-mark{width:72px;height:72px}.ult-summary>i{width:54px;height:54px}.ult-picker .ult-mark{width:50px;height:50px}.ult-card.off .ult-mark{opacity:.5}
 @media(min-width:1600px){.ult-collection .ult-mark{width:88px;height:88px}}@media(max-height:560px),(max-width:760px){.ult-mark{width:48px;height:48px}.ult-picker .ult-mark{width:40px;height:40px}.ult-summary>i{width:44px;height:44px}}
+/* Collection sur PC : six rouleaux peints côte à côte, les onze techniques visibles sans défiler (specs/revue-visuelle.md). */
+@media(min-width:1000px) and (min-height:621px){
+ #hub.techniques .ult-collection{zoom:var(--z);max-width:1260px;padding:8px 10px 14px;overflow:hidden;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto auto;gap:10px 11px;align-self:center}
+ #hub.techniques{background:#07131b url(assets/chibi/monde_encre.webp) 50% 100%/cover}
+ #hub.techniques .ult-grid{display:contents}
+ #hub.techniques .ult-grid section{grid-row:1/4;position:relative;display:flex;flex-direction:column;min-height:0;padding:12px 9px 9px;border:0 solid #0000;border-image:url(assets/chibi/ui_carte.webp) 55 fill/26px stretch}
+ #hub.techniques .ult-grid section:first-child{grid-row:1/2;grid-column:1}
+ #hub.techniques .ult-grid section:before{content:"";position:absolute;inset:7px 7px auto;height:46%;background:var(--sc) 50% 30%/cover;opacity:.62;-webkit-mask:linear-gradient(#000 30%,#0000);mask:linear-gradient(#000 30%,#0000)}
+ #hub.techniques .ult-grid section:nth-child(1){--sc:url(assets/chibi/monde_1.webp)}#hub.techniques .ult-grid section:nth-child(2){--sc:url(assets/chibi/monde_1.webp)}#hub.techniques .ult-grid section:nth-child(3){--sc:url(assets/chibi/monde_2.webp)}#hub.techniques .ult-grid section:nth-child(4){--sc:url(assets/chibi/monde_3.webp)}#hub.techniques .ult-grid section:nth-child(5){--sc:url(assets/chibi/monde_4.webp)}#hub.techniques .ult-grid section:nth-child(6){--sc:url(assets/chibi/monde_5.webp)}
+ #hub.techniques .ult-grid section:first-child:before{display:none}
+ #hub.techniques .ult-grid h3{position:relative;height:50px;margin:0 0 6px;display:grid;place-items:center;text-align:center;font-size:20px;line-height:1;color:#fff0d2;text-shadow:0 1px 2px #000,0 0 9px #000,0 0 14px #000}
+ #hub.techniques .ult-grid section>div{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+ #hub.techniques .ult-card{flex:1 1 0;min-height:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:9px 9px 8px;text-align:center;background:linear-gradient(#0a141bcc,#0a141bf2 46%);border:1px solid #8a6534;border-radius:3px!important;box-shadow:none;transition:transform .14s,border-color .14s}
+ #hub.techniques .ult-card:hover:not(.off){transform:translateY(-3px);border-color:#ffdc97;background:linear-gradient(#1c2a31d9,#0e1a21f2 46%)}
+ #hub.techniques .ult-card.on{border:2px solid #ffc65b;padding:8px 8px 7px;background:radial-gradient(75% 48% at 50% 22%,color-mix(in srgb,var(--uk) 34%,#0000),#0000),linear-gradient(#0e1a21e6,#1e1710f5)}
+ #hub.techniques .ult-card .ult-mark{width:84px;height:84px;flex:none}
+ #hub.techniques .ult-card.off .ult-mark{opacity:.42}
+ #hub.techniques .ult-card.off .ult-card-body>:is(b,span,small){opacity:.78}
+ #hub.techniques .ult-card-body{flex:1;align-items:center;gap:4px;width:100%}
+ #hub.techniques .ult-card-body>b{font-size:19px;line-height:1.05}
+ #hub.techniques .ult-card-body>small{font-size:14px}
+ #hub.techniques .ult-card-body>span{font-weight:500;font-size:15px;line-height:1.18}
+ #hub.techniques .ult-card-body>em{margin-top:auto;font-size:13.5px;text-align:center;justify-content:center;line-height:1.1}
+ #hub.techniques .ult-intro{grid-column:1;grid-row:2;margin:0;padding:12px 10px;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;text-align:center;background:linear-gradient(#0a141bd9,#0a141bf2);border:1px solid #8a6534;border-radius:3px}
+ #hub.techniques .ult-intro h2{display:none}
+ #hub.techniques .ult-intro p{font-size:15px;line-height:1.22;margin:0 0 6px}
+ #hub.techniques .ult-intro>b{font-size:34px;line-height:1}
+ #hub.techniques .ult-back{grid-column:1;grid-row:3;margin:0;width:100%;min-width:0;padding-inline:4px;font-size:15.5px}
+ body.gros #hub.techniques .ult-card .ult-mark{width:74px;height:74px}body.gros #hub.techniques .ult-card-body>b{font-size:20px}body.gros #hub.techniques .ult-card-body>span{font-size:16.5px;line-height:1.14}body.gros #hub.techniques .ult-card-body>small,body.gros #hub.techniques .ult-card-body>em{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#hub.techniques .ult-card{transition:none}}
 
 /* Mode test : repère persistant et sortie explicite, sans couvrir les contrôles. */
     .qa-mode{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:32px;padding:4px 10px;border:1px solid #e1b76a;border-radius:4px;background:#30251e;color:#ffe9b6;font:700 14px/1.1 "Alegreya Sans",sans-serif;text-decoration:none;white-space:nowrap;pointer-events:auto}
