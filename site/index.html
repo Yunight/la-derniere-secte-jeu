@@ -1370,6 +1370,72 @@ html.rot #sheet .finDetail{touch-action:none}
 #hub.bestiaire .bst .fb.lieu{background:#0b1d28}#hub.bestiaire .bst .fb.lieu .dec{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}#hub.bestiaire .bst .fb.lieu:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#081118f5 0,#081118d9 34%,#08111840 66%,#0811181a)}#hub.bestiaire .bst .fb.lieu>:is(.pt,.ft){z-index:2}
 #hub.bestiaire .rea li.reste{grid-column:1/-1;display:flex;align-items:center;gap:16px;min-height:0}#hub.bestiaire .rea li.reste i{display:flex;gap:7px;flex:none}#hub.bestiaire .rea li.reste u{width:15px;height:15px;transform:rotate(45deg);border:2px solid #8a6534;background:#0a0f13}
 @media(max-height:500px){#hub.quetes .cols.tabl{gap:8px;padding:4px 12px 12px}#hub.quetes .tabl .jour{grid-template-rows:auto 128px;flex:none}#hub.quetes .tabl .faits{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto;grid-auto-rows:124px;flex:none}#hub.quetes .qv b,#hub.quetes .faits .qv b{font-size:16px!important}#hub.quetes .qt{left:10px;right:10px;bottom:8px}}
+/* Fiche de niveau : le terrain à défendre en grand (specs/revue-visuelle.md). */
+#sheet .precombat .hd{position:relative;overflow:hidden;margin:0;border-radius:4px;background:#10272e;box-shadow:0 0 0 1px #8b6636}
+#sheet .precombat .hd .ter{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:2080/720;transform:translate(-57%,-50%);inset-inline-end:auto;padding:0;background:none}
+:root #sheet .precombat .hd .ter>img{display:block;width:100%;height:100%;object-fit:cover}
+#sheet .precombat .ter>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sheet .precombat .ter path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sheet .precombat .ro{stroke:#3a0d08;stroke-opacity:.5;stroke-width:15}
+#sheet .precombat .rt{stroke:#ffd27a;stroke-width:7;stroke-dasharray:2 26;animation:rte 1.1s linear infinite}
+@keyframes rte{to{stroke-dashoffset:-28}}
+#sheet .precombat .tf{position:absolute;height:21%;aspect-ratio:1;transform:translate(-50%,-86%)}
+#sheet .precombat .tf.bs{height:31%}
+#sheet .precombat .tf>*{display:block;width:100%;height:100%;object-fit:contain}
+#sheet .precombat .tf.off{opacity:.8}
+#sheet .precombat .porte{position:absolute;transform:translate(-50%,40%);padding:2px 9px 3px;border:1px solid #d8a84e;border-radius:3px;background:#10161af0;color:#ffe2a4;font:700 14px/1.15 "Alegreya Sans",sans-serif;white-space:nowrap}
+#sheet .precombat .hd>.ti{position:absolute;inset:0 0 auto;padding:12px 16px 30px;background:linear-gradient(#08191fd8,#08191f90 55%,transparent)}
+#sheet .precombat .hd small{display:block;font:700 clamp(15px,calc(1.05*var(--vw)),17px)/1.1 "Alegreya Sans",sans-serif;color:#f6d88e}
+#sheet .precombat .hd h2{color:#fff3dc;font-size:clamp(28px,calc(2.2*var(--vw)),38px);margin:3px 0 0;line-height:1.04;overflow-wrap:anywhere;text-wrap:balance;text-align:left}
+@media(min-width:851px) and (min-height:621px){
+ :root #sheet>.sh.precombat,:root #sheet>.sh.precombat:has(.tp){grid-template-rows:minmax(0,1fr) auto;zoom:var(--z,1);width:min(calc(100*var(--vw)/var(--z,1) - 48px),1232px);max-height:calc(100*var(--dvh)/var(--z,1) - 28px)}
+ :root #sheet>.sh.precombat>.bd,:root #sheet>.sh.precombat:has(.tp)>.bd{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);grid-template-rows:auto 1fr;gap:10px 20px}
+ #sheet .precombat .pre-intel{grid-row:1/3}
+ :root #sheet>.sh.precombat>.bd>.ult-prep{grid-column:2;align-self:start}
+ /* Un choix ouvert : l'ultime repasse dessous, sur toute la largeur. */
+ #sheet .precombat:has(.tp,.ult-picker) .pre-intel{grid-row:1}
+ :root #sheet>.sh.precombat:has(.tp,.ult-picker)>.bd>.ult-prep{grid-column:1/-1}
+ #sheet .precombat .hd{flex:1 1 auto;min-height:clamp(200px,calc(29*var(--dvh)/var(--z,1)),420px)}
+ :root #sheet>.sh.precombat>.x{top:18px}
+ #sheet .precombat .pre-config{padding-top:14px}
+ /* Plus de douze disciples à choisir : trois rangées de six, les noms restent entiers. */
+ #sheet .precombat .p1-options:has(>:nth-child(13)){grid-template-columns:repeat(12,minmax(0,1fr))}
+ :root #sheet .precombat .p1-options:has(>:nth-child(13)) button{grid-column:span 2;height:64px;gap:0}
+ #sheet .precombat .p1-options:has(>:nth-child(13)) :is(img,svg.spriteUi){height:40px}
+ #sheet .precombat .pre-config>h3:first-child{margin-right:56px!important}
+}
+@media(max-width:850px),(max-height:620px){
+ :root #sheet>.sh.precombat{grid-template-rows:minmax(0,1fr) auto}
+ #sheet .precombat .hd{height:118px;flex:none}
+ #sheet .precombat .hd .ter{height:auto;width:100%;transform:translate(-50%,-50%)}
+ #sheet .precombat .hd h2{font-size:25px}
+ #sheet .precombat .hd>.ti{padding-right:64px}
+ #sheet .precombat .tf,#sheet .precombat .porte{display:none}
+}
+/* --z agrandit toute la fiche : mêmes mesures qu'en 1280x720 sur les grands écrans. */
+@media(min-width:1200px) and (min-height:621px){
+ #sheet .precombat .hd h2{font-size:30px}
+ #sheet .precombat .hd small{font-size:15px}
+ :root #sheet .precombat .bd h3{font-size:19px}
+ #sheet .precombat .bd p{font-size:15px}
+ :root #sheet .precombat .en>span{height:62px!important}
+ #sheet .precombat .en>span img,#sheet .precombat .en>span svg.spriteUi{width:42px;height:42px}
+ #sheet .precombat .en>span::after{font-size:12.5px}
+ :root #sheet>.sh.precombat .df button{min-height:104px}
+ #sheet .precombat .df button b{font-size:19px}
+ :root #sheet .precombat .tm button{height:82px}
+ #sheet .precombat .tm img,#sheet .precombat .tm svg.spriteUi{height:52px}
+ #sheet .precombat .pre-dif-note,#sheet .precombat .pre-grade{font-size:14.5px}
+ #sheet .precombat .ser li{font-size:15.5px}
+ #sheet>.sh.precombat>.big b{font-size:25px}
+ :root #sheet>.sh.precombat:has(.tp){gap:8px;padding-block:16px 14px;max-height:calc(100*var(--dvh)/var(--z,1) - 24px)}
+ #sheet .precombat:has(.tp) .pre-config,#sheet .precombat:has(.tp) .pre-intel{gap:4px}
+ :root #sheet>.sh.precombat:has(.tp) .df button{min-height:94px;padding-block:5px!important}
+ #sheet .precombat:has(.tp) .tm img,#sheet .precombat:has(.tp) .tm svg.spriteUi{height:45px}
+ :root #sheet .precombat:has(.tp) .tp{padding-block:5px}
+ #sheet .precombat:has(.tp) .porte{display:none}
+}
+@media(prefers-reduced-motion:reduce){#sheet .precombat .rt{animation:none}}
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -4243,9 +4309,17 @@ function preChoisirDif(i,b){
  }
  b.focus({preventScroll:true})
 }
+/* Fiche de niveau : le vrai terrain, la route à tenir et les ennemis déjà rencontrés qui la remontent. */
+function terrain_(id,L){const g=GEO[id].land,P=g.p,lon=p=>p.slice(1).reduce((s,b,i)=>s+Math.hypot(b[0]-p[i][0],b[1]-p[i][1]),0);
+ const pt=(p,d)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l)return[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l];d-=l}return p[p.length-1]};
+ // Chaque route s'arrête à la porte ; les ennemis se répartissent entre le bord visible et elle.
+ const R=P.map(p=>{const q=[];for(const s of p){if(s[0]>g.gate[0]){q.push([...g.gate]);break}q.push(s)}return q}),n=L.length;
+ // Places possibles : sur la route, hors du titre et loin de la porte.
+ const lib=R.map(p=>{const q=[],r=[],t=lon(p);for(let d=p[0][0]<0?620:130;d<t-150;d+=15){const a=pt(p,d);r.push(a);if(a[1]>330||a[0]>1330&&a[1]>130)q.push(a)}return q.length>9?q:r}),f=L.map((k,i)=>{const q=lib[i%R.length],m=Math.ceil((n-i%R.length)/R.length),r=Math.floor(i/R.length),[x,y]=q[Math.round((q.length-1)*(m-1-r+.5)/m)]||g.gate;return{k,x,y}}).sort((a,b)=>a.y-b.y);
+ return`<div class="ter"><img src="${pic(mapImg(id,'land'))}" alt=""><svg viewBox="0 0 ${g.W} ${g.H}" aria-hidden="true">${R.map(p=>{const d='M'+p.map(a=>a.join(' ')).join('L');return`<path class="ro" d="${d}"/><path class="rt" d="${d}"/>`}).join('')}</svg>${f.map(({k,x,y})=>`<span class="tf${S.vu[k]?'':' off'}${E[k].boss?' bs':''}" style="left:${(x/g.W*100).toFixed(2)}%;top:${(y/g.H*100).toFixed(2)}%" aria-hidden="true">${spriteUi(k,'','',!S.vu[k])}</span>`).join('')}<b class="porte" style="left:${(g.gate[0]/g.W*100).toFixed(2)}%;top:${(g.gate[1]/g.H*100).toFixed(2)}%">Ta porte</b></div>`}
 function draw_(){const{id,dif,pickAt}=sL,l=LV[id],s=S.lv[id]||[0,0,0];S.team=S.team.filter(k=>hasU(k)&&D[k]).slice(0,6);if(!S.team.length)S.team=['paume'];setCur(id,dif);const candidats=units().filter(k=>!S.team.includes(k)),cols=Math.max(1,candidats.length<=5?candidats.length:Math.ceil(candidats.length/2)),nomSlot=S.team[pickAt];const seen_=[...new Set([...l.m,...(l.mid?[l.mid]:[]),...(bossFin(id,dif)?[bossFin(id,dif)]:[])])],g=!won(id)&&GIFT[id]&&!hasU(GIFT[id][1])&&GIFT[id];
- SH.innerHTML=`<div class="silk sh precombat" role="dialog" aria-modal="true" aria-label="${l.n}"${dif==3?' data-enfer':''}><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="hd"><img src="${pic(id=='1-1'?'map_large':`map_${id}_large`)}" alt=""><div><small>${WORLDS[id[0]-1].n}, niveau ${numLv(id)}</small><h2>${l.n}</h2></div></div>
-<div class="bd"><section class="pre-intel" aria-label="Menaces et serments"><div class="inf"><h3>Menaces · ${l.w} vagues</h3>${bossFin(id,dif)?`<p class="pre-boss"><b>Boss final</b> ${E[bossFin(id,dif)].n}</p>`:''}<div class="en" style="--pre-foes:${Math.min(4,seen_.length)}">${seen_.map(k=>`<span class="${S.vu[k]?'':'off'}" data-pre-n="${S.vu[k]?E[k].n:'Inconnu'}" title="${S.vu[k]?E[k].n+' : '+E[k].i:'Inconnu'}">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}</span>`).join('')}</div>${l.mod?`<p class="md"><b>${MOD[l.mod].n}</b> ${MOD[l.mod].t}</p>`:''}${dif==3?`<p class="md loi"><b>Loi d’Enfer : ${MOD[loiDe(id)].n}</b> ${MOD[loiDe(id)].t}. Le ciel ne t’aide plus.</p>`:''}${g?`<p class="gf">${ico('coffre')}Première victoire : ${D[g[1]]?'le disciple '+D[g[1]].n:'le portail '+P[g[1]].n}</p>`:''}</div><div class="pre-serments">${serl(id,S.se?.[id]||0)}</div></section><section class="pre-config" aria-label="Difficulté et équipe"><h3>Difficulté</h3>
+ SH.innerHTML=`<div class="silk sh precombat" role="dialog" aria-modal="true" aria-label="${l.n}"${dif==3?' data-enfer':''}><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="bd"><section class="pre-intel" aria-label="Terrain, menaces et serments"><div class="hd">${terrain_(id,seen_)}<div class="ti"><small>${WORLDS[id[0]-1].n}, niveau ${numLv(id)}</small><h2>${l.n}</h2></div></div><div class="inf"><h3>Menaces · ${l.w} vagues</h3>${bossFin(id,dif)?`<p class="pre-boss"><b>Boss final</b> ${E[bossFin(id,dif)].n}</p>`:''}<div class="en" style="--pre-foes:${Math.min(4,seen_.length)}">${seen_.map(k=>`<span class="${S.vu[k]?'':'off'}" data-pre-n="${S.vu[k]?E[k].n:'Inconnu'}" title="${S.vu[k]?E[k].n+' : '+E[k].i:'Inconnu'}">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}</span>`).join('')}</div>${l.mod?`<p class="md"><b>${MOD[l.mod].n}</b> ${MOD[l.mod].t}</p>`:''}${dif==3?`<p class="md loi"><b>Loi d’Enfer : ${MOD[loiDe(id)].n}</b> ${MOD[loiDe(id)].t}. Le ciel ne t’aide plus.</p>`:''}${g?`<p class="gf">${ico('coffre')}Première victoire : ${D[g[1]]?'le disciple '+D[g[1]].n:'le portail '+P[g[1]].n}</p>`:''}</div><div class="pre-serments">${serl(id,S.se?.[id]||0)}</div></section><section class="pre-config" aria-label="Difficulté et équipe"><h3>Difficulté</h3>
 <div class="df">${DIF.map((d,i)=>{const o=i==3?enferOuvert(id):!i||s[i-1];return`<button class="d${i}${dif==i?' on':''}" data-d="${i}" aria-pressed="${dif==i}" ${o?'':'disabled'}><b>${d.n}</b>${o?starRow(s[i]):ico('cadenas')}<small>${o?d.l+' vies':i==3?'3 lanternes pour ouvrir':'Gagne en '+DIF[i-1].n}</small><span class="p1-chosen">${dif==i?'✓ Choisie':o?'Disponible':'Verrouillée'}</span></button>`}).join('')}</div>
 <p class="pre-dif-note" data-pre-dif-note aria-live="polite">${preDifNote(dif)}</p>${dif==3?`<p class="pre-grade${rank()<GRADE_ENF?' tot':''}">${rank()<GRADE_ENF?`<b>Ta secte est trop faible.</b> Grade conseillé : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}. Le tien : ${rank()+1}, ${rname(rank())}.`:`Grade conseillé atteint : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}.`}</p>`:''}<h3>Ton équipe (${S.team.length}/6)</h3><div class="tm">${Array.from({length:6},(_,i)=>{const k=S.team[i];return`<button data-s="${i}" aria-pressed="${pickAt==i}" aria-label="${k?'Emplacement '+(i+1)+' : '+D[k].n:'Ajouter un disciple (emplacement '+(Math.min(i,S.team.length)+1)+'/6)'}" class="${pickAt==i?'on':''}">${k?`${spriteUi(k)}<small>${D[k].n}</small>`:'<em aria-hidden="true">+</em>'}</button>`}).join('')}</div>${pickAt!=null?`<div class="tp" role="group" aria-labelledby="p1-choix"><div class="p1-pick-head"><h4 id="p1-choix" data-p1-title aria-live="polite">${nomSlot?'Remplacer '+D[nomSlot].n:'Ajouter un disciple'} (emplacement ${pickAt+1}/6)</h4>${nomSlot&&S.team.length>1?`<button data-t="" data-p1-remove>Retirer ${D[nomSlot].n}</button>`:''}</div>${candidats.length?`<div class="p1-options${candidats.length<=5?' courte':''}" style="--p1-tracks:${cols*2};--p1-cols:${cols}">${candidats.map((k,i)=>`<button data-t="${k}"${candidats.length>5&&candidats.length%2&&i==cols?' class="p1-decale"':''}>${spriteUi(k)}<small>${D[k].n}</small></button>`).join('')}</div>`:'<p class="nt">Gagne des niveaux pour recruter d’autres disciples.</p>'}</div>`:''}</section>${ultPre()}</div>
 <button class="big" data-fight><b>Défendre</b></button></div>`;SH.hidden=false;SH.classList.add('open')}
