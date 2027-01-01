@@ -3926,7 +3926,7 @@ function chooseNumberPoint(x,y,w,z,blocked,W,H){
   shifts.push([l-x,0],[r-x,0],[0,t-y],[0,b-y],[l-x,t-y],[r-x,t-y],[l-x,b-y],[r-x,b-y])
  }
  let best=null,collisions=Infinity,distance=Infinity;
- for(const [a,b] of shifts){const X=Math.max(w/2+5,Math.min(W-w/2-5,x+a)),Y=Math.max(z+6,Math.min(H-8,y+b)),box=numberBox(X,Y,w,z);
+ for(const [a,b] of shifts){const X=clamp(x+a,VX0+w/2+5,VX1-w/2-5),Y=Math.max(z+6,Math.min(H-8,y+b)),box=numberBox(X,Y,w,z);
   const hits=blocked.filter(o=>boxHits(o,box)).length,d=(X-x)**2+(Y-y)**2;
   if(hits<collisions||(hits===collisions&&d<distance)){collisions=hits;distance=d;best={x:X,y:Y,box}}
   if(!hits&&!d)return best
@@ -3943,14 +3943,18 @@ function headlineBoxes(){
  }
  return boxes
 }
+/* Flèches d'amélioration, dessinées par-dessus : un total ne passe jamais dessous. Elles ne bougent pas, donc le total ne saute pas. */
+function arrowBoxes(u){return sel||mv?[]:G.to.filter(t=>t.l<3&&t!=tw&&t!=am).map(t=>({x0:ax(t)-16*u,x1:ax(t)+16*u,y0:ay(t)-16*u,y1:ay(t)+16*u}))}
 function parts(f,u){if(!PA.length)return;c.save();BM=c.getTransform();const skip=contactRingMask(PA);for(const add of[0,1]){c.globalCompositeOperation=add?'lighter':'source-over';for(const p of PA)if(!!p.add==!!add&&f(p)&&!skip.has(p))drawPa(p,u)}c.restore()}
 function ground(u){if(!DE.length&&!PA.length)return;c.save();BM=c.getTransform();for(const d of DE){const i=tx(d.s,d.c);if(!i)continue;const q=d.a/d.l,g=Math.min(1,d.a/.05);c.globalAlpha=d.al*(q<.6?1:1-(q-.6)/.4);c.setTransform(...mul(0,d.x,d.y,1,.55));c.rotate(d.r);const z=d.z*u*(.75+.25*g);c.drawImage(i,-z/2,-z/2,z,z);if(d.gl&&d.a<1.1){c.globalCompositeOperation='lighter';c.globalAlpha=(1-d.a/1.1)**2;c.drawImage(tx(d.s,d.gl),-z/2,-z/2,z,z);c.globalCompositeOperation='source-over'}}c.restore();parts(p=>p.gr&&!p.inkSol,u)}
-function numbers(u){if(!DN.length)return;c.save();c.textAlign='center';c.lineJoin='round';const plan=denseNumberPlan(DN),blocked=plan.groups.length?headlineBoxes():null;
+function numbers(u){if(!DN.length)return;c.save();c.textAlign='center';c.lineJoin='round';const plan=denseNumberPlan(DN),blocked=plan.groups.length?headlineBoxes().concat(arrowBoxes(u)):null;
  for(const d of plan.items){const q=Math.max(0,d.a)/.85,z=(17+Math.min(1.5,d.m)*17+(d.cr?7:0))*u*(1+d.b*4.5);let y=d.y-46*(1-(1-Math.min(1,q))**3)*u,x=d.x+d.s*14*q;
   c.globalAlpha=q<.6?1:Math.max(0,1-(q-.6)/.4);c.font=`800 ${z}px "Alegreya Sans",sans-serif`;c.lineWidth=z*.22;c.strokeStyle='#1a0f12e6';const n=Math.max(1,Math.round(d.v)),s=d.aggregate?n+' · '+d.targets+' cibles':n;
   if(blocked){const w=c.measureText(String(s)).width+c.lineWidth;
    if(d.aggregate){const ink=PA.find(p=>p.inkSol&&p.a<p.l&&Math.hypot(p.x-d.x,p.y-d.y)<p.inkSol.R+80);if(ink)y=Math.max(y,ink.y+ink.inkSol.R*.82+z+10)}
    if(d.aggregate||plan.groups.some(g=>Math.hypot(g.x-d.x,g.y-d.y)<160)){const p=chooseNumberPoint(x,y,w,z,blocked,map.W,map.H);x=p.x;y=p.y;blocked.push(p.box)}else blocked.push(numberBox(x,y,w,z))}
+  /* aucun chiffre coupé par le bord visible de la carte */
+  const m=c.measureText(String(s)).width/2+z*.11+3;x=clamp(x,VX0+m,VX1-m);
   c.strokeText(s,x,y);c.fillStyle=d.c;c.fillText(s,x,y)
  }c.restore()}
 /* pièces et perles de qi, dans l'espace de l'écran : elles jaillissent puis filent vers leur compteur */
