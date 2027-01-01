@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Dernière Secte</title><link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="La Dernière Secte : démo jouable de tower defense wuxia / murim dans un univers xianxia. Chemin classique, disciples à poser librement, 5 mondes, 25 niveaux, disciples à débloquer et passifs. Les disciples projettent les ennemis en l’air et enchaînent les coups comme dans un jeu de combat, puis chaque retombée conclut l’enchaînement par un impact automatique, renforcé par la Triade céleste. Des portails à deux piliers multiplient ou enflamment les tirs.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Ma+Shan+Zheng&display=swap">
+<link rel="preload" href="assets/polices/alegreya-sans-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/polices/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{color-scheme:light;--nuit:#1e2748;--nuit2:#2c3a68;--soie:#f3f4fa;--lilas:#cfcbe8;--or:#d9b56a;--laque:#b8322c;--jade:#26805a;--encre:#232843;--doux:#5c6284}
 *{box-sizing:border-box;min-width:0}
@@ -848,6 +848,10 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 #hub:not(.monde) *,#hub:not(.monde) *:before,#hub:not(.monde) *:after{animation:none!important;transition:none!important}
 }
 /* ---------- Polices ---------- */
+@font-face{font-family:"Alegreya Sans";src:url(assets/polices/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(assets/polices/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(assets/polices/alegreya-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Ma Shan Zheng";src:url(assets/polices/ma-shan-zheng.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:"Reggae One";src:url(assets/polices/reggae-one.woff2) format("woff2");font-weight:400 800;font-display:swap}
 /* le « f » de Reggae One se lit « t » : celui d’Alegreya Sans, seul dans son fichier, le remplace */
 @font-face{font-family:"Reggae One";src:url(assets/polices/lettre-f.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+66;size-adjust:108%}
@@ -2037,6 +2041,21 @@ body.gros .crs .cdit{font-size:19px}body.gros .crs .cgr b{font-size:20px}
  :root body.gros #sheet>.sh.precombat .bd:has(.pre-grade) .pre-intel .hd{height:72px!important}
  :root body.gros #sheet>.sh.precombat:not(:has(.pre-grade)) .pre-intel .hd{margin-top:6px;height:86px!important}
 }
+/* Quêtes : scènes du jeu (specs/scenes-quetes.md) */
+.qsc{display:block}.qsc g g image{image-rendering:pixelated}
+#hub.quetes .qv:has(.qsc):after{background:linear-gradient(#0a0f1300 0,#0a0f1300 46%,#0a0f13cc 66%,#0a0f13f7 84%)}
+@media(min-width:1000px) and (min-height:621px){
+ #hub.quetes .faits .qv:has(.qsc):after{background:linear-gradient(#0a0f1300 0,#0a0f1300 38%,#0a0f13d9 58%,#0a0f13fa 74%)}
+ /* la scène occupe le haut, les paliers passent à droite du titre, « Recevoir » remplace la barre pleine */
+ #hub.quetes .faits .qv .qp{top:auto;left:auto;right:16px;bottom:48px}#hub.quetes .faits .qv.pret .qp{bottom:65px}
+ #hub.quetes .qv.pret .qt .bar{display:none}#hub.quetes .jour .qv.pret .qt{right:16px;bottom:60px}#hub.quetes .jour .qv.pret .btn{left:10px;right:10px;width:auto;min-height:46px;padding-block:0}
+ /* disciple au rang 3 : les trois visées côte à côte, leur sens dessous */
+ #foot #tw:not(:has(.fie)) .doc.fiv{flex:0 0 366px;width:366px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:22px 44px auto;gap:8px 6px;align-content:center}
+ #foot #tw:not(:has(.fie)) .fiv::before{grid-area:1/1/2/-1}
+ #foot #tw:not(:has(.fie)) .fiv button{grid-column:auto;height:44px!important;min-height:0;padding:0 4px;font-size:16px}
+ #foot #tw:not(:has(.fie)) .fiv small{grid-area:3/1/4/-1}
+ #foot #tw:not(:has(.fie)) .fiv:has(button:nth-of-type(4)){grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4px}#foot #tw:not(:has(.fie)) .fiv:has(button:nth-of-type(4)) button{font-size:14px;padding:0 1px}
+}
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -2077,6 +2096,67 @@ html.rot body{position:fixed;left:0;top:0;margin:0;width:var(--rw);height:var(--
 /* Bilan des franchissements : une ligne compacte sous les indicateurs, pas un nouveau panneau. */
 #sheet .fin .bil>.fuites-bilan{grid-column:1/-1;margin:4px 0 0;padding:5px 3px 1px;border-top:1px solid #a07a3c66;color:#ffd3ac;font:600 clamp(13px,calc(1.05*var(--vw)),18px)/1.22 "Alegreya Sans",sans-serif;overflow-wrap:anywhere}
 body.gros #sheet .fin .bil>.fuites-bilan{font-size:clamp(16px,calc(1.25*var(--vw)),20px)}
+/* Défaite : une case par vague et le record sur le même axe. */
+#sheet .fin .vagues-fin{display:block;color:#742922;font:800 40px/1.05 "Alegreya Sans",sans-serif;font-variant-numeric:tabular-nums}
+#sheet .fin .avc .vagues-jauge{display:grid;grid-template-columns:repeat(var(--vagues),minmax(0,1fr));gap:2px;height:13px;margin:9px 0 7px;background:none;border-radius:0;box-shadow:none}
+.vagues-jauge>span{background:linear-gradient(90deg,#9c3025,#be542e) left/var(--rempli) 100% no-repeat,#6a5945;border-radius:2px}
+#sheet .fin.lose .mrd{margin:4px 0 0;padding:0 6px 0 10px;gap:8px}
+#sheet .fin.lose .mrd .btn{min-width:44px;min-height:44px}
+body.gros #sheet .fin .vagues-fin{font-size:44px}
+@media(max-width:999px),(max-height:620px){
+ #sheet .fin .vagues-fin{font-size:32px}
+ body.gros #sheet .fin .vagues-fin{font-size:36px}
+}
+
+/* Victoire : le nouveau jade se lit au bout de la condition remplie. */
+#sheet .fin .serment-gain{padding:3px 7px;background:#d4e4c6;color:#204b37;border-radius:3px;font-size:16px}
+body.gros #sheet .fin .serment-gain{font-size:18px}
+
+/* Cartes : nom et effet ensemble, statut visible à côté du disciple concerné. */
+#dlg.cds .opts .cd{min-width:0;min-height:44px}
+#dlg.cds .opts .rr{min-height:44px}
+#dlg.cds .opts .cd .tx>.carte-nom{margin:0!important;color:inherit;font-weight:800}
+#dlg.cds .opts .cd small.carte-absent{padding:1px 5px;background:#722b24;color:#fff4dc;opacity:1;font-weight:800;border-radius:3px}
+@media(min-width:1000px) and (min-height:621px){
+ #dlg.cds .opts .cd{padding-bottom:10px}
+ #dlg.cds .opts .cd .im{height:112px}
+ #dlg.cds .opts .cd .im .ob{max-height:92px}
+ #dlg.cds .opts .cd .im canvas{width:128px;height:128px}
+ #dlg.cds .opts .cd .tx{gap:5px;padding-top:7px;min-width:0}
+ #dlg.cds .opts .cd .wh{min-height:40px;align-content:start;font-size:19px}
+ #dlg.cds .opts .cd .fx{min-height:34px;padding:4px 8px;gap:6px}
+ #dlg.cds .opts .cd .fx .ei{width:30px;height:30px}
+ #dlg.cds .opts .cd .fx b{font-size:23px}
+ body.gros #dlg.cds .opts .cd .wh{font-size:21px}
+}
+
+/* Défis : les conditions sous les tours ouvertes reprennent le rythme du registre. */
+#hub.defis .ln.ln-verrou{flex:0 0 auto;min-height:0;margin:0;padding:7px 10px 7px 12px;gap:8px;align-items:center;border:0;border-top:1px solid #b98a4648;border-radius:0;background:#10272e;box-shadow:none}
+#hub.defis .ln.ln-verrou::before{content:none}
+#hub.defis :is(.ult-daily,.vide) .btn{min-height:44px}
+#hub.defis .ln.ln-verrou>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:baseline;min-width:0}
+#hub.defis .ln.ln-verrou b{font-size:17px}
+#hub.defis .ln.ln-verrou small{font-size:15px;color:#ded2ba;line-height:1.15}
+#hub.defis .ln.ln-verrou>.i{width:22px;height:22px;flex:none}
+body.gros #hub.defis .ln.ln-verrou small{font-size:17px}
+@media(min-width:1000px) and (min-height:621px){
+ #hub.defis .cols{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+ #hub.defis .ln:not(.off){max-height:210px}
+}
+
+/* Disciples : quatre formes de même taille. Un trait relie le départ au rang 2, une fourche ouvre les deux voies. */
+#hub.disciples .fiche .fm-evo{--l:calc(max(12px,var(--u)*16));display:grid;grid-template-columns:1fr 1fr 2fr;gap:calc(var(--l)*2)}
+#hub.disciples .fiche .fm-evo .evo-voies{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--l);min-width:0}
+#hub.disciples .fiche .fm-evo button{position:relative;min-width:44px;min-height:44px}
+#hub.disciples .fm-evo [data-f="1"]::before,#hub.disciples .evo-voies::before,#hub.disciples .evo-voies::after{content:"";position:absolute;pointer-events:none;border:0 solid #cda45c}
+#hub.disciples .fm-evo [data-f="1"]::before,#hub.disciples .evo-voies::before{right:100%;top:50%;width:calc(var(--l)*2);border-top-width:2px}
+#hub.disciples .evo-voies::before{width:calc(var(--l)*1.4);right:calc(100% + var(--l)*.6)}
+#hub.disciples .evo-voies::after{inset:-5px;border-width:2px;border-radius:5px}
+#hub.disciples .fiche .fm-evo .evo-leg{display:grid;justify-items:center}
+#hub.disciples .fiche .vr[aria-expanded=false]{position:relative;margin-top:-40px}
+@media(min-width:1200px) and (min-height:621px) and (max-height:800px) and (pointer:fine){#hub.disciples .fb.pxfic.hasHero:not(.heroFail),#hub.disciples .fb.hasHero:not(.heroFail) .ft{min-height:212px}}
+/* La jauge de maîtrise se remplit dans son cadre de bambou, sans glisser au dehors. */
+.neuf .jg:before{animation-name:jgRemplir;transform-origin:left}@keyframes jgRemplir{from{transform:scaleX(0)}}
 /* Techniques ultimes : parchemins bronze / matières propres à la secte. */
 #hub.techniques{background:radial-gradient(ellipse at 50% 0,#223a3b,#101c24 58%,#0b1115)}
 .ult-collection{flex:1;min-height:0;overflow:auto;max-width:1160px;width:100%;margin:0 auto;padding:10px 24px 24px;scrollbar-width:thin;scrollbar-color:#b98a46 #14222b}
@@ -2483,9 +2563,9 @@ const LBL={d:['sword','dégâts'],s:['speed','cadence'],R:['range','portée'],g:
 const effs=C=>{const A=Object.entries(C.f).filter(([k])=>LBL[k]).map(([k,v])=>[LBL[k][0],(v>0?'+':'−')+(k=='v'?Math.abs(v):Math.round(Math.abs(v)*100)+' %'),LBL[k][1],v<0||k=='hp']);return[...(C.e||A.filter(x=>!x[3])),...(C.m2||A.filter(x=>x[3])).map(x=>[x[0],x[1],x[2],1])]};
 const fxRow=([i,v,l,n])=>`<span class="fx${n?' neg':''}">${eic(i=='zone'&&l=='zone et dégâts'?'ecrase':i=='zone'&&l=='des ennemis en feu'?'feu':i=='multi'&&l=='voisins empoisonnés'?'poison':EFF[i])}<b>${v}</b><u>${l}</u></span>`;
 const nameW=C=>{if(!Array.isArray(C.w))return WHO[C.w];return C.w.filter(k=>cur.team.includes(k)).map(k=>D[k].n).join(' et ')};
-const subW=C=>{if(C.w=='all')return G.to.length+(G.to.length>1?' disciples posés':' disciple posé');if(C.w=='gate'){const n=C.id=='reseau'?G.ga.length:vraiG().length,m=C.id=='reseau'?' atout':' portail';return n?n+m+(n>1?'s posés':' posé'):'Aucun posé'}if(!Array.isArray(C.w))return'';const n=G.to.filter(t=>C.w.includes(t.k)).length;return n?n+(n>1?' posés':' posé'):'Aucun posé'};
+const subW=C=>{if(C.w=='all')return G.to.length?G.to.length+(G.to.length>1?' disciples posés':' disciple posé'):'Aucun posé';if(C.w=='gate'){const n=C.id=='reseau'?G.ga.length:vraiG().length,m=C.id=='reseau'?' atout':' portail';return n?n+m+(n>1?'s posés':' posé'):'Aucun posé'}if(!Array.isArray(C.w))return'';const n=G.to.filter(t=>C.w.includes(t.k)).length;return n?n+(n>1?' posés':' posé'):'Aucun posé'};
 const typW=C=>C.y||(Array.isArray(C.w)?(t=>tys(C.w[0],t?.l,t?.b,1))(G.to.filter(t=>t.k==C.w[0]).sort((a,b)=>b.l-a.l)[0]):C.w=='smash'?[['zone','Zone']]:C.w=='fire'?[['zone','Zone'],['dur','Feu']]:C.w=='all'?[['multi','Toutes les attaques']]:[]);
-const cardIn=(k,mem)=>{const C=CARD[k],n=mem?0:cnt(k),s=mem?'':subW(C);return`<i class="lu"></i><i class="bo"></i>${C.r=='y'||C.r=='l'?`<i class="ec">${Array.from({length:C.r=='y'?16:7},(_,i)=>`<b style="--x:${(i*61+7)%100}%;--t:${(1.6+i%5*.35).toFixed(2)}s;--w:${(-(i*.37)%3).toFixed(2)}s"></b>`).join('')}</i>`:''}<span class="rt">${C.r=='d'?eic('demoniaque'):''}${RAR[C.r]}</span><span class="im n${Math.min(6,Array.isArray(C.w)?C.w.filter(k=>cur.team.includes(k)).length:1)}">${thumbW(C.w)}</span><span class="tx"><b class="wh">${nameW(C)}${s?`<small>${s}</small>`:''}</b>${(y=>y.length?`<span class="tys">${y.map(chip).join('')}</span>`:'')(typW(C))}${mem?'':yyC(k)}<em>${C.n}${n?` (déjà ${n} fois)`:''}</em>${effs(C).map(fxRow).join('')}${C.no?`<span class="no">${C.p}</span>`:''}</span>`};
+const cardIn=(k,mem)=>{const C=CARD[k],n=mem?0:cnt(k),s=mem?'':subW(C),nom=`<em class="carte-nom">${C.n}${n?` (déjà ${n} fois)`:''}</em>`,eff=effs(C).map(fxRow).join('')+(C.no?`<span class="no">${C.p}</span>`:''),meta=(y=>y.length?`<span class="tys">${y.map(chip).join('')}</span>`:'')(typW(C))+(mem?'':yyC(k));return`<i class="lu"></i><i class="bo"></i>${C.r=='y'||C.r=='l'?`<i class="ec">${Array.from({length:C.r=='y'?16:7},(_,i)=>`<b style="--x:${(i*61+7)%100}%;--t:${(1.6+i%5*.35).toFixed(2)}s;--w:${(-(i*.37)%3).toFixed(2)}s"></b>`).join('')}</i>`:''}<span class="rt">${C.r=='d'?eic('demoniaque'):''}${RAR[C.r]}</span><span class="im n${Math.min(6,Array.isArray(C.w)?C.w.filter(k=>cur.team.includes(k)).length:1)}">${thumbW(C.w)}</span><span class="tx"><b class="wh">${nameW(C)}${s?`<small${s=='Aucun posé'?' class="carte-absent"':''}>${s}</small>`:''}</b>${mem?meta+nom+eff:nom+eff+meta}</span>`};
 function paintC(el){for(const q of el.querySelectorAll('[data-g]')){const x=q.getContext('2d'),k=q.dataset.g,sv=c;x.setTransform(4.7,0,0,4.7,0,0);c=x;curtain([22,86],[70,86],P[k].k,1.45,1);post(20,87,P[k].k,1.08);post(72,87,P[k].k,1.08);c=sv}}
 /* Chaque choix peut être relancé une fois. Le méridien de l'Esprit ajoute une relance de réserve par partie. */
 /* Franchissements cumulés : pas d'affectation arbitraire à une vague lors des appels anticipés. */
@@ -4465,7 +4545,7 @@ function lecon(){if(attract||cur.m!='camp'||cur.dif>2||won(cur.id)||G.ph!='prep'
  const l=L.find(x=>x[0]=='loup');if(l&&vagueDe('loup')==w&&cur.id<'1-4'&&cur.id!='1-10')return`<b>${l[1]} loups à la prochaine vague.</b> Ils sont très rapides. L’Épéiste et l’Archer leur font 40 % de dégâts en plus.`;return cur.id=='1-2'?argentAvis():''}
 /* Défaite : ce qui est passé, et ce qui manquait en face. */
 function conseilF(k){if(E[k].boss)return`Il faut ${proj(k)} projections pour le décoller, et il coûte 5 vies. Garde ta technique ultime pour lui.`;const f=FAM[k];if(!f)return E[k].i;const n=G.to.filter(t=>ECK[t.k]==f[0]).length,e=ECO[f[0]].a,q=ECO[f[0]].L.filter(d=>cur.team.includes(d)).map(d=>D[d].n);return`Craint ${e}${q.length?` (${q.join(', ')})`:''}. ${n?`Tu en avais ${n} sur le terrain.`:'Tu n’en avais aucun sur le terrain.'}`}
-const merAide=win=>cur.m=='camp'&&merOk()&&(!win||Object.values(S.mer).reduce((a,b)=>a+b,0)<4)?`<div class="mrd${win?' court':''}"><span><b>Tu as ${S.jade} de jade.</b> ${win?'Ouvre un méridien.':'Un méridien renforce toute ta secte, pour toujours.'}</span><button class="btn alt" data-act="mer">Méridiens</button></div>`:'';
+const merAide=win=>cur.m=='camp'&&merOk()&&(!win||Object.values(S.mer).reduce((a,b)=>a+b,0)<4)?`<div class="mrd${win?' court':''}"><span><b>Tu as ${S.jade} de jade.</b> ${win?'Ouvre un méridien.':'Ouvre un méridien pour renforcer ta secte.'}</span><button class="btn alt" data-act="mer">Méridiens</button></div>`:'';
 function hint(){if(G.ph=='over')return'';if(mv)return PO?.d?'Lâche-le où tu veux. C’est gratuit entre deux vagues.':'Touche le nouvel emplacement. C’est gratuit entre deux vagues.';if(P[sel])return G.ga.length>=gmax()?gmax()+' atouts posés au maximum. Vends-en un pour le remplacer.':solo(sel)?P[sel].t+(sel=='sceau'?' Pose-le sur la bande claire.':' '+P[sel].o):ga0?'Pose le deuxième pilier. Les traits montrent les tirs qui traverseront.':P[sel].t+' Pose le premier pilier, hors des zones rouges.';if(sel&&innerWidth>600)return`${D[sel].n} : ${large.matches?'clique sur':'touche'} la carte pour poser.${sel=='tambour'?'':' La zone rouge indique les dégâts les plus forts.'}`;if(sel)return(ECK[sel]?`École de ${ECO[ECK[sel]].a.replace(/^la /,'la ')}, forte contre : ${Object.keys(FAM).filter(k=>FAM[k][0]==ECK[sel]&&(LV[cur.id].m.includes(k)||S.vu[k])).map(k=>E[k].n).join(', ')||'des ennemis à venir'}. `:'')+tys(sel,1,null,1).map(x=>x[1]).join(', ')+'. '+D[sel].t+(sel=='tambour'?'':' La zone rouge indique les dégâts les plus forts.');if(cur.id=='1-1'&&cur.m=='camp'&&!won('1-1')&&G.w===0&&G.ph=='prep'&&!attract){const has=k=>cur.team.includes(k)&&D[k]&&G.silver>=cost(k);if(!G.to.some(t=>t.k=='paume')&&has('paume'))return'Commence par le Moine, près d’un virage. Il projette les ennemis en l’air.';if(G.to.some(t=>t.k=='paume')&&!G.to.some(t=>t.k=='epee')&&has('epee'))return'Ajoute un Épéiste à côté : il frappera les ennemis en plein vol.';if(G.to.some(t=>t.k=='paume')&&G.to.some(t=>t.k=='epee')&&!G.to.some(t=>t.k=='arc')&&has('arc'))return'Place un Archer pour couvrir cette même zone : trois types qui touchent déjà une même cible en vol déclenchent la Triade.'}if(G.ph=='prep'&&!G.to.length)return'Pose tes disciples près des virages.';if(G.ph=='prep'&&cur.team.includes('paume')&&!G.to.some(t=>t.k=='paume')&&D.paume&&G.silver>=cost('paume'))return'Un Moine peut projeter les ennemis en l’air.';if(G.ph=='prep'&&G.to.some(t=>t.k=='paume')&&!G.to.some(t=>t.k=='epee')&&cur.team.includes('epee')&&D.epee&&G.silver>=cost('epee'))return'Associe un Épéiste pour prolonger le vol.';
  if(G.ph=='prep'&&cur.id=='1-2'&&cur.m=='camp'&&G.w===0&&!won('1-2')&&!G.ga.length&&!attract){const pk=cur.gates.find(k=>P[k]&&!solo(k)&&G.silver>=gcost(k));if(pk)return'Pose un portail entre tes disciples et le chemin : il transforme leurs tirs.';}
  if(early()&&!(guide_()&&G.w<2))return'Appelle déjà la vague suivante pour gagner plus d’argent.';if(G.ph=='prep'&&G.w==2&&!won('1-2'))return'Entre deux vagues, déplacer un disciple est gratuit : attrape-le et glisse-le.';
@@ -4675,6 +4755,9 @@ const dock=()=>`<nav class="dock">${DOCK.map(([k,i,n])=>`<button data-go="${k}">
 const nextLv=()=>{const d=IDS.findLastIndex(i=>won(i));return IDS.find((i,n)=>n>d&&!won(i))||IDS.find(i=>!won(i))||IDS.at(-1)};
 const HAUT={paume_r2:23,paume_r3o:21,paume_r3d:22,epee:13,epee_r2:8,arc_r2:20,arc_r3o:23,arc_r3d:23,poison_r3o:28,poison_r3d:28,talisman:22,talisman_r3o:26,talisman_r3d:21,tambour:13,lance_r3d:21,eventail:13,eventail_r3o:19,eventail_r3d:25,ivrogne_r2:12,ruban:15,ruban_r3d:10,dagues:13,dagues_r2:14,guqin:7,guqin_r2:7,guqin_r3o:8,guqin_r3d:9};
 const degF=(k,l,d)=>Math.round(D[k].d*[1,1.9,3][l-1]*(d?1.3:1));
+function arbreEvo(s,fm,f,h,l){const voie=D[s].yy,
+ bouton=(n,i)=>`<button class="${i==f?'on':''}" data-f="${i}" aria-pressed="${i==f}">${spriteUi(fm[i])}<span class="evo-leg"><small>${n}</small>${h&&i>1&&l<i?`<span class="cl">${ico('cadenas')}Maîtrise ${i}</span>`:''}</span></button>`;
+ return `<div class="fm fm-evo" role="group" aria-label="Évolutions">${bouton('Départ',0)}${bouton('Rang 2',1)}<div class="evo-voies" role="group" aria-label="Voies après le rang 2">${bouton(voie?'Yin':'Céleste',2)}${bouton(voie?'Yang':'Démoniaque',3)}</div></div>`}
 /* Collection des techniques : cartes natives, choix validé sur le profil. */
 const ultCurrent=()=>ultResolve(S.ultEquipped,S.ultBossMask);
 const ultCond=U=>U.world?'Bats '+lx(WORLDS[U.world-1].boss)+' au niveau '+U.world+'\u2060-\u206010':'Technique de départ';
@@ -4737,7 +4820,7 @@ disciples(){const s=hub.a||'paume',U=Object.keys(D),h=hasU(s),l=mlv(s),x=S.ma[s]
 <div class="grid">${U.map(k=>{const o=hasU(k);return`<button class="pc${k==s?' on':''}${o?'':' off'}" data-u="${k}" aria-pressed="${k==s}"><img class="pcp" src="${pic('illu_'+k)}" loading="lazy" decoding="async" alt="">${spriteUi(k)}${o?'':cad}<b${D[k].n.length>9?' class="lg"':''}>${D[k].n}</b>${o?'':`<small>Niveau ${from(k)}</small>`}${S.news[k]?'<u>!</u>':''}</button>`}).join('')}</div></div>
 <section class="fiche${neuf?' neuf':''}${h?'':' ver'}${hub.r?' rg':''}"><div class="fb${OPT.pixel?' pxfic':!f&&UI_BANNERS.has(s)?' ban':''}${hero?' hasHero':''}${hero?.startsWith('ban_')?' heroBan':''}">${heroArtUi(hero)}<div class="pt">${OPT.pixel?spriteUi(fm[f]):`<img src="${pic(!f&&UI_BANNERS.has(s)?'ban_'+s:il?'illu_'+fm[f]:fm[f])}" class="${il||!f&&UI_BANNERS.has(s)?'full':''}" ${HAUT[fm[f]]!=null?`style="--hc:${HAUT[fm[f]]}%"`:''} alt="">`}${hero?'<span class="heroPixelLabel" aria-hidden="true">En jeu</span>':''}</div><div class="ft"><h2 class="${nom.length>15?'l3':nom.length>9?'l2':''}">${nom}</h2>${chips(s,f>1?3:f+1,f>1?b:null)}<p>${ins(f?EVO[s][b]+'.':D[s].t)}</p></div></div>
 <div class="fi"><dl><div><dt>${f?'Évolution':'Prix'}</dt><dd>${f?Math.round(D[s].c*(f==1?1.15:2.6)):D[s].c}</dd></div><div><dt>Dégâts</dt><dd>${degF(s,f>1?3:f+1,f==3)||'Aucun'}</dd></div><div><dt>Portée</dt><dd>${D[s].R}</dd></div><div><dt>Cadence</dt><dd>${(1/D[s].r).toFixed(1).replace('.',',')}/s</dd></div></dl>
-<div class="fm">${['Départ','Rang 2',D[s].yy?'Yin':'Céleste',D[s].yy?'Yang':'Démoniaque'].map((n,i)=>`<button class="${i==f?'on':''}" data-f="${i}" aria-pressed="${i==f}">${spriteUi(fm[i])}<small>${n}</small>${h&&i>1&&l<i?`<span class="cl">${ico('cadenas')}Maîtrise ${i}</span>`:''}</button>`).join('')}</div>
+${arbreEvo(s,fm,f,h,l)}
 <div class="fil" aria-hidden="true"><i></i></div>
 ${h?`<div class="mt"><h3>Maîtrise ${l}</h3><b>${nx?`${x} / ${nx}`:'Maîtrise complète'}</b></div><div class="jg" style="--v:${nx?(x/nx*100).toFixed(1):100}%"></div>
 <ol class="mp" id="rangs">${MP.map(t=>vy(s,t)).map((t,i)=>`<li class="${l>i?'ok':''}${ap(i+1)?' ap':''}"><b>Rang ${i+1}</b><span>${ins(t||'Le disciple rejoint la secte')}</span></li>`).join('')}</ol>
@@ -4760,7 +4843,7 @@ return top_('Méridiens')+`<div class="mer explicit" aria-label="Les quatre voie
 <div class="silk buy mer-details" aria-label="Méridien choisi"><div><h2>${noms[b]} · Rang ${i+1} : ${n[0]} <span class="mlegend">Les rangs s’ouvrent dans l’ordre.</span></h2><p>${effet(n,true)}</p></div><div class="maction"><span class="mcondition">${st=='ok'?'Déjà acquis':st=='locked'?`Ouvre d’abord le rang ${i} : « ${m.l[i-1][0]} »`:S.jade<MC[i]?`Il manque ${MC[i]-S.jade} jades`:`Disponible · ${S.jade} jades en réserve`}</span>${st=='nx'?`<button class="btn go" data-buy="${b}" ${S.jade<MC[i]?'disabled':''}>Ouvrir ${ico('jade')}${MC[i]}</button>`:`<span class="mdetail-cost">${ico('jade')}${MC[i]} jades</span>`}</div></div>`},
 quetes(){const d=daily();return top_('Quêtes')+`<div class="cols tabl"><section class="jour"><h2>Aujourd’hui<small>Trois nouvelles quêtes chaque jour</small></h2>${d.q.map((q,i)=>tab_(q.k,QP[q.k][0].replace('{n}',q.n),'',q.p,q.n,15,q.ok,`data-q="${i}"`)).join('')}</section><section class="faits"><h2>Hauts faits<small>Trois paliers chacun</small></h2>${ACH.map(([k,n,t,g])=>{const v=S.ach[k]||0,c=Math.min(v,2);return tab_(k,n,t,achv(k),g[c],AJ[c],v>2,`data-ac="${k}"`,v)}).join('')}</section></div>`},
 defis(){const d=daily(),o=won('1-3');return top_('Défis')+`<div class="cols"><section><h2>Défi du jour</h2>${o?`<div class="dj silk"><img src="${pic(d.lv=='1-1'?'map_large':`map_${d.lv}_large`)}" alt=""><div><h3>${LV[d.lv].n}</h3><ul>${d.mods.map(m=>`<li><b>${MOD[m].n}</b>${MOD[m].t}</li>`).join('')}</ul><p class="ult-daily">Ultime imposé : Danse des cieux · 100 Qi</p><p id="p1-pret" class="p1-loan-legend">Équipe prêtée (maîtrise 5)</p><div class="tm p1-loans" role="list" aria-labelledby="p1-pret">${d.team.map(k=>`<div class="p1-loan" role="listitem" data-p1-loan="${k}">${spriteUi(k)}<span>${D[k].n}</span></div>`).join('')}</div><p class="p1-prime${d.done?' recue':''}" data-p1-prime>${d.done?'Prime du jour reçue':`${ico('jade')}<span>Prime de première réussite : <b>60 jades</b></span>`}</p><button class="btn go" data-day="1">${d.done?'Rejouer le défi':'Relever le défi'}</button></div></div>`:`<div class="silk vide"><h3>Défi fermé</h3><p>Termine le niveau 1-3 pour ouvrir le défi du jour.</p><button class="btn go" data-lv="${nextLv()}">Jouer le niveau ${nextLv()}</button></div>`}</section>
-<section><h2>Tour infinie</h2><p class="ult-daily">Ultime équipé : ${ULT[ultCurrent()].n} <button class="btn alt" data-go="techniques">Choisir</button></p><p class="nt">Les vagues ne s’arrêtent jamais. Un boss toutes les cinq vagues. Va plus loin que ton record pour gagner du jade.</p>${WORLDS.map((w,i)=>{const id=bossDe(i+1),q=won(id),b=S.tour[i+1];return`<div class="ln${q?'':' off'}"><img class="mp2" src="${pic(`monde_${i+1}`)}" alt=""><div><b>${w.n}</b><small>${q?b?`Record : vague ${b}`:'Pas encore tentée':`Bats ${lx(w.boss)} pour l’ouvrir`}</small></div>${q?`<button class="btn alt" data-tour="${id}">Monter</button>`:ico('cadenas')}</div>`}).join('')}</section></div>`},
+<section><h2>Tour infinie</h2><p class="ult-daily">Ultime équipé : ${ULT[ultCurrent()].n} <button class="btn alt" data-go="techniques">Choisir</button></p><p class="nt">Les vagues ne s’arrêtent jamais. Un boss toutes les cinq vagues. Va plus loin que ton record pour gagner du jade.</p>${WORLDS.map((w,i)=>{const id=bossDe(i+1),q=won(id),b=S.tour[i+1];return q?`<div class="ln"><img class="mp2" src="${pic(`monde_${i+1}`)}" alt=""><div><b>${w.n}</b><small>${b?`Record : vague ${b}`:'Pas encore tentée'}</small></div><button class="btn alt" data-tour="${id}">Monter</button></div>`:`<div class="ln off ln-verrou"><div><b>${w.n}</b><small>Bats ${lx(w.boss)} pour l’ouvrir</small></div>${ico('cadenas')}</div>`}).join('')}</section></div>`},
 bestiaire(){const s=hub.a&&S.vu[hub.a]?hub.a:Object.keys(E).find(k=>S.vu[k]),e=s&&E[s],a=FAM[s],K=Object.keys(E),nv=nextLv(),neuf=hub.vu!=s;hub.vu=s;return top_('Bestiaire')+`<div class="two"><div class="gau"><div class="cpt"><h2>${K.filter(k=>S.vu[k]).length} rencontrés sur ${K.length}</h2></div><div class="grid">${K.map(k=>`<button class="pc${k==s?' on':''}${S.vu[k]?'':' off'}${E[k].boss?' bo':''}" data-e="${k}" ${S.vu[k]?`aria-pressed="${k==s}"`:'disabled'}><img class="bpl" src="${pic('monde_'+(ouEst(k)||(E[k].enf?'4':'1'))[0])}" alt="">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}<b${S.vu[k]&&E[k].n.length>10?' class="lg"':''}>${S.vu[k]?E[k].n:'Inconnu'}</b><small>${E[k].boss?'Boss':E[k].enf?'Mode Enfer':'Ennemi'}${!S.vu[k]&&ouEst(k)?`<em>, niveau <span style="white-space:nowrap">${ouEst(k)}</span></em>`:''}</small></button>`).join('')}</div></div>
 <section class="fiche bst${neuf?' neuf':''}">${e?`<div class="fb lieu${e.boss?' boss':''}"><img class="dec" src="${pic('monde_'+(ouEst(s)||(e.enf?'4':'1'))[0])}" alt=""><div class="pt" style="${bstEchelle(s)}">${spriteUi(s)}</div><div class="ft"><h2 class="${e.n.length>15?'l3':e.n.length>9?'l2':''}">${e.n}</h2><p>${e.i}</p></div></div>`:''}<div class="fi">${e?`<dl><div><dt>Vie</dt><dd>${e.hp}</dd></div><div><dt>Vitesse</dt><dd>${e.v>85?'Rapide':e.v>45?'Moyenne':'Lente'}</dd></div><div><dt>Armure</dt><dd>${e.ar||'Aucune'}</dd></div><div><dt>Poids</dt><dd>${e.kg}</dd></div></dl>${a?`<div class="fam"><p>${ecoH(a[0])}<span>Craint ${ECO[a[0]].a}</span></p><p>${ecoH(a[1])}<span>Résiste à ${ECO[a[1]].a}</span></p></div>`:''}<p class="pd">${ouEst(s)?`Se montre dès le niveau ${ouEst(s)}. `:e.enf?'Se montre seulement en mode Enfer. ':''}Poids : le nombre de projections qu’il faut pour le faire décoller.</p>${p2Txt(s)?`<p class="pd p2t">${p2Txt(s)}</p>`:''}`:`<div class="vide"><h2>Aucun ennemi rencontré</h2><p>Chaque ennemi croisé en combat se dévoile ici, avec ses faiblesses.</p><button class="btn go" data-lv="${nv}">Jouer le niveau ${nv}</button></div>`}${carnetH()}</div></section></div>`}};
 /* Méridiens : quatre circuits de six points sur le corps peint. Coordonnées en pixels de l'image 1600x1120. */
@@ -4774,7 +4857,26 @@ return`<figure class="mcorps" aria-hidden="true"><div class="mc0"><img src="${pi
 const QIM={smash:['illu_ecrase','50% 18%'],tri:['illu_taiji_r2','50% 14%'],react:['illu_poison','60% 16%'],kills:['illu_epee','50% 20%'],win:['monde_1','60% 60%'],early:['illu_tambour','50% 18%'],boss:['illu_demon','78% 30%'],best:['illu_ruban','40% 14%'],stars:['monde_2','70% 55%'],perf:['illu_lance','50% 16%']};
 /* quêtes du jour : d'autres peintures que les hauts faits du dessous */
 const QIJ={smash:['illu_geomancien_r2','50% 10%'],tri:['illu_anneaux_r2','50% 14%'],react:['illu_pyromancien_r2','50% 8%'],kills:['illu_arc_r2','50% 30%'],best:['illu_ruban_r2','50% 14%'],boss:['illu_lance_r3o','50% 20%']};
-const tab_=(k,t,s,p,n,j,ok,at,c)=>{const pret=!ok&&p>=n,[im,ps]=c==null&&QIJ[k]||QIM[k]||QIM.kills;return`<div class="ln qv${ok?' done':pret?' pret':''}"><img class="qi" src="${pic(im)}" style="object-position:${ps}" alt=""><div class="qt"><b>${t}</b>${s?`<small>${s}</small>`:''}<div class="bar" style="--v:${Math.min(100,p/n*100)}%"><span>${Math.min(p,n)} / ${n}</span></div></div>${c!=null?`<i class="qp" role="img" aria-label="${c} paliers reçus sur 3">${[0,1,2].map(i=>`<u class="${i<c?'ok':''}"></u>`).join('')}</i>`:''}${ok?'<span class="done">Reçu</span>':pret?`<button class="btn go" ${at}>Recevoir ${ico('jade')}${j}</button>`:`<span class="qj" aria-label="Récompense : ${j} jades">${ico('jade')}${j}</span>`}</div>`};
+/* ---------- Quêtes : une petite scène du jeu montre l'action demandée (specs/scenes-quetes.md) ---------- */
+/* m monde, v décalage de la peinture [x,y,largeur], a acteurs [image, x des pieds, y des pieds, taille du corps, retourné], f effets [nom, case, x, y, taille]. Deux versions : du jour, puis haut fait. */
+const QSC={
+ kills:[{m:1,v:[-150,-172,700],a:[['arc_attaque',88,128,84],['bandit_marche',330,124,80,1],['bandit_marche',276,131,82,1],['bandit_marche',222,127,82,1]],f:[['impact',2,206,84,62]]},{m:3,v:[-60,-172,700],a:[['epee_attaque',110,122,84],['bandit_marche',312,118,80,1],['bandit_marche',250,124,82,1]],f:[['tranche',2,196,84,84]]}],
+ smash:[{m:2,v:[-60,-172,700],a:[['paume_attaque',84,128,86],['bandit_vol',176,78,74],['bandit_vol',318,84,74,1]],f:[['ecrase',2,248,108,130]]},{m:1,v:[-170,-172,700],a:[['paume_r2_attaque',92,122,86],['moine_vol',300,80,80,1]],f:[['ecrase',2,214,104,120]]}],
+ tri:[{m:3,v:[-130,-172,700],a:[['epee_attaque',72,130,84],['arc_attaque',140,118,78],['lance_attaque',336,130,86,1],['bandit_vol',232,66,76,1]],f:[['critique',2,226,62,96]]},{m:5,v:[-60,-172,700],a:[['taiji_attaque',88,122,84],['anneaux_attaque',322,122,84,1],['moine_vol',206,88,74]],f:[['evolution',2,206,88,110]]}],
+ react:[{m:4,v:[-120,-172,700],a:[['poison_attaque',80,128,84],['pyromancien_attaque',334,128,86,1],['golem_marche',208,128,92,1]],f:[['poison',2,158,104,66],['explosion',2,262,102,70]]},{m:1,v:[-70,-172,700],a:[['poison_r2_attaque',92,122,86],['bandit_marche',262,122,82,1]],f:[['poison',2,250,82,104]]}],
+ win:[{m:5,v:[-120,-66,560],a:[['paume_repos',150,132,66],['epee_repos',205,136,68],['arc_repos',258,132,66]]}],
+ early:[{m:4,v:[-60,-172,700],a:[['tambour_attaque',92,128,88],['loup_marche',330,122,62,1],['loup_marche',232,130,66,1]]}],
+ boss:[{m:4,v:[-150,-172,700],a:[['lance_attaque',100,128,82],['general_marche',284,130,122,1]],f:[['impact',2,212,86,64]]},{m:4,v:[-60,-172,700],a:[['epee_attaque',96,124,78],['demon_marche',280,128,106,1]],f:[['tranche',2,196,78,84]]}],
+ best:[{m:2,v:[-170,-172,700],a:[['ruban_attaque',100,124,84],['bandit_vol',246,76,70,1]],f:[['impact',3,258,122,44],['impact',2,226,92,60]]}],
+ stars:[{m:2,v:[-240,-76,660],a:[['ruban_repos',120,130,76]]}],
+ perf:[{m:5,v:[-150,-80,600],a:[['lance_repos',118,130,78],['hydromancien_repos',176,126,76]]}]};
+/* image du coup : la pose où l'attaque touche */
+const qscCase=p=>{if(!p.coup_ms)return p.nombre>3?2:0;let t=0;for(let i=0;i<p.nombre;i++){t+=p.durees_ms[i%p.durees_ms.length];if(t>p.coup_ms)return i}return p.nombre-1};
+function sceneQuete(k,jour){const L=QSC[k],s=L&&(jour?L[0]:L[L.length-1]);if(!s||!OPT.pixel||s.a.some(a=>!PXP[a[0]]))return'';const[vx,vy,vl]=s.v;
+ return`<svg class="qi qsc" data-scene="${k}" viewBox="0 0 400 216" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><image href="${pic('monde_'+s.m)}" x="${vx}" y="${jour?vy:vy-34}" width="${vl}" height="${vl*.5625}"/><g${jour?'':' transform="translate(52 1) scale(.74)"'}>`+
+ [...s.a].sort((a,b)=>a[2]-b[2]).map(([n,x,y,t,r])=>{const p=PXP[n],[w,h]=p.case,z=t/p.corps,i=qscCase(p);return`<ellipse cx="${x}" cy="${/_vol/.test(n)?134:y-1}" rx="${t*.3}" ry="${t*.07}" fill="#0a0f13" opacity=".42"/><g transform="translate(${x} ${y}) scale(${r?-z:z} ${z}) translate(${-p.pied[0]} ${-p.pied[1]})"><svg width="${w}" height="${h}" overflow="hidden"><image href="assets/pixel/${n}.png" x="${-i*w}" width="${w*p.nombre}" height="${h}" preserveAspectRatio="none"/></svg></g>`}).join('')+
+ (s.f||[]).map(([n,i,x,y,t])=>`<svg x="${x-t/2}" y="${y-t/2}" width="${t}" height="${t}" viewBox="0 0 100 100" overflow="hidden"><image href="${pic('p_fx_'+n)}" x="${-i*100}" width="600" height="100"/></svg>`).join('')+'</g></svg>'}
+const tab_=(k,t,s,p,n,j,ok,at,c)=>{const pret=!ok&&p>=n,[im,ps]=c==null&&QIJ[k]||QIM[k]||QIM.kills;return`<div class="ln qv${ok?' done':pret?' pret':''}">${sceneQuete(k,c==null)||`<img class="qi" src="${pic(im)}" style="object-position:${ps}" alt="">`}<div class="qt"><b>${t}</b>${s?`<small>${s}</small>`:''}<div class="bar" style="--v:${Math.min(100,p/n*100)}%"><span>${Math.min(p,n)} / ${n}</span></div></div>${c!=null?`<i class="qp" role="img" aria-label="${c} paliers reçus sur 3">${[0,1,2].map(i=>`<u class="${i<c?'ok':''}"></u>`).join('')}</i>`:''}${ok?'<span class="done">Reçu</span>':pret?`<button class="btn go" ${at}>Recevoir ${ico('jade')}${j}</button>`:`<span class="qj" aria-label="Récompense : ${j} jades">${ico('jade')}${j}</span>`}</div>`};
 /* premier niveau où l'ennemi se montre */
 const bstEchelle=k=>{const p=PXP[k+'_repos']?.case||[83,97],C=Object.keys(E).map(q=>PXP[q+'_repos']?.case||[83,97]);return `--bst-w:${100*p[0]/Math.max(...C.map(q=>q[0]))}%;--bst-h:${100*p[1]/Math.max(...C.map(q=>q[1]))}%`};
 const ouEst=k=>IDS.find(i=>LV[i].m.includes(k)||LV[i].b==k||LV[i].mid==k);
@@ -5177,7 +5279,7 @@ function draw_(){const{id,dif,pickAt}=sL,l=LV[id],s=S.lv[id]||[0,0,0];S.team=S.t
 <div class="df">${DIF.map((d,i)=>{const o=i==3?enferOuvert(id):!i||s[i-1];return`<button class="d${i}${dif==i?' on':''}" data-d="${i}" aria-pressed="${dif==i}" ${o?'':'disabled'}><b>${d.n}</b>${o?starRow(s[i]):ico('cadenas')}<small>${o?d.l+' vies':i==3?'3 lanternes pour ouvrir':'Gagne en '+DIF[i-1].n}</small><span class="p1-chosen">${dif==i?'✓ Choisie':o?'Disponible':'Verrouillée'}</span></button>`}).join('')}</div>
 <p class="pre-dif-note" data-pre-dif-note aria-live="polite">${preDifNote(dif)}</p>${dif==3?`<p class="pre-grade${rank()<GRADE_ENF?' tot':''}">${rank()<GRADE_ENF?`<b>Grade insuffisant :</b> ${rank()+1} (${rname(rank())}) · Conseillé ${GRADE_ENF+1} (${rname(GRADE_ENF)}).`:`Grade conseillé atteint : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}.`}</p>`:''}${`<div class="eqp">${eq_()}</div>`}</section>${ultPre()}</div>
 <button class="big" data-fight><b>Défendre</b></button></div>`;SH.hidden=false;SH.classList.add('open');atPeint()}
-const serl=(id,m,z)=>`<h3>Serments</h3><ul class="ser">${oaths(id).map((x,i)=>`<li class="${m>>i&1?'ok':''}${z!=null&&m>>i&1&&!(z>>i&1)?' neuf':''}"><i lang="zh" aria-hidden="true">誓</i><span>${x[0]}</span>${m>>i&1?'<b>Tenu</b>':`<b>${ico('jade')}6</b>`}</li>`).join('')}</ul>`;
+const serl=(id,m,z)=>`<h3>Serments</h3><ul class="ser">${oaths(id).map((x,i)=>`<li class="${m>>i&1?'ok':''}${z!=null&&m>>i&1&&!(z>>i&1)?' neuf':''}"><i lang="zh" aria-hidden="true">誓</i><span>${x[0]}</span>${m>>i&1?z!=null&&!(z>>i&1)?'<b class="serment-gain">+6 jades</b>':'<b>Tenu</b>':z==null?`<b>${ico('jade')}6</b>`:'<b>À tenir</b>'}</li>`).join('')}</ul>`;
 document.addEventListener('click',e=>{const b=e.target.closest?.('#stage button,#foot button,#hud button');if(b&&e.detail&&!attract&&SH.hidden&&$('dlg').hidden&&b==document.activeElement)b.blur()});
 /* ---------- Touches du clavier (specs/confort-pc.md) ----------
    Un lien est soit la place de la touche (« Digit1 », « Space ») soit sa lettre (« k:p ») : les chiffres marchent sans Maj sur un clavier français, et une lettre reste la même sur tous les claviers. */
@@ -5334,14 +5436,14 @@ return`<section class="bil${b?'':' seul'}" aria-label="Bilan du combat">${b?`<im
 const apv_=()=>`<figure class="apv" aria-hidden="true"><img class="dec" src="${pic('monde_1')}" alt=""><div class="sc">${apvS()}</div><em class="nb">48</em><u class="ips">60 images/s</u><figcaption>Tes disciples gardent la porte.</figcaption></figure>`;
 const apvS=()=>`${spriteUi('epee','','a')}<i class="cp"></i>${spriteUi('bandit','','b')}`;
 function apvMaj(k){const a=SH.querySelector('.apv');if(!a)return;if(k=='pixel')a.querySelector('.sc').innerHTML=apvS();for(const q of['num','flash','ips','fluide'])a.classList.toggle(q,!!OPT[q]);a.style.setProperty('--sec',(OPT.shake*5).toFixed(1)+'px')}
-function defaite(a,b,re,i){const P=x=>Math.floor(x*100),n=cur.n,d=n-G.w,F=Object.entries(G.st.fu||{}).sort((x,y)=>y[1]*(E[y[0]].boss?5:1)-x[1]*(E[x[0]].boss?5:1)).slice(0,2);
-return`<div class="avc"><div class="ab"><i style="width:${P(a)}%"></i>${n<20?Array.from({length:n-1},(_,j)=>`<s style="left:${(j+1)/n*100}%"></s>`).join(''):''}${b?`<u style="left:${P(b)}%" title="Ton record"></u>`:''}<em style="left:${P(a)}%">${P(a)} %</em></div><p><b>${d>1?G.w?`${G.w} vague${G.w>1?'s':''} ${fuiteInfo(G.st).n?'terminée':'repoussée'}${G.w>1?'s':''} sur ${n}.`:`Tombé dès la première vague, sur ${n}.`:`Dernière vague ! Il restait ${re} ennemi${re>1?'s':''}.`}</b>${b?P(a)>P(b)?` Record battu, tu étais à ${P(b)} %.`:` Ton record est à ${P(b)} %.`:''}</p>${F.length?`<ul class="fui">${F.map(([k,q])=>`<li>${spriteUi(k)}<span><b>${E[k].n} : ${q} ${q>1?'sont':'est'} passé${E[k].fem?'e':''}${q>1?'s':''}</b>${conseilF(k)}</span></li>`).join('')}</ul>`:''}</div>`}
+function defaite(a,b,re){const P=x=>Math.floor(x*100),n=cur.n,d=n-G.w,F=Object.entries(G.st.fu||{}).sort((x,y)=>y[1]*(E[y[0]].boss?5:1)-x[1]*(E[x[0]].boss?5:1)).slice(0,2);
+return`<div class="avc"><strong class="vagues-fin">${G.w} vague${G.w===1?'':'s'} sur ${n}</strong><div class="ab vagues-jauge" aria-hidden="true" style="--vagues:${n}">${Array.from({length:n},(_,j)=>`<span style="--rempli:${clamp(a*n-j,0,1)*100}%"></span>`).join('')}${b?`<u style="left:${b*100}%"></u>`:''}</div>${d<=1||b?`<p>${d<=1?`<b>Dernière vague ! Il restait ${re} ennemi${re>1?'s':''}.</b>`:''}${b?P(a)>P(b)?` Record battu, tu étais à ${P(b)} %.`:` Ton record est à ${P(b)} %.`:''}</p>`:''}${F.length?`<ul class="fui">${F.map(([k,q])=>`<li>${spriteUi(k)}<span><b>${E[k].n} : ${q} ${q>1?'sont':'est'} passé${E[k].fem?'e':''}${q>1?'s':''}</b>${conseilF(k)}</span></li>`).join('')}</ul>`:''}</div>`}
 function end(win){if(!attract)oubli();const av=avance(),re=Math.max(1,G.q.length+G.en.filter(e=>!e.gone).length);G.ph='over';if(win&&!attract)slo=.8;if(attract)return;if(seen==2)S.vu.vol=1;const pk_=cur.id+'.'+cur.dif,b0=cur.m=='camp'&&(S.pr??={})[pk_]||0;if(!win&&cur.m=='camp')S.pr[pk_]=Math.max(b0,av);const o=reward(win),s=G.st,t=cur.m=='tour',i=IDS.indexOf(cur.id),nx=win&&cur.m=='camp'&&(cur.dif<3||enferOuvert(IDS[i+1]))&&IDS[i+1],mem=!win&&cur.m=='camp'?[...new Set(G.man)].filter(k=>CARD[k]&&!'ly'.includes(CARD[k].r)).slice(-2):[];paused=false;
  const g=o.gifts[0],up=o.ma.filter(m=>m[2]>m[1]);for(const x of o.gifts)atGagne(x[1]);for(const x of o.gifts)if(D[x[1]]){S.news[x[1]]=1;if(S.team.length<6)S.team.push(x[1])}save();
  acts={ultimes(){closeSheet();show('techniques')},next(){closeSheet();retourMonde(nx);if(cur.dif==3)S.enf=1;show('monde',nx);ficheMonde(nx)},again(){keep=null;play(cur.o)},map(){if(SH.querySelector('.fin.win')&&nx)retourMonde(nx);toMenu()},mer(){closeSheet();show('meridiens')},m0(){keep=mem[0];play(cur.o)},m1(){keep=mem[1];play(cur.o)}};
  jouer(win?'victoire':'defaite',0,1);
  setTimeout(()=>{SH.innerHTML=`<div class="silk sh fin ${win?'win':t?'win':'lose'}" role="dialog" aria-modal="true" aria-labelledby="titreFin"><div class="top"><img src="${pic('monde_'+cur.id[0])}" alt=""></div><div class="finSide"><div class="finDetail" tabindex="0" role="region" aria-label="Résultats et récompenses"><div class="finContent">${cur.m=='camp'&&win?`<div class="bigst">${[0,1,2].map(i=>`<img src="${pic(i<o.st?'ico_lanterne':'ico_lanterne_vide')}" class="${i<o.st?'y':''}" style="--i:${i}" alt="">`).join('')}</div>`:''}
-<h2 id="titreFin">${t?`Vague ${G.w}${o.rec?', nouveau record !':''}`:win?enfer_()?o.st==3?'L’Enfer plie devant toi':'Tu sors vivant de l’Enfer':o.st==3&&!fuiteInfo(s).n?'Défense parfaite':'La secte est sauvée':av>.9?'Si près du but !':enfer_()?'L’Enfer t’a repris':'Tu te réveilles, dix ans plus tôt'}</h2>${!win&&!t?defaite(av,b0,re,i):''}
+<h2 id="titreFin">${t?`Vague ${G.w}${o.rec?', nouveau record !':''}`:win?enfer_()?o.st==3?'L’Enfer plie devant toi':'Tu sors vivant de l’Enfer':o.st==3&&!fuiteInfo(s).n?'Défense parfaite':'La secte est sauvée':av>.9?'Si près du but !':enfer_()?'L’Enfer t’a repris':'Tu te réveilles, dix ans plus tôt'}</h2>${!win&&!t?defaite(av,b0,re):''}
 <div class="gain"><span>${ico('jade')}<b data-c="${o.jade}">+${o.jade}</b></span><span><i class="xp">XP</i><b>+${o.xp}</b></span></div>${merAide(win)}${win&&cur.m=='camp'&&cur.dif==3&&!nx&&IDS[i+1]?`<p class="gf enf">Niveau ${numLv(IDS[i+1])} en Enfer : gagne-le d’abord avec 3 lanternes, dans une autre difficulté.</p>`:''}${win&&cur.m=='camp'&&cur.dif<3&&o.st>2&&!o.enf0?`<p class="gf enf">Mode Enfer ouvert pour ce niveau${o.r1<GRADE_ENF?`. Grade conseillé : ${GRADE_ENF+1}, <span style="white-space:nowrap">${rname(GRADE_ENF)}</span>`:''}</p>`:''}${o.r1>o.r0?`<p class="gf">Ta secte passe au grade ${o.r1+1} : ${rname(o.r1)}</p>`:''}
 ${g?`<div class="gift">${D[g[1]]?spriteUi(g[1]):`<img src="${pic(solo(g[1])?'atout_'+g[1]:'ico_coffre_ouvert')}" alt=""${solo(g[1])?' style="object-fit:contain"':''}>`}<div><small>${D[g[1]]?'Nouveau disciple':solo(g[1])?'Nouvel atout':'Nouveau portail'}</small><b>${(D[g[1]]||P[g[1]]).n}</b><span>${(D[g[1]]||P[g[1]]).t}${solo(g[1])?' Choisis tes trois atouts dans la fiche du niveau.':''}</span></div></div>`:''}
 ${ultRewards(o.ultGifts,o.ultMissed)}<div class="mas">${o.ma.map(([k,a,b])=>{const x=S.ma[k],n=b<10?MXP[b]:x,p=MXP[b-1];return`<div data-k="${k}" class="${b>a?'up':''}">${spriteUi(k,D[k].n)}<div class="bar" style="--v:${b<10?(x-p)/(n-p)*100:100}%"></div><small>${b>a?`Maîtrise ${b} !`:`Maîtrise ${b}`}</small></div>`}).join('')}</div>${up.length?`<p class="nt">${up.map(m=>`${D[m[0]].n} : ${(t=>t.charAt(0).toLowerCase()+t.slice(1))(vy(m[0],MP[m[2]-1]))}`).slice(0,2).join('. ')}.</p>`:''}
