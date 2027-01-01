@@ -463,7 +463,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .fb.ban .pt{inset:0}.fb.ban .pt :is(img,svg:where(.spriteUi)).full{object-position:100% 12%}.fb.ban .pt:after{background:linear-gradient(90deg,#0b1d28d9,#0b1d28a6 34%,#0b1d2800 58%),linear-gradient(#0b1d2800 74%,#0b1d2880)}
 /* L'ascension */
 #hub.monde{background:var(--nuit);isolation:isolate}
-.monde .tb{position:absolute;inset:0 0 auto;background:linear-gradient(#10161af5,transparent);padding-bottom:20px;pointer-events:none}
+.monde .tb{position:absolute;inset:0 0 auto;background:linear-gradient(#10161a73,transparent);padding-bottom:20px;pointer-events:none}
 /* titre : grande enseigne de bois au-dessus de la porte, comme à l'entrée d'une secte */
 .monde .tb h1{margin:0;padding:3px 44px 5px;border:0 solid #0000;border-image:url(assets/chibi/ui_btn_bois.webp) 30 76 fill/15px 38px stretch;color:#ffdf94;font:31px/1.25 var(--t);letter-spacing:.02em;text-shadow:0 2px 0 #2a0f08,0 0 9px #0009}
 .monde .tb :is(.rk span,.cu,.cu b){font-family:var(--t);font-weight:400}.monde .rk span{font-size:18px}
@@ -498,7 +498,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .echelle small{display:grid;grid-template-columns:1.2em 2.9em;column-gap:.35em;justify-content:center;align-items:center;margin-top:.3em;color:#ffdf91;font:clamp(12px,calc(.94*var(--vw)),32px)/1 var(--t);text-align:left}
 .echelle .ferme small{color:#cdbf9f}.echelle img{height:1.3em;width:auto;justify-self:end}.echelle small .i{width:1.1em;height:1.1em;justify-self:end}.echelle button:hover{color:#ffdc91}
 .nd{z-index:4;--taille:max(104px,calc(8.5*var(--vw)));--d:calc(var(--taille)*var(--porte-scale,1));--contact:#2d2b267d;position:absolute;transform:translate(-50%,-99.48%);width:var(--d);height:var(--d);color:#ffdf8c;font:max(16px,calc(var(--d)*.18))/1 var(--t);text-shadow:0 1px 2px #000}
-.nd.boss{--d:calc(1.4 * var(--taille)*var(--porte-scale,1))}.nd.temple{transform:translate(-50%,-99.61%)}
+.nd.boss{--d:calc(1.4 * var(--taille)*var(--porte-scale,1))}.nd.peint{transform:translate(-50%,-99.61%)}
 .nd.off{opacity:1;color:#f4dfae}.nd>*{position:absolute;pointer-events:none}
 /* Seulement des contacts locaux, relevés sous les deux pieds de chaque PNG/WebP. */
 .nd[data-pays="1"]{--contact:#3a432c88}
@@ -508,10 +508,9 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .nd[data-pays="n"]{--contact:#38516e86}
 .nd[data-pays="5"]{--contact:#43516e70}
 .nd .socles{inset:auto 0 -2.4%;height:7%;background:radial-gradient(ellipse 12% 45% at 19% 55%,var(--contact) 6%,transparent 100%),radial-gradient(ellipse 12% 45% at 81% 55%,var(--contact) 6%,transparent 100%)}
-.nd.temple .socles{background:radial-gradient(ellipse 18% 45% at 15% 55%,var(--contact) 6%,transparent 100%),radial-gradient(ellipse 18% 45% at 85% 55%,var(--contact) 6%,transparent 100%)}
 .nd .porte{inset:0;width:100%;height:100%}.nd b{left:0;top:37%;width:100%;transform:translateY(-50%);font-weight:400}
-.nd.temple b{top:42%}.nd span{top:44%;left:21%;width:58%;display:flex;justify-content:space-evenly}
-.nd.temple span{top:50%}.nd span img{width:32%;height:auto;transform-origin:50% 0;animation:balance 2.2s ease-in-out infinite alternate}
+.nd span{top:44%;left:21%;width:58%;display:flex;justify-content:space-evenly}
+.nd span img{width:32%;height:auto;transform-origin:50% 0;animation:balance 2.2s ease-in-out infinite alternate}
 .nd span img+img{animation-delay:-1.3s}.nd span img:last-child{animation-delay:-2.7s}
 @keyframes balance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .nd .drapeau{width:22%;bottom:0;left:91%}
@@ -528,8 +527,9 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .nd[data-lv="5-10"] em{left:40%!important;transform:translateX(-86%)!important;top:108%}
 .nd:hover em,.nd:focus em,.nd.nx em{opacity:1}.nd.jure b{color:#fff;text-shadow:0 0 4px #ffad21}
 /* Une seule coupe du paysage devant chaque gardien. Les plans restent dans .wi. */
-.colosse{position:absolute;height:auto;transform-origin:50% 100%;z-index:0;pointer-events:none}
-.colosse-terrain{position:absolute;left:0;width:100%;aspect-ratio:16/9;object-fit:cover;z-index:1;pointer-events:none}.colosse.pale{opacity:.35}.colosse.ombre{opacity:.8}
+.sanctuaire{position:absolute;width:33.49%;aspect-ratio:7/6;z-index:1;pointer-events:none}
+/* porte peinte dans le décor : le bouton ne garde que le numéro, les lanternes, le cadenas et le drapeau */
+.nd.peint .socles{display:none}.nd.peint>.i{left:39%;top:66%;width:22%;height:auto}.nd.peint b{top:49.2%;font-size:.8em}.enfer .nd.peint b{top:51%}.nd.peint[data-lv="4-10"] b{top:46.8%}.enfer .nd.peint[data-lv="4-10"] b{top:47.6%}.nd.peint[data-lv="5-10"] b{top:49.9%}.nd.peint span{top:59%}
 .voyageur{position:absolute;left:0;top:0;width:clamp(48px,calc(4.7*var(--vw)),114px);aspect-ratio:86/92;pointer-events:none;z-index:4}
 .voyageur::before{content:"";position:absolute;left:51.16%;top:98%;width:48%;height:9%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#292e4080,transparent 72%);pointer-events:none}
 .voyageur img,.voyageur canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
@@ -576,10 +576,36 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .porteEnfer{position:absolute;z-index:4;left:calc(.5*var(--vw));bottom:calc(3.4*var(--vh));width:min(calc(13.8*var(--vw)),480px);height:clamp(48px,calc(3.9*var(--vw)),100px);padding:0 0 .2em;background:url(assets/chibi/ui_btn_cinabre.webp) center/100% 100%;color:#fff0cf;font:clamp(18px,calc(1.55*var(--vw)),50px)/1 var(--g);white-space:nowrap;text-shadow:0 2px 0 #3a0703}
 .porteEnfer:hover{color:#ffd27a}.enfer .porteEnfer{background-image:url(assets/chibi/ui_btn_bois.webp)}.grimpe .porteEnfer{display:none}
 #hub.enfer,.enfer .wm{background:#0b0610}.enfer .oiseaux{display:none}
-.enfer .tb{background:linear-gradient(#0b0409f5,transparent)}.enfer .merCiel>i:before{background:linear-gradient(#1d0f1c00,#1d0f1ccc 14%,#1d0f1cdb 32%,#1d0f1cdb 72%,#1d0f1cb0 86%,#1d0f1c00)}
+.enfer .tb{background:linear-gradient(#0b040980,transparent)}.enfer .merCiel>i:before{background:linear-gradient(#1d0f1c00,#1d0f1ccc 14%,#1d0f1cdb 32%,#1d0f1cdb 72%,#1d0f1cb0 86%,#1d0f1c00)}
 .enfer .nd{color:#ff9a6a}.enfer .nd.off{color:#a8786c}.enfer .annonce,.enfer .tb h1{color:#ff8a5c}
 .enfer .wi{animation:entreEnfer .9s ease-out}
 @keyframes entreEnfer{from{opacity:0}to{opacity:1}}
+
+/* Tablettes matérielles Wuxia — 5 matières, 5 variantes physiquement dégradées, aucun effet plaqué.
+   À ajouter APRÈS les règles .echelle/.porteEnfer existantes. Aucun texte dans les images. */
+#hub.monde .echelle [data-monde="1"]{--panneau:url(assets/chibi/ui_monde_1.webp)}
+#hub.monde .echelle [data-monde="2"]{--panneau:url(assets/chibi/ui_monde_2.webp)}
+#hub.monde .echelle [data-monde="3"]{--panneau:url(assets/chibi/ui_monde_3.webp)}
+#hub.monde .echelle [data-monde="4"]{--panneau:url(assets/chibi/ui_monde_4.webp)}
+#hub.monde .echelle [data-monde="5"]{--panneau:url(assets/chibi/ui_monde_5.webp)}
+#hub.monde.enfer .echelle [data-monde="1"]{--panneau:url(assets/chibi/ui_monde_1_enfer.webp)}
+#hub.monde.enfer .echelle [data-monde="2"]{--panneau:url(assets/chibi/ui_monde_2_enfer.webp)}
+#hub.monde.enfer .echelle [data-monde="3"]{--panneau:url(assets/chibi/ui_monde_3_enfer.webp)}
+#hub.monde.enfer .echelle [data-monde="4"]{--panneau:url(assets/chibi/ui_monde_4_enfer.webp)}
+#hub.monde.enfer .echelle [data-monde="5"]{--panneau:url(assets/chibi/ui_monde_5_enfer.webp)}
+#hub.monde .echelle button{background:var(--panneau) center/100% 100% no-repeat;background-color:transparent;overflow:visible}
+#hub.monde .echelle button::before,#hub.monde .echelle button::after{content:none;display:none;-webkit-mask:none;mask:none;background:none;animation:none}
+#hub.monde .echelle button>span{display:block;position:relative;z-index:2;width:max-content;line-height:1.04;text-shadow:0 1px 3px #160d08,0 1px 1px #000}
+#hub.monde .echelle [aria-current=true]>span::after{content:"";position:absolute;right:-.95em;top:50%;width:.32em;aspect-ratio:1;transform:translateY(-50%) rotate(45deg);background:#ffd878;border:1px solid #fff3c9;box-shadow:0 0 0 2px #302318;pointer-events:none}
+#hub.monde .echelle .ferme>span{color:#d8d0c2}
+#hub.monde .echelle [data-monde="3"]>span{top:.22em}
+#hub.monde .porteEnfer{isolation:isolate;background:url(assets/chibi/ui_mode_enfer.webp) center/100% 100% no-repeat;text-shadow:0 2px 2px #210400,0 0 2px #000;color:#fff4d8;overflow:visible}
+#hub.monde .porteEnfer:hover{color:#ffdc91}
+/* Enfer : la dégradation est peinte dans l'objet. Ne pas ajouter de langues de feu latérales. */
+#hub.monde.enfer .echelle button::before,#hub.monde.enfer .echelle button::after,
+#hub.monde .porteEnfer::before,#hub.monde .porteEnfer::after{content:none;display:none;background:none;animation:none;-webkit-mask:none;mask:none}
+/* Le texte tient dans le creux du panneau (70 % de la largeur, calculé par tailleNoms), dans la largeur de la liste (monde.css), qui laisse la porte 2-9 libre. */
+@media(min-width:950px) and (min-height:600px){#hub.monde .echelle,#hub.monde .porteEnfer{width:min(calc(13.8*var(--vw)),480px,calc(30*var(--vh)))}#hub.monde .echelle button{height:auto;aspect-ratio:2.5/1}#hub.monde .porteEnfer{height:auto;aspect-ratio:3/1}#hub.monde .echelle small{margin-top:.12em;font-size:clamp(11px,calc(.82*var(--vw)),28px)}}
 
 /* ---------- PC en 16/9 : tout suit --z ---------- */
 @media(min-width:1000px) and (min-height:621px){
@@ -4014,21 +4040,20 @@ function show(k,a,f){quitteMonde();const sc=H1.querySelector('.grid,.wm'),keep2=
  attract=true;$('foot').inert=true;if(entreEcran){if(animHub){animHub.cancel();animHub=null}if(typeof H1.animate==='function'&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){const an=H1.animate([{opacity:deC?0:.65},{opacity:1}],{duration:deC?380:180,easing:'ease-out'});animHub=an;an.onfinish=()=>{if(animHub===an)animHub=null}}}apresShow(k)}
 onSave=()=>{if(!H1.hidden&&!SH.classList.contains('open'))show(hub.k||'accueil')};
 /* L'ascension, de bas en haut. p : sentier peint, paliers compris ; n : niveaux ; l : lanternes et laves (x, y, rayon) ; c : cascades (x, y, largeur, hauteur). Tout en %. */
-/* g : centre x, haut, largeur du colosse puis les deux yeux dans son image, en %. */
 const ASC=[
  {k:'asc_1b',w:1,m:'petales',p:[[51.1,97.2],[53.6,93.7],[56.2,90.1],[58.2,86.0],[59.0,81.7],[59.6,78.5],[53.6,76.0],[50.5,73.1],[46.4,71.8],[42.3,69.9],[39.7,66.2],[35.3,63.2],[40.0,61.2],[43.1,58.2],[47.1,56.9],[51.4,55.9],[54.8,53.2],[59.8,50.5],[54.8,48.0],[51.7,44.9],[47.6,43.6],[43.3,42.6],[39.5,40.5],[34.8,35.3],[39.2,33.6],[42.8,31.2],[47.1,30.1],[51.2,28.6],[54.3,25.4],[57.9,22.5],[55.0,17.6],[52.6,13.9],[50.2,10.3],[47.4,6.9],[44.4,3.7]],n:{"1-1":[59.6,78.5],"1-2":[35.3,63.2],"1-3":[59.8,50.5],"1-4":[34.8,35.3],"1-5":[57.9,22.5]},l:[[96.4,39.0,2.9],[20.1,39.8,2.9],[93.9,35.8,2.6],[57.2,66.2,2.6],[19.9,74.2,2.5],[21.7,58.8,2.5],[29.5,57.8,2.4],[95.0,27.8,2.4],[91.2,15.1,2.4],[27.9,82.2,2.4],[91.0,51.8,2.4],[26.4,61.5,2.3],[97.6,51.8,2.3],[26.1,41.3,2.3],[82.4,39.0,2.3],[12.9,64.5,2.3]],c:[[60.3,33.7,3.4,5],[80.5,69.8,5.5,7],[69.2,13.2,2.6,7]]},
- {k:'asc_1',g:[26,20,22,49,19.8,58,20],w:1,m:'petales',p:[[45.0,100.0],[45.9,89.4],[46.4,77.9],[54.4,77.7],[60.4,73.4],[65.8,68.5],[67.6,63.8],[65.2,60.6],[60.9,58.7],[54.4,57.4],[46.7,55.7],[40.1,53.2],[39.2,51.1],[41.3,48.1],[45.0,46.8],[52.6,47.2],[61.0,46.4],[69.4,44.3],[75.4,41.7],[76.8,38.3],[76.6,35.7],[72.4,34.0],[70.6,32.3],[73.6,29.4],[77.8,27.2],[87.5,26.0],[90.3,24.9],[93.5,21.9],[92.7,18.7],[89.1,15.3],[84.6,13.2],[85.5,10.6],[89.1,8.5],[93.3,7.2]],n:{"1-6":[46.4,77.9],"1-7":[60.9,58.7],"1-8":[45.0,46.8],"1-9":[76.8,38.3],"1-10":[87.5,26.0]},l:[[23.4,71.7,3.4],[58.2,38.1,3.3],[24.0,36.5,2.8],[83.0,55.8,2.6],[53.0,70.6,2.6],[57.2,82.2,2.6],[22.3,57.7,2.5],[94.3,48.2,2.5],[47.1,50.5,2.5],[58.8,66.5,2.5],[53.2,61.2,2.5],[88.9,56.5,2.5],[37.7,74.0,2.3],[53.6,55.4,2.3],[20.3,36.4,2.3],[52.2,83.9,2.3]],c:[[34.1,60.6,2.6,4.3]]},
+ {k:'asc_1',w:1,m:'petales',p:[[45.0,100.0],[45.9,89.4],[46.4,77.9],[54.4,77.7],[60.4,73.4],[65.8,68.5],[67.6,63.8],[65.2,60.6],[60.9,58.7],[54.4,57.4],[46.7,55.7],[40.1,53.2],[39.2,51.1],[41.3,48.1],[45.0,46.8],[52.6,47.2],[61.0,46.4],[69.4,44.3],[75.4,41.7],[76.8,38.3],[76.6,35.7],[72.4,34.0],[70.6,32.3],[73.6,29.4],[77.8,27.2],[87.5,26.0],[90.3,24.9],[93.5,21.9],[92.7,18.7],[89.1,15.3],[84.6,13.2],[85.5,10.6],[89.1,8.5],[93.3,7.2]],n:{"1-6":[46.4,77.9],"1-7":[60.9,58.7],"1-8":[45.0,46.8],"1-9":[76.8,38.3],"1-10":[87.5,26.0]},l:[[23.4,71.7,3.4],[58.2,38.1,3.3],[24.0,36.5,2.8],[83.0,55.8,2.6],[53.0,70.6,2.6],[57.2,82.2,2.6],[22.3,57.7,2.5],[94.3,48.2,2.5],[47.1,50.5,2.5],[58.8,66.5,2.5],[53.2,61.2,2.5],[88.9,56.5,2.5],[37.7,74.0,2.3],[53.6,55.4,2.3],[20.3,36.4,2.3],[52.2,83.9,2.3]],c:[[34.1,60.6,2.6,4.3]]},
  {k:'asc_2b',w:2,m:'feuilles',p:[[91.7,97.2],[89.5,93.2],[87.1,89.3],[84.4,85.6],[82.1,81.7],[78.8,76.0],[71.8,73.9],[68.4,70.9],[64.4,69.5],[60.3,67.8],[57.4,64.7],[54.5,61.5],[57.4,60.5],[60.5,57.5],[64.4,55.5],[68.4,53.8],[71.5,50.9],[75.5,48.8],[69.9,46.9],[66.3,44.4],[62.2,42.9],[58.1,41.2],[54.8,38.5],[51.3,35.3],[55.7,31.6],[59.3,29.3],[63.4,27.4],[66.5,24.2],[69.3,23.0],[72.7,17.9],[75.1,14.1],[78.0,11.0],[80.9,7.4],[83.1,3.6]],n:{"2-1":[78.8,76.0],"2-2":[54.5,61.5],"2-3":[75.5,48.8],"2-4":[51.3,35.3],"2-5":[69.3,23.0]},l:[[78.0,57.1,3.6],[40.0,66.3,3.3],[70.8,83.8,3.3],[81.5,23.2,3.0],[89.5,69.7,3.0],[88.2,53.0,2.8],[84.3,23.9,2.7],[54.7,16.3,2.6],[73.0,43.8,2.6],[13.6,74.3,2.5],[42.4,36.3,2.4],[67.5,76.4,2.4],[94.7,49.0,2.4],[55.1,23.0,2.4],[18.7,68.1,2.3],[84.0,47.2,2.3]],c:[[40.5,83,5,4.5]]},
- {k:'asc_2',g:[52,15,21,46.6,19.4,54,19.4],w:2,m:'feuilles',p:[[85.5,90.4],[81.3,84.0],[76.6,80.9],[68.7,78.9],[61.0,80.0],[56.2,77.7],[51.4,74.5],[48.4,70.2],[44.0,66.0],[38.3,64.9],[34.1,62.8],[29.9,59.6],[27.3,55.7],[28.0,50.6],[30.5,47.9],[31.3,45.1],[29.3,42.1],[24.5,39.6],[18.8,37.4],[16.5,35.1],[14.1,31.9],[15.0,29.4],[19.1,26.8],[29.6,25.1],[29.4,22.3],[27.5,20.6],[22.7,19.6],[17.9,17.9],[16.6,16.2],[17.3,13.8],[20.9,10.6],[21.9,6.8]],n:{"2-6":[68.7,78.9],"2-7":[44.0,66.0],"2-8":[28.0,50.6],"2-9":[18.8,37.4],"2-10":[29.6,25.1]},l:[[68.1,27.2,4.5],[69.4,20.1,4.5],[60.3,84.7,3.9],[19.5,54.9,3.9],[85.2,27.9,3.4],[34.4,69.9,3.2],[46.5,24.2,2.8],[80.1,52.1,2.7],[63.5,7.7,2.7],[43.0,75.2,2.6],[76.4,58.0,2.6],[40.6,28.6,2.6],[59.5,75.0,2.5],[26.3,64.6,2.5],[80.0,80.1,2.4],[76.4,75.2,2.4]],c:[[52.2,48.1,8.6,12.3]]},
+ {k:'asc_2',w:2,m:'feuilles',p:[[85.5,90.4],[81.3,84.0],[76.6,80.9],[68.7,78.9],[61.0,80.0],[56.2,77.7],[51.4,74.5],[48.4,70.2],[44.0,66.0],[38.3,64.9],[34.1,62.8],[29.9,59.6],[27.3,55.7],[28.0,50.6],[30.5,47.9],[31.3,45.1],[29.3,42.1],[24.5,39.6],[18.8,37.4],[16.5,35.1],[14.1,31.9],[15.0,29.4],[19.1,26.8],[29.6,25.1],[29.4,22.3],[27.5,20.6],[22.7,19.6],[17.9,17.9],[16.6,16.2],[17.3,13.8],[20.9,10.6],[21.9,6.8]],n:{"2-6":[68.7,78.9],"2-7":[44.0,66.0],"2-8":[28.0,50.6],"2-9":[18.8,37.4],"2-10":[29.6,25.1]},l:[[68.1,27.2,4.5],[69.4,20.1,4.5],[60.3,84.7,3.9],[19.5,54.9,3.9],[85.2,27.9,3.4],[34.4,69.9,3.2],[46.5,24.2,2.8],[80.1,52.1,2.7],[63.5,7.7,2.7],[43.0,75.2,2.6],[76.4,58.0,2.6],[40.6,28.6,2.6],[59.5,75.0,2.5],[26.3,64.6,2.5],[80.0,80.1,2.4],[76.4,75.2,2.4]],c:[[52.2,48.1,8.6,12.3]]},
  {k:'asc_3b',w:3,m:'pluie',p:[[22.2,97.2],[23.6,93.2],[25.6,89.2],[28.0,85.4],[30.4,81.6],[34.9,76.8],[38.0,78.2],[41.4,75.3],[44.5,72.3],[48.3,70.5],[52.4,69.1],[55.7,66.5],[58.9,63.6],[62.2,61.5],[55.7,60.7],[52.4,57.7],[48.3,56.4],[44.5,54.5],[41.4,51.6],[38.3,48.8],[42.8,47.6],[45.9,44.7],[49.8,42.8],[53.8,41.1],[56.9,37.8],[60.5,35.3],[56.0,33.5],[52.4,31.1],[48.3,29.7],[44.3,28.4],[40.7,26.1],[35.5,21.7],[31.1,17.2],[28.8,13.2],[26.9,8.9],[25.1,4.7]],n:{"3-1":[34.9,76.8],"3-2":[62.2,61.5],"3-3":[38.3,48.8],"3-4":[60.5,35.3],"3-5":[35.5,21.7]},l:[[43.2,78.3,2.6],[24.7,75.6,2.4],[69.5,57.5,2.4],[97.0,56.7,2.3],[31.1,65.8,2.3],[96.3,36.1,2.3],[53.1,61.2,2.2],[53.9,52.9,2.2],[22.9,51.7,2.2],[31.5,47.4,2.2],[72.3,40.5,2.2],[53.7,35.5,2.2],[81.8,35.2,2.2],[66.0,32.3,2.2],[98.0,42.1,2.1],[31.0,21.2,2.1]],c:[]},
- {k:'asc_3',g:[30,18,21,47.4,23.8,54.4,23.8],w:3,m:'pluie',p:[[21.5,88.9],[25.4,84.0],[31.6,77.9],[44.3,77.0],[52.6,74.5],[58.6,70.2],[60.2,65.5],[58.0,61.7],[54.8,58.3],[64.6,57.0],[70.0,54.3],[73.9,49.4],[73.0,45.1],[69.4,42.6],[66.4,40.4],[74.2,39.4],[82.5,37.2],[88.5,34.5],[90.6,31.5],[87.9,28.7],[79.8,26.0],[86.1,25.1],[93.3,22.3],[96.3,19.1],[95.7,16.6],[90.6,14.0],[92.7,12.3],[95.1,10.6],[95.5,8.9]],n:{"3-6":[31.6,77.9],"3-7":[54.8,58.3],"3-8":[66.4,40.4],"3-9":[79.8,26.0],"3-10":[90.6,14.0]},l:[[43.7,74.0,3.2],[20.0,74.4,3.1],[63.0,53.6,2.9],[44.8,56.3,2.8],[86.4,41.4,2.7],[16.1,80.8,2.6],[57.5,38.0,2.5],[39.7,67.5,2.5],[45.4,44.7,2.5],[67.1,62.6,2.4],[73.9,37.7,2.4],[71.5,24.1,2.4],[38.6,44.7,2.4],[88.1,77.5,2.3],[58.3,15.8,2.3],[77.2,82.5,2.3]],c:[[34.7,58.5,2.2,6.4],[78.3,45.1,4.8,6.8]]},
+ {k:'asc_3',w:3,m:'pluie',p:[[21.5,88.9],[25.4,84.0],[31.6,77.9],[44.3,77.0],[52.6,74.5],[58.6,70.2],[60.2,65.5],[58.0,61.7],[54.8,58.3],[64.6,57.0],[70.0,54.3],[73.9,49.4],[73.0,45.1],[69.4,42.6],[66.4,40.4],[74.2,39.4],[82.5,37.2],[88.5,34.5],[90.6,31.5],[87.9,28.7],[79.8,26.0],[86.1,25.1],[93.3,22.3],[96.3,19.1],[95.7,16.6],[90.6,14.0],[92.7,12.3],[95.1,10.6],[95.5,8.9]],n:{"3-6":[31.6,77.9],"3-7":[54.8,58.3],"3-8":[66.4,40.4],"3-9":[79.8,26.0],"3-10":[90.6,14.0]},l:[[43.7,74.0,3.2],[20.0,74.4,3.1],[63.0,53.6,2.9],[44.8,56.3,2.8],[86.4,41.4,2.7],[16.1,80.8,2.6],[57.5,38.0,2.5],[39.7,67.5,2.5],[45.4,44.7,2.5],[67.1,62.6,2.4],[73.9,37.7,2.4],[71.5,24.1,2.4],[38.6,44.7,2.4],[88.1,77.5,2.3],[58.3,15.8,2.3],[77.2,82.5,2.3]],c:[[34.7,58.5,2.2,6.4],[78.3,45.1,4.8,6.8]]},
  {k:'asc_4b',w:4,m:'braises',p:[[94.5,97.2],[92.3,93.3],[90.0,89.7],[87.3,86.2],[84.2,83.1],[81.6,79.6],[77.3,74.7],[71.5,72.3],[67.9,69.7],[63.9,68.5],[59.8,66.7],[56.7,63.6],[52.4,61.3],[58.4,59.5],[61.2,56.1],[65.1,54.3],[68.9,52.0],[72.2,49.2],[75.5,47.9],[68.7,46.8],[65.6,44.0],[61.5,42.4],[57.4,40.9],[54.1,38.0],[50.7,36.6],[56.0,34.0],[59.3,31.2],[63.4,29.7],[67.5,28.1],[71.3,25.7],[76.2,22.1],[80.9,17.2],[83.5,13.7],[85.9,9.8],[88.0,6.0],[90.2,2.3]],n:{"4-1":[77.3,74.7],"4-2":[52.4,61.3],"4-3":[75.5,47.9],"4-4":[50.7,36.6],"4-5":[76.2,22.1]},l:[[35.5,20.9,3.1],[28.9,37.1,2.9],[81.0,44.6,2.3],[84.7,82.8,2.2],[71.6,76.9,2.2],[51.4,10.2,2.2],[69.4,72.7,2.2],[79.5,32.6,2.2],[85.1,70.6,2.1],[89.2,53.4,2.1],[45.2,33.2,2.1],[31.8,23.2,2.1],[69.4,43.0,2.1],[54.8,30.9,2.1],[85.3,76.1,2.1],[37.2,55.2,2.1]],c:[[86.5,53,3.2,14]]},
- {k:'asc_4',g:[60,5,21,48.8,25.2,54.4,25.2],w:4,m:'braises',p:[[92.1,91.9],[88.5,87.7],[83.7,83.6],[78.0,79.1],[71.8,74.5],[67.0,70.2],[64.0,65.5],[61.2,61.3],[55.6,57.0],[51.4,53.2],[47.8,50.0],[46.2,45.5],[46.4,40.0],[44.3,36.2],[38.9,33.4],[34.0,31.5],[36.8,26.8],[34.7,24.5],[28.1,21.9],[23.0,20.0],[25.6,15.3],[25.8,13.2]],n:{"4-6":[78.0,79.1],"4-7":[61.2,61.3],"4-8":[46.2,45.5],"4-9":[34.0,31.5],"4-10":[23.0,20.0]},l:[[82.2,57.5,4.5],[55.2,88.5,4.5],[43.2,65.7,3.4],[50.6,32.0,3.1],[67.8,42.0,3.0],[57.2,18.0,2.9],[33.8,85.1,2.8],[90.0,74.4,2.8],[39.5,75.9,2.7],[85.2,81.4,2.7],[84.5,68.7,2.6],[25.4,52.7,2.6],[63.4,80.7,2.6],[84.1,76.6,2.6],[80.8,86.6,2.5],[75.9,39.8,2.5]],c:[[82.3,47.2,2.9,18.1]]},
+ {k:'asc_4',w:4,m:'braises',p:[[92.1,91.9],[88.5,87.7],[83.7,83.6],[78.0,79.1],[71.8,74.5],[67.0,70.2],[64.0,65.5],[61.2,61.3],[55.6,57.0],[51.4,53.2],[47.8,50.0],[46.2,45.5],[46.4,40.0],[44.3,36.2],[38.9,33.4],[34.0,31.5],[36.8,26.8],[34.7,24.5],[28.1,21.9],[23.0,20.0],[25.6,15.3],[25.8,13.2]],n:{"4-6":[78.0,79.1],"4-7":[61.2,61.3],"4-8":[46.2,45.5],"4-9":[34.0,31.5],"4-10":[23.0,20.0]},l:[[82.2,57.5,4.5],[55.2,88.5,4.5],[43.2,65.7,3.4],[50.6,32.0,3.1],[67.8,42.0,3.0],[57.2,18.0,2.9],[33.8,85.1,2.8],[90.0,74.4,2.8],[39.5,75.9,2.7],[85.2,81.4,2.7],[84.5,68.7,2.6],[25.4,52.7,2.6],[63.4,80.7,2.6],[84.1,76.6,2.6],[80.8,86.6,2.5],[75.9,39.8,2.5]],c:[[82.3,47.2,2.9,18.1]]},
  {k:'asc_n',w:5,m:'neige',p:[[34.7,91.1],[37.8,84.7],[35.9,79.8],[31.6,72.8],[41.9,70.6],[50.2,69.1],[56.2,66.4],[57.9,63.8],[60.3,60.0],[56.2,53.2],[52.0,49.4],[49.0,46.8],[44.5,43.8],[52.6,42.6],[59.2,40.4],[62.0,37.9],[60.4,34.7],[57.2,30.6],[65.8,28.7],[71.2,26.6],[72.5,24.5],[70.6,21.3],[65.9,18.7],[71.8,16.6],[74.9,13.6],[77.8,8.5]],n:{"5-1":[31.6,72.8],"5-2":[60.3,60.0],"5-3":[44.5,43.8],"5-4":[57.2,30.6],"5-5":[65.9,18.7]},l:[[42.4,70.2,2.6],[50.2,57.0,2.4],[21.1,68.5,2.4],[34.9,41.0,2.4],[53.9,41.1,2.3],[69.2,57.4,2.2],[58.6,16.6,2.1],[50.0,28.6,2.1],[72.3,17.4,2.0],[74.8,43.3,2.0],[64.1,28.3,2.0]],c:[]},
- {k:'asc_5',g:[82,14,22,47,30.8,56,30.8],w:5,m:'or',p:[[87.8,87.7],[83.7,80.9],[78.9,75.5],[74.6,70.6],[68.2,73.4],[62.2,71.3],[56.2,67.0],[53.8,62.1],[57.9,53.6],[50.2,54.3],[45.5,51.1],[40.1,47.9],[37.3,45.7],[40.0,41.7],[46.7,41.7],[53.8,39.4],[57.4,36.2],[61.6,31.9],[52.6,31.9],[46.7,29.8],[41.4,26.6],[43.7,23.4],[50.4,22.3]],n:{"5-6":[74.6,70.6],"5-7":[57.9,53.6],"5-8":[40.0,41.7],"5-9":[61.6,31.9],"5-10":[50.4,22.3]},l:[[86.5,51.3,4.5],[97.6,51.9,4.0],[98.2,43.9,3.8],[70.0,24.5,3.3],[83.2,19.8,3.1],[39.3,20.4,3.1],[32.1,30.5,3.0],[30.2,45.7,2.7],[81.1,54.6,2.6],[69.2,34.9,2.6],[92.5,82.6,2.6],[80.5,30.6,2.5],[67.8,27.2,2.5],[87.3,79.0,2.5],[29.5,39.9,2.4],[38.8,26.5,2.4]],c:[[25.0,49.4,5.0,16.6],[36.6,65.5,4.8,10.6],[73.4,29.8,3.3,11.7],[71.4,40.9,3.1,11.7]]}
+ {k:'asc_5',w:5,m:'or',p:[[87.8,87.7],[83.7,80.9],[78.9,75.5],[74.6,70.6],[68.2,73.4],[62.2,71.3],[56.2,67.0],[53.8,62.1],[57.9,53.6],[50.2,54.3],[45.5,51.1],[40.1,47.9],[37.3,45.7],[40.0,41.7],[46.7,41.7],[53.8,39.4],[57.4,36.2],[61.6,31.9],[52.6,31.9],[46.7,29.8],[41.4,26.6],[43.7,23.4],[50.4,22.3]],n:{"5-6":[74.6,70.6],"5-7":[57.9,53.6],"5-8":[40.0,41.7],"5-9":[61.6,31.9],"5-10":[50.4,22.3]},l:[[86.5,51.3,4.5],[97.6,51.9,4.0],[98.2,43.9,3.8],[70.0,24.5,3.3],[83.2,19.8,3.1],[39.3,20.4,3.1],[32.1,30.5,3.0],[30.2,45.7,2.7],[81.1,54.6,2.6],[69.2,34.9,2.6],[92.5,82.6,2.6],[80.5,30.6,2.5],[67.8,27.2,2.5],[87.3,79.0,2.5],[29.5,39.9,2.4],[38.8,26.5,2.4]],c:[[25.0,49.4,5.0,16.6],[36.6,65.5,4.8,10.6],[73.4,29.8,3.3,11.7],[71.4,40.9,3.1,11.7]]}
 ];
 /* chaque tableau descend de 15 % sur celui du dessous (bas fondu par outils/ascension.py) */
-const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_1_enfer", "asc_1b", "asc_1b_enfer", "asc_2", "asc_2_enfer", "asc_2b", "asc_2b_enfer", "asc_3", "asc_3_enfer", "asc_3b", "asc_3b_enfer", "asc_4", "asc_4_enfer", "asc_4b", "asc_4b_enfer", "asc_5", "asc_5_enfer", "asc_banniere", "asc_banniere_enfer", "asc_bosse_1", "asc_bosse_1_enfer", "asc_bosse_1_fermee", "asc_bosse_1_fermee_enfer", "asc_bosse_2", "asc_bosse_2_enfer", "asc_bosse_2_fermee", "asc_bosse_2_fermee_enfer", "asc_bosse_3", "asc_bosse_3_enfer", "asc_bosse_3_fermee", "asc_bosse_3_fermee_enfer", "asc_bosse_4", "asc_bosse_4_enfer", "asc_bosse_4_fermee", "asc_bosse_4_fermee_enfer", "asc_bosse_5", "asc_bosse_5_enfer", "asc_bosse_5_fermee", "asc_bosse_5_fermee_enfer", "asc_colosse_1", "asc_colosse_1_enfer", "asc_colosse_1_ombre", "asc_colosse_1_ombre_enfer", "asc_colosse_1_pale", "asc_colosse_2", "asc_colosse_2_enfer", "asc_colosse_2_ombre", "asc_colosse_2_ombre_enfer", "asc_colosse_2_pale", "asc_colosse_3", "asc_colosse_3_enfer", "asc_colosse_3_ombre", "asc_colosse_3_ombre_enfer", "asc_colosse_3_pale", "asc_colosse_4", "asc_colosse_4_enfer", "asc_colosse_4_ombre", "asc_colosse_4_ombre_enfer", "asc_colosse_4_pale", "asc_colosse_5", "asc_colosse_5_enfer", "asc_colosse_5_ombre", "asc_colosse_5_ombre_enfer", "asc_colosse_5_pale", "asc_lanterne_allumee", "asc_lanterne_allumee_enfer", "asc_lanterne_eteinte", "asc_n", "asc_n_enfer", "asc_porte_1", "asc_porte_1_enfer", "asc_porte_1_fermee", "asc_porte_1_fermee_enfer", "asc_porte_2", "asc_porte_2_enfer", "asc_porte_2_fermee", "asc_porte_2_fermee_enfer", "asc_porte_3", "asc_porte_3_enfer", "asc_porte_3_fermee", "asc_porte_3_fermee_enfer", "asc_porte_4", "asc_porte_4_enfer", "asc_porte_4_fermee", "asc_porte_4_fermee_enfer", "asc_porte_5", "asc_porte_5_enfer", "asc_porte_5_fermee", "asc_porte_5_fermee_enfer", "asc_porte_n", "asc_porte_n_enfer", "asc_porte_n_fermee", "asc_porte_n_fermee_enfer", "asc_tablette_fermee", "ciel_carte", "ciel_diablotin", "ciel_dragon", "ciel_faucon", "ciel_grue", "ciel_hirondelle", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_1_enfer", "ciel_nuage_2", "ciel_nuage_2_enfer", "ciel_nuage_3", "ciel_nuage_3_enfer", "ciel_nuage_4", "ciel_nuage_4_enfer"]),scoreMonde=id=>S.enf?stars(id,3):Math.max(stars(id,0),stars(id,1),stars(id,2));
+const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_1_enfer", "asc_1b", "asc_1b_enfer", "asc_2", "asc_2_enfer", "asc_2b", "asc_2b_enfer", "asc_3", "asc_3_enfer", "asc_3b", "asc_3b_enfer", "asc_4", "asc_4_enfer", "asc_4b", "asc_4b_enfer", "asc_5", "asc_5_enfer", "asc_banniere", "asc_banniere_enfer", "asc_lanterne_allumee", "asc_lanterne_allumee_enfer", "asc_lanterne_eteinte", "asc_n", "asc_n_enfer", "asc_porte_1", "asc_porte_1_enfer", "asc_porte_1_fermee", "asc_porte_1_fermee_enfer", "asc_porte_2", "asc_porte_2_enfer", "asc_porte_2_fermee", "asc_porte_2_fermee_enfer", "asc_porte_3", "asc_porte_3_enfer", "asc_porte_3_fermee", "asc_porte_3_fermee_enfer", "asc_porte_4", "asc_porte_4_enfer", "asc_porte_4_fermee", "asc_porte_4_fermee_enfer", "asc_porte_5", "asc_porte_5_enfer", "asc_porte_5_fermee", "asc_porte_5_fermee_enfer", "asc_porte_n", "asc_porte_n_enfer", "asc_porte_n_fermee", "asc_porte_n_fermee_enfer", "asc_sanctuaire_1", "asc_sanctuaire_1_enfer", "asc_sanctuaire_2", "asc_sanctuaire_2_enfer", "asc_sanctuaire_3", "asc_sanctuaire_3_enfer", "asc_sanctuaire_4", "asc_sanctuaire_4_enfer", "asc_sanctuaire_5", "asc_sanctuaire_5_enfer", "asc_tablette_fermee", "ciel_carte", "ciel_diablotin", "ciel_dragon", "ciel_faucon", "ciel_grue", "ciel_hirondelle", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_1_enfer", "ciel_nuage_2", "ciel_nuage_2_enfer", "ciel_nuage_3", "ciel_nuage_3_enfer", "ciel_nuage_4", "ciel_nuage_4_enfer"]),scoreMonde=id=>S.enf?stars(id,3):Math.max(stars(id,0),stars(id,1),stars(id,2));
 /* mode Enfer : images cuites d'avance par outils/enfer.py */
 /* chaque montagne compte ses propres lanternes */
 const lanternesM=()=>IDS.reduce((n,i)=>n+(S.enf?stars(i,3):stars(i,0)+stars(i,1)+stars(i,2)),0);
@@ -4106,24 +4131,19 @@ function fauneMonde(a,vols){
   })
  }
 }
-/* Masques de premier plan relevés sur les cinq décors peints. Bustes sans jambes :
- * le relief réel cache leur base, plutôt qu'une ombre ovale flottant sur le vide.
- * Coordonnées locales au tableau 16/9 ; même image, même géométrie, aucune nouvelle texture. */
-const RELIEF_M={
- 1:'13% 47%,17% 45%,19% 44%,21% 42%,22% 40%,23% 39%,25% 40%,27% 38%,29% 39%,30% 40%,32% 41%,33% 45%,35% 46%,39% 47%,40% 62%,13% 62%',
- 2:'40% 43%,42% 41%,43% 38%,46% 38%,48% 37%,50% 39%,52% 40%,54% 39%,55% 40%,57% 41%,59% 42%,64% 44%,64% 60%,40% 60%',
- 3:'15% 48%,18% 45%,20% 44%,22% 44%,24% 45%,25% 44%,26% 41%,27% 40%,28% 40%,29% 38%,31% 39%,31% 41%,34% 42%,35% 39%,36% 37%,38% 34%,40% 33%,42% 36%,43% 40%,43% 61%,15% 61%',
- 4:'48% 43%,50% 42%,52% 41%,54% 41%,56% 42%,58% 41%,60% 41%,62% 40%,64% 39%,65% 38%,67% 38%,69% 35%,71% 31%,73% 33%,73% 53%,48% 53%',
- 5:'69% 39%,72% 39%,74% 38%,76% 39%,78% 40%,80% 43%,82% 44%,84% 43%,86% 44%,88% 43%,90% 45%,93% 43%,95% 46%,96% 60%,69% 60%'
-};
-function colossesMonde(T,hT){
- return T.map(({g,w,k},i)=>{
-  if(!g)return '';
-  const [x,y,d]=g,vaincu=scoreMonde(bossDe(w))>0,ferme=!openLv(w+'-1'),haut=(T.length-1-i)*PASM*100/hT;
-  const colosse=`<img class="colosse${vaincu?' pale':ferme?' ombre':''}" data-plan="${i}" style="left:${x-d/2}%;top:${haut+y/hT}%;width:${d}%" src="${picM('asc_colosse_'+w+(vaincu&&!S.enf?'_pale':ferme?'_ombre':''))}" alt="">`;
-  const relief=artMonde.has(k)&&RELIEF_M[w]?`<img class="colosse-terrain" data-plan="${i}" style="top:${haut}%;clip-path:polygon(${RELIEF_M[w]})" src="${picM(k)}" alt="" aria-hidden="true">`:'';
-  return colosse+relief
- }).join('')
+/* Sanctuaires : chaque boss est peint dans le décor autour de la porte x-10 (specs/sanctuaires-boss.md, outils/sanctuaires.py).
+ * p : gauche en %, haut en millièmes de largeur depuis le haut du tableau ; tete : haut du boss ; yeux, enfer : les deux yeux. Ces trois-là en pixels du cadre de 1120x960. */
+const SANCT={
+ 1:{p:[66.51,-92.9],tete:400,yeux:[749,465,782,472],enfer:[743,491,777,497]},
+ 2:{p:[12.86,-97.9],tete:330,yeux:[552,401,581,402],enfer:[550,401,582,402]},
+ 3:{p:[66.51,-160.1],tete:345,yeux:[730,455,765,455],enfer:[731,451,765,451]},
+ 4:{p:[12.86,-126.8],tete:335,yeux:[492,456,516,455],enfer:[493,456,517,455]},
+ 5:{p:[33.67,0],tete:60,yeux:[460,137,501,137],enfer:[460,136,501,136]}
+},PXS=334.9/1120;
+/* haut du tableau de la porte x-10, en millièmes de largeur */
+const hautBoss=(T,w)=>(T.length-1-T.findIndex(t=>t.n[bossDe(w)]))*PASM*562.5+SANCT[w].p[1];
+function sanctuairesMonde(T,hT){
+ return Object.keys(SANCT).map(w=>`<img class="sanctuaire" data-sanct="${w}" style="left:${SANCT[w].p[0]}%;top:${hautBoss(T,w)/(hT*5.625)}%" src="${picM('asc_sanctuaire_'+w)}" alt="">`).join('')
 }
 /* Proportions des paliers peints, de l'avant vers le lointain. Ne change ni C.pos ni le sentier. */
 const TAILLE_PORTES=[
@@ -4155,7 +4175,7 @@ function carteMonde(){
   const ferme=!openLv(ids[0]);
   return `<button data-monde="${i+1}" class="${ferme?'ferme':''}" aria-label="${esc(w.n)}, ${s} lanternes sur ${max}${ferme?', fermé':''}"><b>${i+1}</b><span>${w.n}<small>${ferme?ico('cadenas'):`<img src="${picM('asc_lanterne_allumee')}" alt="">`}${s}/${max}</small></span></button>`
  }).join('');
- const geants=colossesMonde(T,hT);
+ const sanctuaires=sanctuairesMonde(T,hT);
  const fonds=T.map(({w,k,m},i)=>`<div class="tableau${k==T[0].k?' pied':''}" style="z-index:${i}"><img src="${picM(artMonde.has(k)?k:'monde_'+w)}" alt=""></div>`).reverse().join('');
  const mer=c=>ciel.length?[[4,-22,10,96],[1,24,35,84],[2,-14,58,92]].map(([k,x,y,l])=>`<img src="${picM('ciel_nuage_'+k)}" alt="" style="${c?'right':'left'}:${x+c*7}%;top:${y+c*9}%;width:${l}%">`).join(''):'';
  const brume=WORLDS.map((w,i)=>{
@@ -4164,14 +4184,14 @@ function carteMonde(){
   return `<div class="merCiel${ferme?'':' ouverture'}" style="bottom:${(a&&a*PASM+.1)*100/hT}%;height:${(b*PASM-(a?0:-.1)+(a+b==T.length?.05:0))*100/hT}%"><i>${mer(0)}</i><i>${mer(1)}</i>${ferme?`<div class="cartouche">${ico('cadenas')}<span><b>${w.n}</b>Bats ${lx(WORLDS[i-1].boss)} pour ouvrir ce monde</span></div>`:''}</div>`
  }).join('');
  const niveaux=IDS.filter(k=>openLv(parseInt(k)+'-1')).sort((a,b)=>C.pos[a].y-C.pos[b].y).map(k=>{
-  const {x,y}=C.pos[k],o=ouvreM(k),w=parseInt(k),num=numLv(k),b=!!LV[k].b,s=scoreMonde(k),special=b&&artMonde.has('asc_bosse_'+w);
-  const porte=(special?'asc_bosse_'+w:'asc_porte_'+(w==5&&num<6?'n':w))+(o?'':'_fermee');
+  const {x,y}=C.pos[k],o=ouvreM(k),w=parseInt(k),num=numLv(k),b=!!LV[k].b,s=scoreMonde(k);
+  const porte='asc_porte_'+(w==5&&num<6?'n':w)+(o?'':'_fermee');
   const lanternes=o?[1,2,3].map(j=>`<img src="${picM('asc_lanterne_'+(j<=s?'allumee':'eteinte'))}" alt="">`).join(''):'';
-  return `<button class="nd${ouvre&&k==pas.de?' fissure':''}${o?'':' off'}${b?' boss':''}${special?' temple':''}${k==nx?' nx':''}${oathN(k)>2?' jure':''}" data-lv="${k}" data-pays="${w==5&&num<6?'n':w}" style="left:${x/10}%;top:${y/C.h*100}%;--porte-scale:${taillePorteMonde(k)}" ${o?'':'disabled'} aria-label="${k}, ${esc(LV[k].n)}, ${s} lanternes sur 3">
-   <i class="socles" aria-hidden="true"></i><img class="porte" src="${picM(porte)}" alt=""><b>${num}</b>${o?`<span>${lanternes}</span>`:''}${s?`<i class="socle-drapeau" aria-hidden="true"></i><img class="drapeau" src="${picM('asc_banniere')}" alt="">`:''}<em>${esc(LV[k].n)}${S.enf&&!o?'<small>3 lanternes pour ouvrir</small>':''}</em></button>`
+  return `<button class="nd${ouvre&&k==pas.de?' fissure':''}${o?'':' off'}${b?' boss':''}${b?' peint':''}${k==nx?' nx':''}${oathN(k)>2?' jure':''}" data-lv="${k}" data-pays="${w==5&&num<6?'n':w}" style="left:${x/10}%;top:${y/C.h*100}%;--porte-scale:${taillePorteMonde(k)}" ${o?'':'disabled'} aria-label="${k}, ${esc(LV[k].n)}, ${s} lanternes sur 3">
+   <i class="socles" aria-hidden="true"></i>${b?(o?'':ico('cadenas')):`<img class="porte" src="${picM(porte)}" alt="">`}<b>${num}</b>${o?`<span>${lanternes}</span>`:''}${s?`<i class="socle-drapeau" aria-hidden="true"></i><img class="drapeau" src="${picM('asc_banniere')}" alt="">`:''}<em>${esc(LV[k].n)}${S.enf&&!o?'<small>3 lanternes pour ouvrir</small>':''}</em></button>`
  }).join('');
  const lampes=artMonde.has('ciel_lanterne')?[[30,.62],[52,.5],[72,.7],[40,.34],[63,.88],[86,.6]].map(([x,y],i)=>`<span class="lampion" style="left:${x}%;top:${((T.findIndex(t=>t.w==3)<0?1:T.length-1-T.findIndex(t=>t.w==3))*PASM+y)*100/hT}%;width:${2.2+i%3*.5}%;--duree:${34+i*5}s;animation-delay:-${i*9.7}s"><img src="${pic('ciel_lanterne')}" alt=""></span>`).join(''):'';
- return top_(S.enf?'L’Enfer':'L’Ascension').replace(ico('lanterne')+starSum(),`<img class="i" src="${picM('asc_lanterne_allumee')}" alt="Lanternes ${S.enf?'d’Enfer':'de la montagne'}">${lanternesM()}`)+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${geants}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
+ return top_(S.enf?'L’Enfer':'L’Ascension').replace(ico('lanterne')+starSum(),`<img class="i" src="${picM('asc_lanterne_allumee')}" alt="Lanternes ${S.enf?'d’Enfer':'de la montagne'}">${lanternesM()}`)+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${sanctuaires}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
  <div class="air"><canvas></canvas></div><nav class="echelle" aria-label="Mondes">${echelle}</nav>${enferVu()?`<button class="porteEnfer" aria-pressed="${!!S.enf}">${S.enf?'Quitter l’Enfer':'Mode Enfer'}</button>`:''}
  ${ouvre?`<div class="annonce">${WORLDS[ouvre-1].n}</div><button class="passer">Passer</button>`:''}`
 }
@@ -4184,7 +4204,8 @@ function wmap(){
  const cible=C.pos[id],depart=C.pos[pas?.de]||cible,prochain=C.pos[suiteM()];
  H1.classList.toggle('enfer',!!S.enf);
  a.x=v.getContext('2d');a.or=prochain.l;
- a.geants=[...w.querySelectorAll('.colosse')].map(el=>({el,i:+el.dataset.plan,vivant:!el.classList.contains('pale')}));
+ // Boss encore debout dans ce mode : la lueur de leurs yeux bat doucement, le dessin ne bouge pas.
+ a.yeux=Object.keys(SANCT).filter(n=>!scoreMonde(bossDe(n))&&openLv(n+'-1')).map(n=>({w:n,y:hautBoss(T,n),e:SANCT[n][S.enf?'enfer':'yeux']}));
  a.prochain=prochain;
  a.qi=w.querySelector('.nd.nx');
  a.part=Array.from({length:45},(_,i)=>({x:Math.random(),y:Math.random(),z:.5+Math.random(),p:i*2.4}));
@@ -4230,9 +4251,9 @@ function wmap(){
  const centre=y=>{a.scroll=clamp(y*a.k,a.haut/2,Math.max(a.haut/2,C.h*a.k-a.haut/2));w.scrollTop=a.scroll-a.haut/2};
  // Arrivée : remonter la vue pour montrer la tête du boss, tant que la porte du niveau reste dans les 84 % du haut.
  const decal=k=>{
-  const i=T.findIndex(t=>t.n[k]),g=T[i]?.g,y=C.pos[k].y,v=a.haut/a.k;
-  if(!g)return 0;
-  const tete=((T.length-1-i)*PASM+g[1]/100)*562.5,d=Math.min(0,tete+v*.42-y);
+  const w=parseInt(k),i=T.findIndex(t=>t.n[k]),y=C.pos[k].y,v=a.haut/a.k;
+  if(!T[i]?.n[bossDe(w)])return 0;
+  const tete=hautBoss(T,w)+(SANCT[w].tete-(w==5?0:72))*PXS,d=Math.min(0,tete+v*.42-y);
   return d<-v*.34?0:d
  };
  function defile(){
@@ -4246,7 +4267,7 @@ function wmap(){
  function tailleNoms(){
   if(!nav.isConnected)return;
   nav.style.setProperty('--nom',1);
-  const l=Math.max(...boutons.map(b=>b.querySelector('span').offsetWidth))/(boutons[0].offsetWidth*.76);
+  const l=Math.max(...boutons.map(b=>b.querySelector('span').offsetWidth))/(boutons[0].offsetWidth*.7);
   if(l>1)nav.style.setProperty('--nom',(1/l).toFixed(3))
  }
  document.fonts?.ready.then(tailleNoms);
@@ -4267,7 +4288,7 @@ function wmap(){
  }
  a.mode=()=>{
   a.fixe=calm||!!OPT.fluide;H1.classList.toggle('immobile',a.fixe);
-  if(a.fixe){fin();a.x.clearRect(0,0,a.large,a.haut);for(const b of bancs)b.style.transform='';for(const {el} of a.geants)el.style.transform='';a.dessineVoyageur?.(0)}
+  if(a.fixe){fin();a.x.clearRect(0,0,a.large,a.haut);for(const b of bancs)b.style.transform='';a.dessineVoyageur?.(0)}
  };
  const duree=ouvre?5:pas?1.45:.9;
  a.avance=dt=>{
@@ -4335,17 +4356,10 @@ function mondeFx(dt){
  a.dessineVoyageur?.(t*1000);
  c.clearRect(0,0,W,H);
  const y0=s-H/2,u=clamp(T.length-.5-(s-.09*h)/h,0,T.length-1),i=Math.floor(u),f=clamp((u-i-.5)*h/H+.5,0,1);
- // Le souffle part du bas. Les yeux suivent exactement la transformation du dessin.
- for(const {el,i,vivant} of a.geants){
-  const yeux=T[i].g,[x,y,d]=yeux,D=d*W/100,Y=(T.length-1-i)*h+y*a.h/100-y0;
-  if(Y>H+10||Y+D<0)continue;
-  const phase=t*TAU/5+i,z=1+.006*Math.cos(phase);
-  el.style.transform=`scale(${z})`;
-  if(vivant)for(let j=3;j<7;j+=2){
-   const X=x*W/100+(yeux[j]/100-.5)*D*z,V=Y+D+(yeux[j+1]/100-1)*D*z,R=D*.045;
-   c.globalAlpha=.78+.2*Math.sin(phase*2);c.drawImage(glo(S.enf||T[i].w==4?'255,60,30':'255,157,39'),X-R,V-R,2*R,2*R);
-   c.fillStyle='#fff5b0';c.beginPath();c.arc(X,V,D*.005,0,TAU);c.fill()
-  }
+ for(const {w,y,e} of a.yeux){
+  const Y=y*k-y0;if(Y>H||Y+300*k<0)continue;
+  c.globalAlpha=.5+.3*Math.sin(t*1.7+ +w);
+  for(let j=0;j<4;j+=2){const R=15*PXS*k;c.drawImage(glo(S.enf||w==4?'255,60,30':'255,170,50'),(SANCT[w].p[0]*10+e[j]*PXS)*k-R,Y+e[j+1]*PXS*k-R,2*R,2*R)}
  }
  const p=a.prochain,py=p.y*k-y0-a.d*.24;
  if(py>-a.d&&py<H+a.d){
@@ -4373,8 +4387,16 @@ function mondeFx(dt){
  for(let q=0;q<T.length;q++){
   const Y=(T.length-1-q)*h-y0,A=T[q];if(!A.l||Y>H||Y+h/PASM<0)continue;const hh=h/PASM;
   A.l.forEach(([x,y,r],n)=>{const py=Y+y*hh/100;if(py<-60||py>H+60)return;const v=.5+.5*Math.sin(t*(1.3+n%5*.37)+n*2.1),R=r*W/100*(1.05+.25*v);c.globalAlpha=.16+.3*v;c.drawImage(glo(A.m=='braises'?'255,110,30':'255,196,90'),x*W/100-R,py-R,R*2,R*2)});
-  c.strokeStyle=A.m=='braises'?'#ffe9a0':'#ffffff';c.lineWidth=W/1000;
-  A.c.forEach(([x,y,l,z],n)=>{const nb=Math.max(4,Math.round(l*2.2));for(let e=0;e<nb;e++){const g=(e*.618+n*.3)%1,o=(t*(.55+e%3*.14)*(A.m=='braises'?.35:1)+e*.377)%1;c.globalAlpha=Math.sin(o*Math.PI)*.6;const X=(x+l*(.08+.84*g))*W/100,V=Y+(y+z*o)*hh/100;c.beginPath();c.moveTo(X,V);c.lineTo(X,V+z*hh/100*.16);c.stroke()}})
+  // Eau et lave : voiles étirés aux bords fondus qui glissent et s'élargissent en tombant, puis embruns au pied.
+  const lave=A.m=='braises',voile=glo(lave?'255,186,84':S.enf?'196,120,142':'226,243,255');
+  A.c.forEach(([x,y,l,z],n)=>{
+   const L=l*W/100,Z=z*hh/100,X0=x*W/100,V0=Y+y*hh/100,nb=Math.max(5,Math.round(l*1.6));if(V0>H||V0+Z<0)return;
+   for(let e=0;e<nb;e++){
+    const o=(t*(.34+e%3*.07)*(lave?.3:1)+e*.377+n*.21)%1,g=.16+.68*((e*.618+n*.3)%1),lw=L*(.16+.1*o),lh=Z*(.34+.2*o),chute=o*(.55+.45*o);
+    c.globalAlpha=Math.sin(o*Math.PI)*(S.enf&&!lave?.16:.3);c.drawImage(voile,X0+L*g-lw/2,V0+(Z-lh)*chute,lw,lh)
+   }
+   if(!lave)for(let e=0;e<3;e++){const o=(t*.22+e/3+n*.17)%1,R=L*(.22+.3*o);c.globalAlpha=Math.sin(o*Math.PI)*(S.enf?.1:.22);c.drawImage(voile,X0+L*(.25+e*.25)-R,V0+Z*(.97-.08*o)-R*.45,R*2,R*.9)}
+  })
  }
  c.globalAlpha=1;
  const fin=a.film&&a.ouvre?a.lumiere:a.or;
