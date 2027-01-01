@@ -3075,11 +3075,11 @@ const MXP=[0,20,60,130,230,370,560,800,1100,1500],MP=['','La voie céleste s’o
 let loan=null;const mlv=k=>{const x=S.ma[k]||0;let l=1;while(l<10&&x>=MXP[l])l++;return l},ml=k=>loan?Math.max(loan,mlv(k)):mlv(k),mb=k=>{const l=ml(k);return 1+(l>9?.25:(l-1)*.02)},can3=(k,b)=>ml(k)>=(b=='d'?3:2);
 /* grade de la secte */
 const RANKS=['Survivant','Novice','Disciple externe','Disciple interne','Disciple d’élite','Protecteur','Ancien','Grand ancien','Maître de secte','Patriarche','Demi-immortel','Immortel'],rx=n=>Math.round(70*n**1.55),rank=()=>{let r=0;while(S.xp>=rx(r+1))r++;return r},rname=r=>RANKS[Math.min(RANKS.length-1,Math.floor(r/2))];
-if(QA_MODE&&isNew){
-     S.lv=Object.fromEntries(IDS.map(id=>[id,[3,3,3,0]]));
-     S.ma=Object.fromEntries(Object.keys(D).map(k=>[k,MXP[2]]));
-     S.vu=Object.fromEntries(Object.keys(E).map(k=>[k,1]));
-     S.ultBossMask=31;S.jade=5000;S.xp=rx(2*(RANKS.length-1));isNew=false;save()
+if(QA_MODE){
+     for(const id of IDS)S.lv[id]=[3,3,3,S.lv[id]?.[3]||0];
+     for(const k in D)S.ma[k]=Math.max(S.ma[k]||0,MXP[2]);
+     for(const k in E)S.vu[k]=1;
+     S.ultBossMask=31;if(isNew){S.jade=5000;S.xp=rx(2*(RANKS.length-1))}isNew=false;save()
     }
     /* méridiens : quatre lignes de six points, chacun demande le précédent */
 const MER={poing:{n:'Méridien du Poing',z:'拳',k:'#ff7b5c',l:[['Poing ferme','Dégâts +5 %',{dmg:.05}],['Talon de pierre','Impact +20 %',{smash:.2}],['Tueur de rois','Dégâts +15 % contre les boss',{boss:.15}],['Sang brûlant','Poison et feu +25 %',{dot:.25}],['Poing parfait','Dégâts +10 %',{dmg:.1}],['Onde du tigre','L’impact projette les voisins 2 coups plus tôt',{echo:2}]]},
