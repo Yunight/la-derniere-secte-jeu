@@ -1805,6 +1805,11 @@ body.gros .tch .tl{font-size:20px}body.gros .tch .tdit{font-size:19px}
 /* deuxième phase d'un boss : même taille que la ligne voisine ; le texte s'arrête avant le dessin */
 :root #hub.bestiaire .bst .pd.p2t{font-size:max(15px,calc(var(--u)*20))!important}
 @media(min-width:1000px) and (min-height:621px){#hub.bestiaire .bst .fb.lieu .ft p{max-width:72%}}
+/* Le portrait ne normalise plus chaque ennemi à la hauteur maximale.
+   Un même pixel de master occupe la même fraction du bandeau, pieds alignés.
+   Les vignettes du catalogue et les sprites en jeu restent inchangés. */
+:root #hub.bestiaire .bst .fb.lieu .pt{display:flex;align-items:flex-end;justify-content:center}
+:root #hub.bestiaire .bst .fb.lieu .pt>:is(svg.spriteUi,img){position:static;flex:none;width:var(--bst-w,100%);height:var(--bst-h,100%);max-width:100%;max-height:100%;margin:0;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
 /* Vague en cours dans la barre de combat, équipe et menaces de la fiche de niveau dans leur décor, sur PC (specs/barre-et-fiche.md). */
 .enc .encE{display:none}
 @media(min-width:900px) and (min-height:621px){
@@ -1979,6 +1984,59 @@ body.gros .crs .cdit{font-size:19px}body.gros .crs .cgr b{font-size:20px}
  body:not(.gros) #sheet .precombat .pre-intel:has(.en>span:nth-child(9)) .inf .md{margin-block:2px}
  body:not(.gros) #sheet .precombat .pre-grade{margin-block:-10px -2px;padding-block:2px}
  body:not(.gros) #sheet .precombat .pre-grade~.tp{margin-top:2px}
+}
+/* Enfer : la fiche tient sans défiler sur les 50 niveaux, texte agrandi compris (tests/fiche_enfer.js). .pre-grade n'existe qu'en Enfer. */
+@media(min-width:1000px) and (min-height:621px){
+ #sheet .precombat .bd:has(.pre-grade){padding-bottom:14px!important}
+ #sheet .precombat .pre-grade~.eqp .tp{margin-top:2px!important}
+ #sheet .precombat .bd:has(.pre-grade) .inf .md{margin-block:2px}
+ body.gros #sheet .precombat .pre-boss{justify-content:flex-end;margin:-34px 0 10px;position:relative;font-size:17px}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .pre-dif-note{font-size:15.5px;letter-spacing:-.012em;white-space:nowrap;min-height:22px;padding-block:1px}
+ body.gros #sheet .precombat .pre-grade{font-size:16.5px;margin-block:-7px -3px;padding-block:1px}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .inf .md{font-size:16.5px;line-height:1.12}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .hd{height:76px!important;min-height:0!important;flex:none!important}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .hd :is(.tf,.porte){display:none}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .ult-summary>span>span{font-size:15.5px;line-height:1.1}
+ :root body.gros #sheet .precombat .en:has(>span:nth-child(9)){grid-template-columns:repeat(6,minmax(0,1fr))}
+ :root body.gros #sheet .precombat .en:has(>span:nth-child(9))>span{height:74px!important;justify-content:flex-end;padding:1px 1px 3px}
+ :root body.gros #sheet .precombat .en:has(>span:nth-child(9))>span::after{font-size:14px;line-height:1;letter-spacing:-.02em}
+ :root body.gros #sheet .precombat .en:has(>span:nth-child(9))>span .spriteUi{margin-bottom:-9px}
+ :root #sheet .precombat .pre-grade~.eqp .atg button{min-height:46px;padding-block:0}
+ :root body.gros #sheet .precombat .bd:has(.pre-grade) .ser{gap:1px}
+ :root body.gros #sheet .precombat .bd:has(.pre-grade) .ser li{min-height:0!important;height:24px!important;padding-block:0!important;margin-block:0!important}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .ser i{width:22px;height:22px;line-height:22px;font-size:14px}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .en{margin-bottom:2px}
+ body.gros #sheet .precombat .bd:has(.pre-grade) .ult-summary{padding-block:3px}
+}
+/* Reprise Dot : ne jamais tronquer la note ni cacher la dernière rangée d'atouts.
+   Les petits écarts de métriques de police doivent également être absorbés. */
+@media(min-width:1000px) and (min-height:621px){
+ :root #sheet>.sh.precombat:has(.pre-grade){gap:5px;padding-block:12px 10px}
+ :root #sheet>.sh.precombat>.bd:has(.pre-grade){padding-bottom:7px!important;column-gap:15px}
+ :root #sheet .precombat .bd:has(.pre-grade) .pre-intel,:root #sheet .precombat .bd:has(.pre-grade) .pre-config{gap:3px}
+ :root #sheet .precombat .bd:has(.pre-grade) .pre-intel .hd{height:84px!important;min-height:0!important;flex:none!important}
+ :root body.gros #sheet .precombat .bd:has(.pre-grade) .pre-dif-note{white-space:normal!important;line-height:1.08;min-height:0;padding:1px 5px}
+ :root #sheet .precombat .pre-grade{margin:0!important;padding:1px 5px;line-height:1.12}
+ :root #sheet .precombat .bd:has(.pre-grade) .pre-intel .hd :is(.tf,.porte){display:none}
+ :root #sheet .precombat .bd:has(.pre-grade) .ult-summary{padding-block:3px}
+ :root body.gros #sheet .precombat .atg button{grid-template-columns:34px minmax(0,1fr);column-gap:4px;padding-inline:4px 14px;min-height:46px}
+ :root body.gros #sheet .precombat .atg canvas{width:34px;height:34px}
+ :root body.gros #sheet .precombat .atg b{white-space:normal;overflow-wrap:anywhere;margin-right:3px}
+ :root body.gros #sheet .precombat .atg em{white-space:nowrap}
+ :root body.gros #sheet .precombat .atg .atn{font-size:12px!important;margin-left:3px;padding:2px 3px}
+ :root body.gros #sheet .precombat .bd{padding-bottom:8px}
+}
+@media(min-width:1000px) and (min-height:621px){
+ /* Grand texte : garder les caractères généreux, prendre l'espace sur la marge du cadre et la miniature. */
+ :root body.gros #sheet>.sh.precombat{gap:5px;padding-block:10px 8px}
+ :root body.gros #sheet>.sh.precombat:not(:has(.pre-grade)) .pre-intel .hd{height:92px!important;min-height:0!important;flex:none!important}
+ :root body.gros #sheet>.sh.precombat .bd:has(.pre-grade) .pre-intel .hd{height:78px!important}
+}
+@media(min-width:1000px) and (min-height:621px){
+ /* Le haut de la miniature doit rester sur le parchemin, pas sur sa bordure. */
+ :root #sheet .precombat .bd:has(.pre-grade) .pre-intel .hd{margin-top:6px;height:78px!important}
+ :root body.gros #sheet>.sh.precombat .bd:has(.pre-grade) .pre-intel .hd{height:72px!important}
+ :root body.gros #sheet>.sh.precombat:not(:has(.pre-grade)) .pre-intel .hd{margin-top:6px;height:86px!important}
 }
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
@@ -2221,7 +2279,7 @@ function atDes(k,x,y,h,u){const i=AT_I[k];if(!i){atIm(k);post(x,y,P[k].k,u);retu
 const atCache=(g,h,u)=>g.k!='sceau'&&G.to.some(t=>{const dx=Math.abs(t.x-g.p[0][0]),dy=g.p[0][1]-t.y;return dx<34*u&&dy>=0&&dy<h*.85});
 function atDraw(g,u){const k=g.k,[x,y]=g.p[0],h=atH(k)*u*(g.l>1?1.16:1),T=P[k].cd,pret=!(g.c>0);if(!paused)g.fl-=.016;if(tw==g&&atR(g))atRond(x,y,atR(g),P[k].k);
  if(k!='sceau'||g.l>1||g.fl>0){c.save();c.globalAlpha=g.fl>0?.85:g.l>1?.45:.26;c.drawImage(glo([1,3,5].map(i=>parseInt(P[k].k.slice(i,i+2),16)).join()),x-h*.8,y-h*.95,h*1.6,h*1.5);c.restore()}
- c.save();if(k=='sceau'&&!pret||atCache(g,h,u))c.globalAlpha=.55;if(k=='cloche'&&g.fl>0&&!calm){c.translate(x,y);c.rotate(Math.sin(g.fl*40)*.06*g.fl*2);c.translate(-x,-y)}atDes(k,x,y,h,u);c.restore();
+ c.save();if(k=='sceau'&&!pret)c.globalAlpha=.55;else if(atCache(g,h,u))c.globalAlpha=.78;if(k=='cloche'&&g.fl>0&&!calm){c.translate(x,y);c.rotate(Math.sin(g.fl*40)*.06*g.fl*2);c.translate(-x,-y)}atDes(k,x,y,h,u);c.restore();
  if(T&&!pret&&G.ph=='wave'){const r=1-g.c/T[g.l-1];c.save();c.lineCap='round';c.lineWidth=5*u;c.strokeStyle='#15121aaa';c.beginPath();c.ellipse(x,y+2*u,23*u,9*u,0,0,TAU);c.stroke();c.lineWidth=3*u;c.strokeStyle=P[k].k;c.beginPath();c.ellipse(x,y+2*u,23*u,9*u,0,-Math.PI/2,-Math.PI/2+TAU*r);c.stroke();c.restore()}
  if(tw==g){c.lineWidth=3*u;c.strokeStyle='#d4213d';c.beginPath();c.ellipse(x,y,26*u,11*u,0,0,TAU);c.stroke()}}
 function atFantome(u){const g=ghost,k=sel;if(k=='sceau'){c.save();c.lineWidth=52;c.lineJoin='round';c.strokeStyle=P.sceau.k+'33';c.beginPath();for(const r of RT)r.T.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.restore()}if(!g)return;const ok=atLibre(k,g.x,g.y),R=P[k].R[0];if(R)atRond(g.x,g.y,R,ok?P[k].k:'#d4213d');
@@ -4688,7 +4746,7 @@ quetes(){const d=daily();return top_('Quêtes')+`<div class="cols tabl"><section
 defis(){const d=daily(),o=won('1-3');return top_('Défis')+`<div class="cols"><section><h2>Défi du jour</h2>${o?`<div class="dj silk"><img src="${pic(d.lv=='1-1'?'map_large':`map_${d.lv}_large`)}" alt=""><div><h3>${LV[d.lv].n}</h3><ul>${d.mods.map(m=>`<li><b>${MOD[m].n}</b>${MOD[m].t}</li>`).join('')}</ul><p class="ult-daily">Ultime imposé : Danse des cieux · 100 Qi</p><p id="p1-pret" class="p1-loan-legend">Équipe prêtée (maîtrise 5)</p><div class="tm p1-loans" role="list" aria-labelledby="p1-pret">${d.team.map(k=>`<div class="p1-loan" role="listitem" data-p1-loan="${k}">${spriteUi(k)}<span>${D[k].n}</span></div>`).join('')}</div><p class="p1-prime${d.done?' recue':''}" data-p1-prime>${d.done?'Prime du jour reçue':`${ico('jade')}<span>Prime de première réussite : <b>60 jades</b></span>`}</p><button class="btn go" data-day="1">${d.done?'Rejouer le défi':'Relever le défi'}</button></div></div>`:`<div class="silk vide"><h3>Défi fermé</h3><p>Termine le niveau 1-3 pour ouvrir le défi du jour.</p><button class="btn go" data-lv="${nextLv()}">Jouer le niveau ${nextLv()}</button></div>`}</section>
 <section><h2>Tour infinie</h2><p class="ult-daily">Ultime équipé : ${ULT[ultCurrent()].n} <button class="btn alt" data-go="techniques">Choisir</button></p><p class="nt">Les vagues ne s’arrêtent jamais. Un boss toutes les cinq vagues. Va plus loin que ton record pour gagner du jade.</p>${WORLDS.map((w,i)=>{const id=bossDe(i+1),q=won(id),b=S.tour[i+1];return`<div class="ln${q?'':' off'}"><img class="mp2" src="${pic(`monde_${i+1}`)}" alt=""><div><b>${w.n}</b><small>${q?b?`Record : vague ${b}`:'Pas encore tentée':`Bats ${lx(w.boss)} pour l’ouvrir`}</small></div>${q?`<button class="btn alt" data-tour="${id}">Monter</button>`:ico('cadenas')}</div>`}).join('')}</section></div>`},
 bestiaire(){const s=hub.a&&S.vu[hub.a]?hub.a:Object.keys(E).find(k=>S.vu[k]),e=s&&E[s],a=FAM[s],K=Object.keys(E),nv=nextLv(),neuf=hub.vu!=s;hub.vu=s;return top_('Bestiaire')+`<div class="two"><div class="gau"><div class="cpt"><h2>${K.filter(k=>S.vu[k]).length} rencontrés sur ${K.length}</h2></div><div class="grid">${K.map(k=>`<button class="pc${k==s?' on':''}${S.vu[k]?'':' off'}${E[k].boss?' bo':''}" data-e="${k}" ${S.vu[k]?`aria-pressed="${k==s}"`:'disabled'}><img class="bpl" src="${pic('monde_'+(ouEst(k)||(E[k].enf?'4':'1'))[0])}" alt="">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}<b${S.vu[k]&&E[k].n.length>10?' class="lg"':''}>${S.vu[k]?E[k].n:'Inconnu'}</b><small>${E[k].boss?'Boss':E[k].enf?'Mode Enfer':'Ennemi'}${!S.vu[k]&&ouEst(k)?`<em>, niveau <span style="white-space:nowrap">${ouEst(k)}</span></em>`:''}</small></button>`).join('')}</div></div>
-<section class="fiche bst${neuf?' neuf':''}">${e?`<div class="fb lieu${e.boss?' boss':''}"><img class="dec" src="${pic('monde_'+(ouEst(s)||(e.enf?'4':'1'))[0])}" alt=""><div class="pt">${spriteUi(s)}</div><div class="ft"><h2 class="${e.n.length>15?'l3':e.n.length>9?'l2':''}">${e.n}</h2><p>${e.i}</p></div></div>`:''}<div class="fi">${e?`<dl><div><dt>Vie</dt><dd>${e.hp}</dd></div><div><dt>Vitesse</dt><dd>${e.v>85?'Rapide':e.v>45?'Moyenne':'Lente'}</dd></div><div><dt>Armure</dt><dd>${e.ar||'Aucune'}</dd></div><div><dt>Poids</dt><dd>${e.kg}</dd></div></dl>${a?`<div class="fam"><p>${ecoH(a[0])}<span>Craint ${ECO[a[0]].a}</span></p><p>${ecoH(a[1])}<span>Résiste à ${ECO[a[1]].a}</span></p></div>`:''}<p class="pd">${ouEst(s)?`Se montre dès le niveau ${ouEst(s)}. `:e.enf?'Se montre seulement en mode Enfer. ':''}Poids : le nombre de projections qu’il faut pour le faire décoller.</p>${p2Txt(s)?`<p class="pd p2t">${p2Txt(s)}</p>`:''}`:`<div class="vide"><h2>Aucun ennemi rencontré</h2><p>Chaque ennemi croisé en combat se dévoile ici, avec ses faiblesses.</p><button class="btn go" data-lv="${nv}">Jouer le niveau ${nv}</button></div>`}${carnetH()}</div></section></div>`}};
+<section class="fiche bst${neuf?' neuf':''}">${e?`<div class="fb lieu${e.boss?' boss':''}"><img class="dec" src="${pic('monde_'+(ouEst(s)||(e.enf?'4':'1'))[0])}" alt=""><div class="pt" style="${bstEchelle(s)}">${spriteUi(s)}</div><div class="ft"><h2 class="${e.n.length>15?'l3':e.n.length>9?'l2':''}">${e.n}</h2><p>${e.i}</p></div></div>`:''}<div class="fi">${e?`<dl><div><dt>Vie</dt><dd>${e.hp}</dd></div><div><dt>Vitesse</dt><dd>${e.v>85?'Rapide':e.v>45?'Moyenne':'Lente'}</dd></div><div><dt>Armure</dt><dd>${e.ar||'Aucune'}</dd></div><div><dt>Poids</dt><dd>${e.kg}</dd></div></dl>${a?`<div class="fam"><p>${ecoH(a[0])}<span>Craint ${ECO[a[0]].a}</span></p><p>${ecoH(a[1])}<span>Résiste à ${ECO[a[1]].a}</span></p></div>`:''}<p class="pd">${ouEst(s)?`Se montre dès le niveau ${ouEst(s)}. `:e.enf?'Se montre seulement en mode Enfer. ':''}Poids : le nombre de projections qu’il faut pour le faire décoller.</p>${p2Txt(s)?`<p class="pd p2t">${p2Txt(s)}</p>`:''}`:`<div class="vide"><h2>Aucun ennemi rencontré</h2><p>Chaque ennemi croisé en combat se dévoile ici, avec ses faiblesses.</p><button class="btn go" data-lv="${nv}">Jouer le niveau ${nv}</button></div>`}${carnetH()}</div></section></div>`}};
 /* Méridiens : quatre circuits de six points sur le corps peint. Coordonnées en pixels de l'image 1600x1120. */
 const MCO={poing:[[465,765],[556,612],[648,462],[952,462],[1044,612],[1135,765]],souffle:[[800,402],[722,470],[722,562],[800,622],[878,562],[878,470]],fortune:[[800,706],[905,742],[915,832],[800,868],[685,832],[695,742]],esprit:[[703,352],[662,258],[715,158],[885,158],[938,258],[897,352]]};
 const mcoD=P=>P.map((p,i)=>{if(!i)return'M'+p;const a=P[Math.max(0,i-2)],b=P[i-1],d=P[Math.min(P.length-1,i+1)],r=5.5;return`C${(b[0]+(p[0]-a[0])/r).toFixed(1)},${(b[1]+(p[1]-a[1])/r).toFixed(1)} ${(p[0]-(d[0]-b[0])/r).toFixed(1)},${(p[1]-(d[1]-b[1])/r).toFixed(1)} ${p}`});
@@ -4702,6 +4760,7 @@ const QIM={smash:['illu_ecrase','50% 18%'],tri:['illu_taiji_r2','50% 14%'],react
 const QIJ={smash:['illu_geomancien_r2','50% 10%'],tri:['illu_anneaux_r2','50% 14%'],react:['illu_pyromancien_r2','50% 8%'],kills:['illu_arc_r2','50% 30%'],best:['illu_ruban_r2','50% 14%'],boss:['illu_lance_r3o','50% 20%']};
 const tab_=(k,t,s,p,n,j,ok,at,c)=>{const pret=!ok&&p>=n,[im,ps]=c==null&&QIJ[k]||QIM[k]||QIM.kills;return`<div class="ln qv${ok?' done':pret?' pret':''}"><img class="qi" src="${pic(im)}" style="object-position:${ps}" alt=""><div class="qt"><b>${t}</b>${s?`<small>${s}</small>`:''}<div class="bar" style="--v:${Math.min(100,p/n*100)}%"><span>${Math.min(p,n)} / ${n}</span></div></div>${c!=null?`<i class="qp" role="img" aria-label="${c} paliers reçus sur 3">${[0,1,2].map(i=>`<u class="${i<c?'ok':''}"></u>`).join('')}</i>`:''}${ok?'<span class="done">Reçu</span>':pret?`<button class="btn go" ${at}>Recevoir ${ico('jade')}${j}</button>`:`<span class="qj" aria-label="Récompense : ${j} jades">${ico('jade')}${j}</span>`}</div>`};
 /* premier niveau où l'ennemi se montre */
+const bstEchelle=k=>{const p=PXP[k+'_repos']?.case||[83,97],C=Object.keys(E).map(q=>PXP[q+'_repos']?.case||[83,97]);return `--bst-w:${100*p[0]/Math.max(...C.map(q=>q[0]))}%;--bst-h:${100*p[1]/Math.max(...C.map(q=>q[1]))}%`};
 const ouEst=k=>IDS.find(i=>LV[i].m.includes(k)||LV[i].b==k||LV[i].mid==k);
 let animHub=null;
 function show(k,a,f){quitteMonde();const sc=H1.querySelector('.grid,.wm'),keep2=hub.k==k&&sc?[sc.scrollLeft,sc.scrollTop]:null,entreEcran=H1.hidden||hub.k!==k,deC=H1.hidden&&!!hub.k;hub.k=k;hub.a=a;hub.f=f;H1.hidden=false;H1.className=k=='bestiaire'?'bestiaire disciples':k;H1.innerHTML=SCR[k]();if(k=='monde')wmap();else if(keep2){const q=H1.querySelector('.grid,.wm');q.scrollLeft=keep2[0];q.scrollTop=keep2[1]}
@@ -5077,7 +5136,7 @@ const SH=$('sheet');let sL={},p1SheetFrom=null;
 function sheet(id,o={}){p1SheetFrom=document.activeElement;sL={id,dif:0,...o};const l=LV[id],s=S.lv[id]||[0,0,0];if(o.dif==null||!DIF[sL.dif]||(sL.dif==3?!enferOuvert(id):sL.dif&&!s[sL.dif-1]))sL.dif=S.enf&&enferOuvert(id)?3:s[0]&&!s[1]?1:s[1]&&!s[2]?2:0;draw_();SH.querySelector('.df button.on')?.focus({preventScroll:true})}
 /* Toutes les autres données de la fiche sont indépendantes de la difficulté.
    Préserver les nœuds, le picker, le défilement et l'image; actualiser seulement le choix. */
-const preDifNote=i=>{const d=i==3?{...DIF[3],hp:ehp(sL.id)}:DIF[i],pct=n=>n===1?'normale':('+'+Math.round((n-1)*100)+' %');return `PV ennemis ${d.hp===1?'normaux':pct(d.hp)} · vitesse ${pct(d.v)} · XP de combat ×${String(d.j).replace('.',',')}${i<3?'':stars(sL.id,3)?' · 18 jades par nouvelle lanterne':` · première victoire : ${Math.round((10+sL.id[0]*2.5)*d.j)} jades, plus 18 par lanterne`}`};
+const preDifNote=i=>{const d=i==3?{...DIF[3],hp:ehp(sL.id)}:DIF[i],pct=n=>n===1?'normale':('+'+Math.round((n-1)*100)+' %');return `${i<3?'PV ennemis':'PV'} ${d.hp===1?'normaux':pct(d.hp)} · vitesse ${pct(d.v)} · ${i<3?'XP de combat':'XP'} ×${String(d.j).replace('.',',')}${i<3?'':stars(sL.id,3)?' · 18 jades par nouvelle lanterne':` · 1re victoire : ${Math.round((10+sL.id[0]*2.5)*d.j)} jades +18/lanterne`}`};
 function preChoisirDif(i,b){
  const p=SH.querySelector('.precombat'),s=S.lv[sL.id]||[0,0,0];
  if(!p||!DIF[i]||(i==3?!enferOuvert(sL.id):i&&!s[i-1])||b.disabled)return;
@@ -5100,7 +5159,7 @@ function draw_(){const{id,dif,pickAt}=sL,l=LV[id],s=S.lv[id]||[0,0,0];S.team=S.t
  SH.innerHTML=`<div class="silk sh precombat" style="--lieu:url(${pic('monde_'+id[0])})" role="dialog" aria-modal="true" aria-label="${l.n}"${dif==3?' data-enfer':''}><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="bd"><section class="pre-intel" aria-label="Terrain, menaces et serments"><div class="hd">${terrain_(id,seen_)}<div class="ti"><small>${WORLDS[id[0]-1].n}, niveau ${numLv(id)}</small><h2>${l.n}</h2></div></div><div class="inf"><h3>Menaces · ${l.w} vagues</h3>${bossFin(id,dif)?`<p class="pre-boss"><b>Boss final</b> ${E[bossFin(id,dif)].n}</p>`:''}<div class="en" style="--pre-foes:${seen_.length>8?6:Math.min(4,seen_.length)}">${seen_.map(k=>`<span class="${S.vu[k]?'':'off'}" data-pre-n="${S.vu[k]?E[k].n:'Inconnu'}" title="${S.vu[k]?E[k].n+' : '+E[k].i:'Inconnu'}">${spriteUi(k,S.vu[k]?E[k].n:'Inconnu','',!S.vu[k])}</span>`).join('')}</div>${l.mod?`<p class="md"><b>${MOD[l.mod].n}</b> ${MOD[l.mod].t}</p>`:''}${dif==3?`<p class="md loi"><b>Loi d’Enfer : ${MOD[loiDe(id)].n}</b> ${MOD[loiDe(id)].t}. Le ciel ne t’aide plus.</p>`:''}${g?`<p class="gf">${ico('coffre')}Première victoire : ${D[g[1]]?'le disciple '+D[g[1]].n:(solo(g[1])?'l’atout ':'le portail ')+P[g[1]].n}</p>`:''}</div><div class="pre-serments">${serl(id,S.se?.[id]||0)}</div></section><section class="pre-config" aria-label="Difficulté et équipe"><h3>Difficulté</h3>
 <div class="df">${DIF.map((d,i)=>{const o=i==3?enferOuvert(id):!i||s[i-1];return`<button class="d${i}${dif==i?' on':''}" data-d="${i}" aria-pressed="${dif==i}" ${o?'':'disabled'}><b>${d.n}</b>${o?starRow(s[i]):ico('cadenas')}<small>${o?d.l+' vies':i==3?'3 lanternes pour ouvrir':'Gagne en '+DIF[i-1].n}</small><span class="p1-chosen">${dif==i?'✓ Choisie':o?'Disponible':'Verrouillée'}</span></button>`}).join('')}</div>
-<p class="pre-dif-note" data-pre-dif-note aria-live="polite">${preDifNote(dif)}</p>${dif==3?`<p class="pre-grade${rank()<GRADE_ENF?' tot':''}">${rank()<GRADE_ENF?`<b>Ta secte est trop faible.</b> Grade conseillé : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}. Le tien : ${rank()+1}, ${rname(rank())}.`:`Grade conseillé atteint : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}.`}</p>`:''}${`<div class="eqp">${eq_()}</div>`}</section>${ultPre()}</div>
+<p class="pre-dif-note" data-pre-dif-note aria-live="polite">${preDifNote(dif)}</p>${dif==3?`<p class="pre-grade${rank()<GRADE_ENF?' tot':''}">${rank()<GRADE_ENF?`<b>Grade insuffisant :</b> ${rank()+1} (${rname(rank())}) · Conseillé ${GRADE_ENF+1} (${rname(GRADE_ENF)}).`:`Grade conseillé atteint : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}.`}</p>`:''}${`<div class="eqp">${eq_()}</div>`}</section>${ultPre()}</div>
 <button class="big" data-fight><b>Défendre</b></button></div>`;SH.hidden=false;SH.classList.add('open');atPeint()}
 const serl=(id,m,z)=>`<h3>Serments</h3><ul class="ser">${oaths(id).map((x,i)=>`<li class="${m>>i&1?'ok':''}${z!=null&&m>>i&1&&!(z>>i&1)?' neuf':''}"><i lang="zh" aria-hidden="true">誓</i><span>${x[0]}</span>${m>>i&1?'<b>Tenu</b>':`<b>${ico('jade')}6</b>`}</li>`).join('')}</ul>`;
 document.addEventListener('click',e=>{const b=e.target.closest?.('#stage button,#foot button,#hud button');if(b&&e.detail&&!attract&&SH.hidden&&$('dlg').hidden&&b==document.activeElement)b.blur()});
