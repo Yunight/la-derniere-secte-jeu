@@ -2203,7 +2203,13 @@ let mv=null,ga0=null,G,FX=[],sel=null,tw=null,ghost=null,hov=null,spd=1,paused=f
 let stT=0;function sk(v){if(!attract)shake=Math.min(1,shake+v)}function stop_(v){if(attract||!v||freeze>0||clock-stT<.2)return;freeze=v;stT=clock}
 const L2=[];const has=k=>G.man.includes(k),cnt=k=>G.man.filter(x=>x==k).length;
 function reset(){bon();bt=0;G={w:0,ph:'prep',lives:cur.lives+B.lives,silver:cur.silver+B.start,fr:B.free,rr:B.reroll,ml:{},qi:B.qi0,en:[],to:[],ga:[],pr:[],pk:[],q:[],qt:0,man:CARD[keep]?[keep]:[],st:{tri:0,gate:0,react:0,best:0,smash:0,triImpact:0,kills:0,chain:0,early:0,sil:0}};if(!CARD[keep])keep=null;if(keep)G.lives+=CARD[keep].f.v||0;FX=[];if(!attract)feelReset();sel=tw=ghost=hov=ultA=ga0=mv=PO=poC=poRet=null;paused=false;dirty=true}
-function fx(o){if(!attract)feelFx(o);if(FX.length<160)FX.push({a:0,l:.4,z:0,...o})}
+/* Noms : la Triade passe avant une technique signature, qui passe avant une simple réaction. Le plus fort reste seul, au-dessus de l'action. */
+const nomP=o=>/Triade/.test(o.sub)?3:/！$/.test(o.s)?2:1;
+function fxSeul(o){if(attract)return 0;if(o.y=='sfx'&&!o.tr){o.z=(o.z||0)+34;for(const f of FX)if(f.y=='sfx'&&!f.tr&&f.a<f.l&&Math.hypot(f.x-o.x,(f.yy-f.z)-(o.yy-o.z))<230){if(f.a<.45&&nomP(f)>=nomP(o))return 1;f.a=f.l}}
+ if(o.y=='coin'&&o.v)for(const f of FX)if(f.y=='coin'&&f.v&&f.a<.45&&Math.hypot(f.x-o.x,f.yy-o.yy)<130){f.v+=o.v;f.s='+'+f.v;f.a=Math.min(f.a,.12);return 1}return 0}
+/* Dans un groupe en vol, seul l'ennemi au plus long enchaînement porte le compteur et le cercle fort. */
+const enTete=e=>!G.en.some(o=>o!=e&&o.z>0&&!o.gone&&(o.combo>e.combo||o.combo==e.combo&&o.id<e.id)&&Math.hypot(o.x-e.x,(o.y-o.z)-(e.y-e.z))<92);
+function fx(o){if(!attract)feelFx(o);if(fxSeul(o))return;if(FX.length<160)FX.push({a:0,l:.4,z:0,...o})}
 const gain=g=>Math.round(g*(1+cg('g')+B.silver)*(cur.gold||1));
 function die(e){if(e.gone)return;e.gone=1;if(!attract)feelDie(e);if(e.dt>0&&e.pv=='d'){fx({y:'blast',x:e.x,yy:e.y,z:e.z,c:'#8fd63a',r:64,l:.4});for(const o of G.en)if(!o.gone&&!o.ko&&Math.hypot(o.x-e.x,o.y-e.y)<64)hit(o,e.dot*1.4,{dot:1,pierce:1})}if(e.bt>0&&has('phenix')){fx({y:'blast',x:e.x,yy:e.y,z:e.z,c:'#ff7a2e',r:72,l:.4});const d=e.bn*1.5,f=e.bn*.8;for(const o of G.en)if(!o.gone&&!o.ko&&Math.hypot(o.x-e.x,o.y-e.y)<72){ignite(o,f);hit(o,d,{dot:1,pierce:1})}}const k=E[e.k];G.silver+=gain(k.g);G.st.kills++;if(!attract&&k.g){const v=gain(k.g),o=FX.find(f=>f.y=='coin'&&f.a<.3&&Math.hypot(f.x-e.x,f.yy-e.y)<95);if(o){o.v+=v;o.s='+'+o.v;o.a*=.5}else fx({y:'coin',x:e.x,yy:e.y+22,z:0,v,s:'+'+v,l:.8})};fx({y:'die',x:e.x,yy:e.y,z:e.z,k:e.k,k_:HI?HI.a:Math.random()*6,m:mortDe(e),l:.55});if(k.boss){const w=ultWorldBoss(cur,e.k,attract,WORLDS,LV);if(w)G.st.worldBossKilled=w;G.st.gen=(G.st.gen||0)+1;sk(.8);stop_(.15);jouer('boss')}else{jouer('mort')};dirty=true}
 function hit(e,d,o={}){if(e.gone||e.ko)return;const k0=E[e.k],air=e.z>0,ar=k0.ar||0;{const w=o.elem?null:o.dot?e.dw:OW,m=w&&!o.sm?ctr(e.k,w.k):1;d*=m;if(!o.dot)e.ct=m;if(w&&!o.dot&&!o.sp&&ECK[w.k]=='force')glace(e,d/m*1.4+8*1.2**G.w)}if(k0.boss)d*=1+B.boss;if(o.dot)d*=1+B.dot;if(k0.gh&&!air)d*=.4;if(!o.dot)d*=1+cg(air?'air':'gnd')+(air?yv('a'):0);if(e.iv>0)d*=.25;if(e.sh>0)d*=1.35;if(e.fil>clock)d*=1.7;if(e.sl>0)d*=1+cm('eventail','q');if(air&&!o.dot){d*=1+(TUNE.air+B.air+.05*cnt('mille'))*Math.min(e.combo,20);if(!o.nc){e.combo++;if(!o.sp)e.acc+=d;G.st.best=Math.max(G.st.best,e.combo)}if(o.lift)e.vz=Math.max(e.vz,o.lift*.95**e.combo)}
@@ -2707,7 +2713,7 @@ let dV=0;function draw(dt){if(!BG)return;dV=paused?0:dt;if(cam.l)cam.z*=Math.exp
  ground(u);
  if(skin){for(const t of G.to)if(!t.j&&!poTenu(t))shade(fk(t.k,t.l,t.b),t.x,t.y,TH*u*1.12,t.fx);for(const e of G.en)if(e.d>0&&e.z<=0){const m=e.k+'_marche_'+(1+Math.floor((clock*(5+E[e.k].v*.09)+e.id)*.95)%6);shade(e.st>0||!own(m)?e.k:m,e.x,e.y,EH*u*(E[e.k].big||1)*1.04,e.dx<0)}}
  const all=[...G.to.map(t=>({y:t.y,t})),...G.ga.map(g=>({y:Math.max(g.p[0][1],g.p[1][1]),g})),...G.en.filter(e=>e.d>0).map(e=>({y:e.y+(e.z>0?2e3:0),e}))].sort((a,b)=>a.y-b.y);
- for(const{e}of all)if(e){const d=E[e.k],q=clamp(1-e.z/260,.45,1);if(e.z>0&&!attract&&e.combo>1){const R=impactZone(e),T=tier(e.combo),h=triade(e);c.beginPath();c.ellipse(e.x,e.y,R,R/1.25,0,0,TAU);c.fillStyle=['#ffffff','#ffe27a','#ffa23c','#ff4a3c'][T]+(h?'3d':'1c');c.fill();c.lineWidth=h?4:2;c.strokeStyle=['#ffffff','#ffe27a','#ffa23c','#ff4a3c'][T]+(h?'ff':'99');c.stroke()}{c.save();c.globalAlpha=.55;const w=27*u*(d.big||1)*q,h=10*u*(d.big||1)*q;c.drawImage(glo('12,16,34'),e.x-w,e.y-h,w*2,h*2);c.drawImage(glo('12,16,34'),e.x-w*.6,e.y-h*.6,w*1.2,h*1.2);c.restore()}}
+ for(const{e}of all)if(e){const d=E[e.k],q=clamp(1-e.z/260,.45,1);if(e.z>0&&!attract&&e.combo>1&&enTete(e)){const R=impactZone(e),T=tier(e.combo),h=triade(e);c.beginPath();c.ellipse(e.x,e.y,R,R/1.25,0,0,TAU);c.fillStyle=['#ffffff','#ffe27a','#ffa23c','#ff4a3c'][T]+(h?'3d':'1c');c.fill();c.lineWidth=h?4:2;c.strokeStyle=['#ffffff','#ffe27a','#ffa23c','#ff4a3c'][T]+(h?'ff':'99');c.stroke()}{c.save();c.globalAlpha=.55;const w=27*u*(d.big||1)*q,h=10*u*(d.big||1)*q;c.drawImage(glo('12,16,34'),e.x-w,e.y-h,w*2,h*2);c.drawImage(glo('12,16,34'),e.x-w*.6,e.y-h*.6,w*1.2,h*1.2);c.restore()}}
  if(!attract)bossSol(u);for(const{t,e,g}of all)g?drawGate(g,u):t?drawTower(t,u):drawEnemy(e,u);
  for(const p of G.pr)drawShot(p,u);
  if(skin)lit(u);else{const t=c.getTransform(),q=dpr/dprSprite;haut.save();haut.setTransform(t.a*q,t.b*q,t.c*q,t.d*q,t.e*q,t.f*q);c.restore();c=haut}
@@ -3032,8 +3038,8 @@ function drawEnemy(e,u){const d=E[e.k],h=EH*u*(d.big||1)*(skin?1.04:1),y=e.y-e.z
  if(e.dt>0){c.fillStyle='#9be36a';for(let j=0;j<3;j++){c.beginPath();c.arc(e.x+Math.sin(clock*3+j*2)*10,y-h*(.2+((clock*.7+j/3)%1)*.8),3,0,TAU);c.fill()}}
  if(e.bt>0)for(let j=0;j<3;j++){const w=(clock*1.6+j/3+e.id*.3)%1,q=(1-w)*8+2;c.fillStyle=j%2?'#ffc63c':'#ff5a24';c.beginPath();c.moveTo(e.x+(j-1)*11-q,y-h*.1-w*h*.5);c.quadraticCurveTo(e.x+(j-1)*11,y-h*.2-w*h*.5-q*2.6,e.x+(j-1)*11+q,y-h*.1-w*h*.5);c.fill()}
  elPast(e,h,y,u);
- if(e.z>0){cercle(c,e,h,y,u);const r=h*.62,hot=e.combo>=echo();c.lineWidth=triade(e)?5:3.5;c.strokeStyle=INK;c.beginPath();c.arc(e.x,y-h*.45,r,0,TAU);c.stroke();c.lineWidth-=1.6;c.strokeStyle=e.ko||triade(e)?'#ffd34a':hot?'#ff2d45':'#fff';c.stroke();
-  if(e.combo){const z=Math.min(20+e.combo*1.4,40)*u;c.font=`800 ${z}px "Alegreya Sans","Ma Shan Zheng",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.24;c.strokeStyle=INK;c.strokeText(e.combo,e.x+r,y-h*.75);c.fillStyle=hot?'#ff4a5e':'#fff';c.fillText(e.combo,e.x+r,y-h*.75)}return}
+ if(e.z>0){cercle(c,e,h,y,u);const r=h*.62,hot=e.combo>=echo(),tete=enTete(e);if(!tete)c.globalAlpha*=.38;c.lineWidth=triade(e)?5:3.5;c.strokeStyle=INK;c.beginPath();c.arc(e.x,y-h*.45,r,0,TAU);c.stroke();c.lineWidth-=1.6;c.strokeStyle=e.ko||triade(e)?'#ffd34a':hot?'#ff2d45':'#fff';c.stroke();if(!tete)c.globalAlpha/=.38;
+  if(e.combo>1&&tete){const z=Math.min(20+e.combo*1.4,40)*u;c.font=`800 ${z}px "Alegreya Sans","Ma Shan Zheng",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.24;c.strokeStyle=INK;c.strokeText(e.combo,e.x+r,y-h*.75);c.fillStyle=hot?'#ff4a5e':'#fff';c.fillText(e.combo,e.x+r,y-h*.75)}return}
  BV.push({e,h,y})}
 function cut(bw,t){const i=IMG[art('cover')],w=bw*1.12,sw=1120,sh=Math.min(860,sw*200/w);c.drawImage(i,(skin?200:60)+t*50,Math.max(0,(skin?345:300)-sh/2),sw,sh,-w/2,-100,w,200);c.fillStyle='#c31a3833';c.fillRect(-w/2,-100,w,200)}
 function drawFx(f){const u=f.a/f.l,x=f.x,y=f.yy-f.z-28;c.save();if(f.y=='ulg'){ulgDraw(f);c.restore();return}c.globalAlpha=1-u*u;c.strokeStyle=c.fillStyle=f.c||'#fff';c.lineCap='round';
@@ -3549,7 +3555,7 @@ let BM=null;const mul=(a,x,y,sx=1,sy=1)=>{const C=Math.cos(a),S=Math.sin(a),M=BM
 /* Lisibilité à forte densité : plan de dessin pur, aucune mutation PA/DN/FX. */
 function contactRingMask(items){
  const rings=items.filter(p=>p.contactRing&&p.contactId!=null&&p.f==='impact'&&p.a<p.l),skip=new Set(),done=new Set();
- for(const p of rings){if(done.has(p))continue;const near=rings.filter(q=>!done.has(q)&&Math.hypot(q.x-p.x,q.y-p.y)<125);if(new Set(near.map(q=>q.contactId)).size<4)continue;
+ for(const p of rings){if(done.has(p))continue;const near=rings.filter(q=>!done.has(q)&&Math.hypot(q.x-p.x,q.y-p.y)<125);if(new Set(near.map(q=>q.contactId)).size<3)continue;
   const primary=items.some(q=>q.inkSol&&q.a<q.l&&Math.hypot(q.x-p.x,q.y-p.y)<q.inkSol.R+80);
   for(const [i,q] of near.entries()){done.add(q);if(primary||i>0)skip.add(q)}
  }
@@ -3558,7 +3564,7 @@ function contactRingMask(items){
 function denseNumberPlan(items){
  const ordinary=d=>d.id>=0&&!d.cr&&d.m<.3&&['#ffffff','#fff1b0','#a7afb5','#8dff9c'].includes(d.c)&&d.v>0;
  const candidates=items.filter(ordinary),used=new Set(),groups=[];
- for(const d of candidates){if(used.has(d))continue;const near=candidates.filter(q=>!used.has(q)&&Math.hypot(q.x-d.x,q.y-d.y)<115);if(new Set(near.map(q=>q.id)).size<4)continue;
+ for(const d of candidates){if(used.has(d))continue;const near=candidates.filter(q=>!used.has(q)&&Math.hypot(q.x-d.x,q.y-d.y)<115);if(new Set(near.map(q=>q.id)).size<3)continue;
   for(const q of near)used.add(q);const n=near.length,x=near.reduce((v,q)=>v+q.x,0)/n,y=near.reduce((v,q)=>v+q.y,0)/n;
   groups.push({...d,x,y,v:near.reduce((v,q)=>v+q.v,0),a:Math.min(...near.map(q=>q.a)),b:Math.max(...near.map(q=>q.b)),s:0,m:.15,cr:false,c:'#ffdf9a',aggregate:n,targets:new Set(near.map(q=>q.id)).size})
  }
