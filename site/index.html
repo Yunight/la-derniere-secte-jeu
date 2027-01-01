@@ -1436,6 +1436,89 @@ html.rot #sheet .finDetail{touch-action:none}
  #sheet .precombat:has(.tp) .porte{display:none}
 }
 @media(prefers-reduced-motion:reduce){#sheet .precombat .rt{animation:none}}
+/* Bilan de fin de combat et aperçu des réglages (specs/revue-visuelle.md). */
+#sheet .fin .bil{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;margin:12px 0 2px;padding:8px;text-align:left;background:linear-gradient(90deg,#10222b,#1b2f35);box-shadow:0 0 0 1px #a07a3c,inset 0 0 0 1px #00000080}
+#sheet .fin .bil>img{grid-row:1/3;width:clamp(92px,calc(7.6*var(--vw)),150px);aspect-ratio:5/6;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 1px #c79a4c}
+#sheet .fin .bil>p{margin:0;min-width:0}
+#sheet .fin .bil>p small{display:block;font:700 clamp(14px,calc(1.05*var(--vw)),18px)/1.1 "Alegreya Sans",sans-serif;color:#f0c878}
+#sheet .fin .bil>p b{display:block;font:400 clamp(21px,calc(1.8*var(--vw)),31px)/1.15 var(--t);color:#fff3dc}
+#sheet .fin .bil>p span{font-size:clamp(15px,calc(1.15*var(--vw)),19px);color:#dcd3bf}
+#sheet .fin .bil ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 0;padding:6px 0 0;list-style:none;border-top:1px solid #a07a3c66}
+#sheet .fin .bil.seul ul{grid-column:1/-1;margin:0;padding:0;border:0}
+#sheet .fin .bil li{min-width:0;padding:0 4px;text-align:center}
+#sheet .fin .bil li+li{border-left:1px solid #a07a3c40}
+#sheet .fin .bil li b{display:block;font:700 clamp(20px,calc(1.7*var(--vw)),29px)/1.1 "Alegreya Sans",sans-serif;font-variant-numeric:tabular-nums;color:#fff3dc}
+#sheet .fin .bil li small{display:block;font:600 clamp(13px,calc(1*var(--vw)),17px)/1.1 "Alegreya Sans",sans-serif;color:#dcd3bf;overflow-wrap:normal}
+@media(min-width:601px){#sheet>.sh.fin.win>.top>img{width:100%;height:100%;object-fit:cover}}
+.sh.reg .apv{display:none}
+@media(min-width:900px) and (min-height:560px){
+ .sh.reg .apv{display:block;grid-column:1;grid-row:6/9;position:relative;overflow:hidden;margin:10px 0 2px;min-height:170px;box-shadow:0 0 0 2px #8b6636,0 0 0 3px #543a20;background:#10222b;isolation:isolate}
+ .apv .dec{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+ .apv::after{content:"";position:absolute;inset:0;z-index:-0;background:linear-gradient(transparent 45%,#08191fd0);pointer-events:none}
+ .apv .sc{position:absolute;inset:0;z-index:1;animation:apvSec 2.4s linear infinite}
+ .apv .sc>:is(img,svg){position:absolute;bottom:34px;width:96px;height:96px;object-fit:contain}
+ .apv .sc .a{left:22%;animation:apvA 2.4s ease-in-out infinite}
+ .apv .sc .b{right:22%;animation:apvB 2.4s ease-out infinite}
+ .apv.flash .sc .b{animation-name:apvB,apvF;animation-duration:2.4s,2.4s;animation-iteration-count:infinite;animation-timing-function:ease-out,step-end}
+ .apv .cp{position:absolute;right:27%;bottom:58px;width:58px;height:58px;border-radius:50%;border:4px solid #ffe6a0;border-left-color:transparent;border-bottom-color:transparent;opacity:0;animation:apvC 2.4s ease-out infinite}
+ .apv.fluide .cp{display:none}
+ .apv .nb{display:none;position:absolute;z-index:2;right:30%;bottom:122px;font:700 26px/1 "Alegreya Sans",sans-serif;color:#fff3dc;text-shadow:0 0 3px #000,0 2px 0 #000;opacity:0;animation:apvN 2.4s ease-out infinite}
+ .apv.num .nb{display:block}
+ .apv .ips{display:none;position:absolute;z-index:2;top:7px;right:8px;padding:2px 7px;background:#08191fd0;color:#bfe6c9;font:700 14px/1.2 "Alegreya Sans",sans-serif;text-decoration:none}
+ .apv.ips .ips{display:block}
+ .apv figcaption{position:absolute;z-index:2;inset:auto 0 0;padding:6px 10px 8px;text-align:center;color:#fff3dc;font:600 15px/1.15 "Alegreya Sans",sans-serif}
+ .gros .apv figcaption{font-size:19px}
+}
+@keyframes apvA{0%,30%{transform:none}38%,44%{transform:translateX(34px)}62%,to{transform:none}}
+@keyframes apvB{0%,40%{transform:none}46%{transform:translate(20px,-10px) rotate(6deg)}64%,to{transform:none}}
+@keyframes apvF{0%{filter:none}40%{filter:brightness(6) saturate(0)}45%,to{filter:none}}
+@keyframes apvC{0%,38%{opacity:0;transform:rotate(-70deg) scale(.6)}42%{opacity:1}54%,to{opacity:0;transform:rotate(40deg) scale(1.15)}}
+@keyframes apvN{0%,40%{opacity:0;transform:none}44%{opacity:1}66%{opacity:1;transform:translateY(-16px)}76%,to{opacity:0;transform:translateY(-22px)}}
+@keyframes apvSec{0%,40%,52%,to{transform:none}42%{transform:translate(calc(var(--sec)*-1),var(--sec))}45%{transform:translate(var(--sec),calc(var(--sec)*-.6))}48%{transform:translate(calc(var(--sec)*-.5),0)}}
+@media(prefers-reduced-motion:reduce){.apv *{animation:none!important}.apv .nb{opacity:1}}
+/* Rouleau de fin plus large et maîtrises en ligne : tout tient sans défiler en 1280x720. */
+@media(min-width:1100px) and (min-height:621px){
+ #sheet>.sh.fin{width:min(calc(100*var(--vw)/var(--z,1) - 74px),1180px);grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+ #sheet>.sh.fin>.top>img{object-position:46% 50%!important}
+ #sheet .fin .mas{justify-content:center;gap:6px 18px}
+ #sheet .fin .mas>div{display:grid;grid-template-columns:auto 84px;align-items:center;gap:0 7px;width:auto;text-align:left}
+ #sheet .fin .mas>div>:is(img,svg){grid-row:1/3;width:40px;height:44px}
+ #sheet .fin .mas .bar{align-self:end}
+ #sheet .fin .mas small{align-self:start}
+ #sheet .fin h3{margin:7px 0 4px}
+}
+/* --z agrandit tout le rouleau : mêmes mesures qu'en 1280x720 sur les grands écrans. */
+@media(min-width:1100px) and (min-height:621px){
+ #sheet>.sh.fin{--fin-pad:22px;--fin-gap:22px;zoom:var(--z,1);height:min(calc(100*var(--dvh)/var(--z,1) - 36px),700px)}
+ #sheet .fin .gain b{font-size:22px}
+ #sheet .fin :is(.gf,.gift span,.nt,.ser li,.fui span,.avc p,.bil>p span){font-size:15px}
+ #sheet .fin .gift b{font-size:21px}
+ #sheet .fin .gift img,#sheet .fin .gift svg{width:78px;height:78px}
+ #sheet .fin h3{font-size:19px}
+ #sheet .finSide>.act .btn{font-size:17px}
+ #sheet .fin .bil>p small{font-size:14px}
+ #sheet .fin .bil>p b{font-size:22px}
+ #sheet .fin .bil li b{font-size:21px}
+ #sheet .fin .bil li small{font-size:13px}
+ #sheet .finDetail{padding:0 7px 2px}
+ #sheet .fin .bigst{margin:0;padding:0}
+ #sheet .fin .bigst img{width:42px}
+ #sheet .fin .bigst img:nth-child(2){width:50px}
+ #sheet .fin h2{font-size:29px;margin:0 0 5px}
+ #sheet .fin .gf{margin:5px 0}
+ #sheet .fin .nt{margin:3px 0 0}
+ #sheet .fin .ser{gap:1px}
+ #sheet .fin h3{margin:4px 0 2px}
+ #sheet .fin .avc .ab{margin-top:28px}
+ #sheet .fin .bil{margin:7px 0 1px;padding:6px 8px;gap:0 12px}
+ #sheet .fin .bil>img{width:74px;height:84px;aspect-ratio:auto}
+ #sheet .fin .bil>p{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px}
+ #sheet .fin .bil>p small{grid-column:1/-1}
+ #sheet .fin .bil ul{margin-top:4px;padding-top:4px}
+}
+#sheet .reg .sw b{line-height:1.45}
+/* Le choix au clavier reste visible sans pointillés rouges sur le cadre doré. */
+:root #sheet>.sh.precombat .df button:focus-visible{outline:2px solid #d8a033!important;outline-offset:2px}
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -1461,8 +1544,14 @@ html.rot body{position:fixed;left:0;top:0;margin:0;width:var(--rw);height:var(--
 @keyframes vIn{from{opacity:0}}@keyframes vOut{to{opacity:0}}@keyframes fIn{from{opacity:0;transform:translateY(22px) scale(.97)}}@keyframes fOut{to{opacity:0;transform:translateY(12px) scale(.985)}}@keyframes pzIn{from{opacity:0;scale:.86}}@keyframes trait{from{transform:scaleX(0)}}
 /* dix-huit disciples : cinq rangs entiers sur PC, aucun nom coupé */
 @media(min-width:900px){#hub.disciples .gau .grid{grid-auto-rows:minmax(100px,1fr);gap:9px 12px}#hub.disciples .gau .grid .pc{min-height:0;height:auto}:root #sheet .precombat .p1-options button{padding-inline:1px}:root #sheet .precombat .p1-options small{font-size:13px;letter-spacing:-.01em;white-space:nowrap;overflow-wrap:normal}}
-@media(min-width:900px){:root #sheet .precombat .p1-options button[data-t=hydromancien] small{font-size:11px}#hub.disciples .gau .pc[data-u=hydromancien]{font-size:14px}#hub.disciples .gau .pc[data-u=hydromancien] b.lg{font-size:13px!important}}
-@media(min-width:900px){#hub.disciples .fiche>.fb.heroBan{height:176px!important;min-height:0!important;flex:none!important}}
+@media(min-width:900px){:root #sheet .precombat .p1-options button[data-t=hydromancien] small{font-size:11px}#hub.disciples .gau .pc[data-u=hydromancien]{font-size:14px}#hub.disciples .gau .pc[data-u=hydromancien] b.lg{font-size:max(13px,min(1.016vw,1.8vh))!important}}
+@media(min-width:900px) and (max-height:800px){#hub.disciples .fiche>.fb.heroBan{height:176px!important;min-height:0!important;flex:none!important}}
+/* Bandeau peint : hauteur suffisante sur les grands écrans, bord gauche fondu dans la laque. */
+@media(min-width:900px) and (min-height:801px){#hub.disciples .fiche>.fb.heroBan{height:clamp(300px,31vh,440px)!important;min-height:0!important;flex:none!important}}
+@media(min-width:900px){#hub.disciples .fb.heroBan:not(.heroFail) .heroArt img{width:auto;max-width:100%;margin-left:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}}
+@media(min-width:900px) and (min-height:801px){#hub.disciples .fb.hasHero:not(.heroFail) .ft p{font-size:2.1vh}#hub.disciples .fb.hasHero:not(.heroFail) .heroPixelLabel{font-size:1.65vh;height:2.3vh;line-height:2.3vh}#hub.disciples .fb.pxfic.hasHero:not(.heroFail) .pt>:is(img,svg.spriteUi){height:calc(100% - 2.3vh);max-height:calc(100% - 2.3vh)}}
+@media(min-width:900px){#hub.disciples .fb.heroBan:not(.heroFail) .ft{min-height:0;height:100%;box-sizing:border-box}}
+@media(min-width:900px) and (max-height:800px){#hub.disciples .fb.heroBan:not(.heroFail) .ft{padding-top:6px}#hub.disciples .fb.heroBan:not(.heroFail) .ft .tys{margin:2px 0}#hub.disciples .fb.pxfic.heroBan:not(.heroFail) .pt{bottom:6px;height:56px}}
 /* plaque du boss, dans le bandeau du haut */
 :root #bos{display:flex;align-items:center;gap:9px;flex:0 1 372px;min-width:0;height:42px;margin:0 auto;padding:0 12px 0 5px;box-sizing:border-box;background:#14090b;box-shadow:inset 0 0 0 1px #b98a46;pointer-events:none}:root #bos[hidden]{display:none}
 :root #hud #bos span{margin:0}#bos .bp{flex:none;width:36px;height:36px;overflow:hidden;display:block}#bos .bp>*{width:36px;height:36px;object-fit:contain}
@@ -4325,11 +4414,11 @@ function draw_(){const{id,dif,pickAt}=sL,l=LV[id],s=S.lv[id]||[0,0,0];S.team=S.t
 <button class="big" data-fight><b>Défendre</b></button></div>`;SH.hidden=false;SH.classList.add('open')}
 const serl=(id,m,z)=>`<h3>Serments</h3><ul class="ser">${oaths(id).map((x,i)=>`<li class="${m>>i&1?'ok':''}${z!=null&&m>>i&1&&!(z>>i&1)?' neuf':''}"><i lang="zh" aria-hidden="true">誓</i><span>${x[0]}</span>${m>>i&1?'<b>Tenu</b>':`<b>${ico('jade')}6</b>`}</li>`).join('')}</ul>`;
 let regBack=null;const RG=[['mus','Musique'],['sfx','Effets sonores'],['shake','Secousses de l’écran']],RB=[['num','Chiffres de dégâts','Au-dessus des ennemis touchés'],['flash','Flashs blancs','Éclair sur l’ennemi touché'],['gros','Grand texte','Dans les panneaux et les consignes'],['ips','Compteur de fluidité','Images par seconde et qualité en cours'],['pixel','Unités en pixel art','Personnages en pixel art (désactivable)'],['fluide','Mode fluide','Moins d’effets, pour les appareils lents']];
-function regDraw(){SH.innerHTML=`<div class="silk sh reg" role="dialog" aria-modal="true" aria-label="Réglages"><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2>Réglages</h2><h3 class="p1-reg-group p1-reg-audio">Audio et sensations</h3>${RG.map(([k,n])=>{const v=Math.round(OPT[k]*100);return`<label><span id="p1ro-${k}-nom">${n}</span><input id="p1ro-${k}" type="range" min="0" max="100" value="${v}" data-o="${k}" aria-labelledby="p1ro-${k}-nom" aria-valuetext="${v} %" style="--v:${v}%"><output for="p1ro-${k}">${v} %</output></label>`}).join('')}<h3 class="p1-reg-group p1-reg-aff">Confort et affichage</h3>${RB.map(([k,n,t])=>`<button class="sw" role="switch" aria-checked="${!!OPT[k]}" aria-labelledby="p1rr-${k}-nom" aria-describedby="p1rr-${k}-desc" data-r="${k}"><span><b id="p1rr-${k}-nom">${n}</b><small id="p1rr-${k}-desc">${t}</small></span><span class="p1-switch-status" aria-hidden="true"><i></i><span data-p1-state>${OPT[k]?'Activé':'Désactivé'}</span></span></button>`).join('')}</div>`;SH.hidden=false;SH.classList.add('open')}
-function p1RegSync(k){if(SH.hidden)return;const b=SH.querySelector(`.reg [data-r="${k}"]`);if(!b)return;b.setAttribute('aria-checked',!!OPT[k]);const s=b.querySelector('[data-p1-state]');if(s)s.textContent=OPT[k]?'Activé':'Désactivé'}
+function regDraw(){SH.innerHTML=`<div class="silk sh reg" role="dialog" aria-modal="true" aria-label="Réglages"><button class="x" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2>Réglages</h2><h3 class="p1-reg-group p1-reg-audio">Audio et sensations</h3>${RG.map(([k,n])=>{const v=Math.round(OPT[k]*100);return`<label><span id="p1ro-${k}-nom">${n}</span><input id="p1ro-${k}" type="range" min="0" max="100" value="${v}" data-o="${k}" aria-labelledby="p1ro-${k}-nom" aria-valuetext="${v} %" style="--v:${v}%"><output for="p1ro-${k}">${v} %</output></label>`}).join('')}<h3 class="p1-reg-group p1-reg-aff">Confort et affichage</h3>${RB.map(([k,n,t])=>`<button class="sw" role="switch" aria-checked="${!!OPT[k]}" aria-labelledby="p1rr-${k}-nom" aria-describedby="p1rr-${k}-desc" data-r="${k}"><span><b id="p1rr-${k}-nom">${n}</b><small id="p1rr-${k}-desc">${t}</small></span><span class="p1-switch-status" aria-hidden="true"><i></i><span data-p1-state>${OPT[k]?'Activé':'Désactivé'}</span></span></button>`).join('')}${apv_()}</div>`;SH.hidden=false;SH.classList.add('open');apvMaj()}
+function p1RegSync(k){if(SH.hidden)return;apvMaj(k);const b=SH.querySelector(`.reg [data-r="${k}"]`);if(!b)return;b.setAttribute('aria-checked',!!OPT[k]);const s=b.querySelector('[data-p1-state]');if(s)s.textContent=OPT[k]?'Activé':'Désactivé'}
 function reglages(back){p1SheetFrom=(back?[...$('dO').querySelectorAll('button')].find(b=>b.querySelector('b')?.textContent==='Réglages'):document.activeElement)||document.activeElement;regBack=back||null;regDraw();SH.querySelector('.reg [data-o=mus]')?.focus({preventScroll:true})}
 SH.addEventListener('keydown',e=>{if(e.key!='Tab'||SH.hidden||!SH.querySelector('.df,.reg'))return;const L=[...SH.querySelectorAll('button:not(:disabled),input[type=range]:not(:disabled)')].filter(b=>b.getClientRects().length),i=L.indexOf(document.activeElement);if(!L.length)return;if(i<0||(!e.shiftKey&&i==L.length-1)||(e.shiftKey&&i==0)){e.preventDefault();e.stopPropagation();L[e.shiftKey?L.length-1:0].focus({preventScroll:true})}});
-SH.addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;const v=e.target.value;setOpt(k,v/100);e.target.style.setProperty('--v',v+'%');e.target.setAttribute('aria-valuetext',v+' %');e.target.nextElementSibling.textContent=v+' %'});SH.addEventListener('change',e=>{if(e.target.dataset.o=='sfx')jouer('ecrase',5,1)});
+SH.addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;const v=e.target.value;setOpt(k,v/100);apvMaj();e.target.style.setProperty('--v',v+'%');e.target.setAttribute('aria-valuetext',v+' %');e.target.nextElementSibling.textContent=v+' %'});SH.addEventListener('change',e=>{if(e.target.dataset.o=='sfx')jouer('ecrase',5,1)});
 const closeSheet=(restoreP1=false)=>{const p1Orig=restoreP1&&!SH.hidden&&SH.querySelector('.df,.reg')?p1SheetFrom:null;p1SheetFrom=null;finObs?.disconnect();finObs=null;SH.hidden=true;SH.classList.remove('open');const f=regBack,p1Pause=p1Orig?.closest('#dO')?p1Orig.dataset.i:null;regBack=null;f?.();if(p1Orig?.isConnected&&p1Orig.getClientRects().length)p1Orig.focus({preventScroll:true});else if(f&&p1Pause!=null&&!$('dlg').hidden)[...$('dO').querySelectorAll('button')].find(b=>b.dataset.i===p1Pause)?.focus({preventScroll:true})};
 SH.onclick=e=>{const b=e.target.closest('button');if(e.target==SH){if(!SH.querySelector('.fin'))return closeSheet(true);return}if(b&&'x'in b.dataset)return closeSheet(true);if(!b)return;const a=b.dataset;click();if('ultOpen'in a){sL.pickUlt=!sL.pickUlt;if(sL.pickUlt&&sL.pickAt!=null){sL.pickAt=null;draw_()}ultPreUpdate(!!sL.pickUlt);return}if('ultChoice'in a){if(ultEquip(a.ultChoice)){sL.pickUlt=false;ultPreUpdate()}return}if('d'in a){preChoisirDif(+a.d,b)}else if('s'in a){sL.pickUlt=false;const i=Math.min(+a.s,S.team.length);sL.pickAt=sL.pickAt==i?null:i;draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('t'in a){const i=Math.min(sL.pickAt,S.team.length);if(a.t)S.team[i]=a.t;else S.team.splice(sL.pickAt,1);sL.pickAt=null;save();draw_();SH.querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})}else if('r'in a){setOpt(a.r,+!OPT[a.r]);if(a.r=='pixel')pxLoad();if(a.r=='fluide')qualite(OPT.fluide?2:0,1);p1RegSync(a.r)}else if('fight'in a){closeSheet();play({id:sL.id,dif:sL.dif})}else if('act'in a)acts[a.act]?.()};
 function click(){jouer('clic',0,1)}
@@ -4368,6 +4457,13 @@ function glisseFin(){finObs?.disconnect();const d=SH.querySelector('.finDetail')
  d.addEventListener('pointermove',e=>{if(!p||p.id!=e.pointerId)return;const y=p.y-e.clientY;if(!p.go&&Math.abs(y)>8&&Math.abs(y)>=Math.abs(p.x-e.clientX)){p.go=true;try{d.setPointerCapture(e.pointerId)}catch(_){}}if(p.go){d.scrollTop=p.s+y;e.preventDefault()}});const fin=e=>{if(!p||p.id!=e.pointerId)return;stop=p.go;p=null};d.addEventListener('pointerup',fin);d.addEventListener('pointercancel',fin);d.addEventListener('lostpointercapture',e=>{if(e.target===d)fin(e)});d.addEventListener('click',e=>{if(stop){stop=false;e.preventDefault();e.stopImmediatePropagation()}},true)}
 
 /* Défaite : où tu es tombé, ton record, le but, et rejouer juste en dessous. */
+/* Écran de fin : le disciple qui a le plus frappé et les chiffres du combat en grand. */
+function bilan_(s,cadeau){const n=x=>Math.round(x).toLocaleString('fr-FR'),T=G.to.filter(t=>t.dd>0),b=!cadeau&&T.sort((a,b)=>b.dd-a.dd)[0],tot=T.reduce((a,t)=>a+t.dd,0),f=b&&fk(b.k,b.l,b.b);
+return`<section class="bil${b?'':' seul'}" aria-label="Bilan du combat">${b?`<img src="${pic(ILL.has('illu_'+f)?'illu_'+f:'illu_'+b.k)}" alt=""><p><small>Ton meilleur disciple</small><b>${fname(b.k,b.l,b.b)}</b><span>${n(b.dd)} dégâts, ${Math.round(b.dd/tot*100)} % du total</span></p>`:''}<ul>${[[s.kills,s.kills>1?'ennemis vaincus':'ennemi vaincu'],[s.smash,s.smash>1?'impacts':'impact'],[s.best,'coups d’affilée'],[s.tri,s.tri>1?'Triades':'Triade']].map(([v,t])=>`<li><b>${n(v||0)}</b><small>${t}</small></li>`).join('')}</ul></section>${s.triImpact||s.per?`<p class="nt">${[s.triImpact?`${s.triImpact} impact${s.triImpact>1?'s':''} de Triade`:'',s.per?`${s.per} vague${s.per>1?'s':''} périlleuse${s.per>1?'s':''}`:''].filter(Boolean).join(', ')}.</p>`:''}`}
+/* Réglages : un petit combat montre tout de suite l'effet de chaque option. */
+const apv_=()=>`<figure class="apv" aria-hidden="true"><img class="dec" src="${pic('monde_1')}" alt=""><div class="sc">${apvS()}</div><em class="nb">48</em><u class="ips">60 images/s</u><figcaption>Tes disciples gardent la porte.</figcaption></figure>`;
+const apvS=()=>`${spriteUi('epee','','a')}<i class="cp"></i>${spriteUi('bandit','','b')}`;
+function apvMaj(k){const a=SH.querySelector('.apv');if(!a)return;if(k=='pixel')a.querySelector('.sc').innerHTML=apvS();for(const q of['num','flash','ips','fluide'])a.classList.toggle(q,!!OPT[q]);a.style.setProperty('--sec',(OPT.shake*5).toFixed(1)+'px')}
 function defaite(a,b,re,i){const P=x=>Math.floor(x*100),n=cur.n,d=n-G.w,F=Object.entries(G.st.fu||{}).sort((x,y)=>y[1]*(E[y[0]].boss?5:1)-x[1]*(E[x[0]].boss?5:1)).slice(0,2);
 return`<div class="avc"><div class="ab"><i style="width:${P(a)}%"></i>${n<20?Array.from({length:n-1},(_,j)=>`<s style="left:${(j+1)/n*100}%"></s>`).join(''):''}${b?`<u style="left:${P(b)}%" title="Ton record"></u>`:''}<em style="left:${P(a)}%">${P(a)} %</em></div><p><b>${d>1?G.w?`${G.w} vague${G.w>1?'s':''} repoussée${G.w>1?'s':''} sur ${n}.`:`Tombé dès la première vague, sur ${n}.`:`Dernière vague ! Il restait ${re} ennemi${re>1?'s':''}.`}</b>${b?P(a)>P(b)?` Record battu, tu étais à ${P(b)} %.`:` Ton record est à ${P(b)} %.`:''}</p>${F.length?`<ul class="fui">${F.map(([k,q])=>`<li>${spriteUi(k)}<span><b>${E[k].n} : ${q} ${q>1?'sont':'est'} passé${E[k].fem?'e':''}${q>1?'s':''}</b>${conseilF(k)}</span></li>`).join('')}</ul>`:''}</div>`}
 function end(win){if(!attract)oubli();const av=avance(),re=Math.max(1,G.q.length+G.en.filter(e=>!e.gone).length);G.ph='over';if(win&&!attract)slo=.8;if(attract)return;if(seen==2)S.vu.vol=1;const pk_=cur.id+'.'+cur.dif,b0=cur.m=='camp'&&(S.pr??={})[pk_]||0;if(!win&&cur.m=='camp')S.pr[pk_]=Math.max(b0,av);const o=reward(win),s=G.st,t=cur.m=='tour',i=IDS.indexOf(cur.id),nx=win&&cur.m=='camp'&&(cur.dif<3||enferOuvert(IDS[i+1]))&&IDS[i+1],mem=!win&&cur.m=='camp'?[...new Set(G.man)].filter(k=>CARD[k]&&!'ly'.includes(CARD[k].r)).slice(-2):[];paused=false;
@@ -4375,11 +4471,11 @@ function end(win){if(!attract)oubli();const av=avance(),re=Math.max(1,G.q.length
  acts={ultimes(){closeSheet();show('techniques')},next(){closeSheet();retourMonde(nx);if(cur.dif==3)S.enf=1;show('monde',nx);ficheMonde(nx)},again(){keep=null;play(cur.o)},map(){if(SH.querySelector('.fin.win')&&nx)retourMonde(nx);toMenu()},mer(){closeSheet();show('meridiens')},m0(){keep=mem[0];play(cur.o)},m1(){keep=mem[1];play(cur.o)}};
  jouer(win?'victoire':'defaite',0,1);
  setTimeout(()=>{SH.innerHTML=`<div class="silk sh fin ${win?'win':t?'win':'lose'}" role="dialog" aria-modal="true" aria-labelledby="titreFin"><div class="top"><img src="${pic(win||t?'illu_victoire':'illu_defaite')}" alt=""></div><div class="finSide"><div class="finDetail" tabindex="0" role="region" aria-label="Résultats et récompenses"><div class="finContent">${cur.m=='camp'&&win?`<div class="bigst">${[0,1,2].map(i=>`<img src="${pic(i<o.st?'ico_lanterne':'ico_lanterne_vide')}" class="${i<o.st?'y':''}" style="--i:${i}" alt="">`).join('')}</div>`:''}
-<h2 id="titreFin">${t?`Vague ${G.w}${o.rec?', nouveau record !':''}`:win?enfer_()?o.st==3?'L’Enfer plie devant toi':'Tu sors vivant de l’Enfer':o.st==3?'Défense parfaite':'La secte est sauvée':av>.9?'Si près du but !':enfer_()?'L’Enfer t’a repris':'Tu te réveilles, dix ans plus tôt'}</h2>${!win&&!t?defaite(av,b0,re,i):''}${merAide(win)}
-<div class="gain"><span>${ico('jade')}<b data-c="${o.jade}">+${o.jade}</b></span><span><i class="xp">XP</i><b>+${o.xp}</b></span></div>${win&&cur.m=='camp'&&cur.dif==3&&!nx&&IDS[i+1]?`<p class="gf enf">Niveau ${numLv(IDS[i+1])} en Enfer : gagne-le d’abord avec 3 lanternes, dans une autre difficulté.</p>`:''}${win&&cur.m=='camp'&&cur.dif<3&&o.st>2&&!o.enf0?`<p class="gf enf">Mode Enfer ouvert pour ce niveau${o.r1<GRADE_ENF?`. Grade conseillé : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}`:''}</p>`:''}${o.r1>o.r0?`<p class="gf">Ta secte passe au grade ${o.r1+1} : ${rname(o.r1)}</p>`:''}
+<h2 id="titreFin">${t?`Vague ${G.w}${o.rec?', nouveau record !':''}`:win?enfer_()?o.st==3?'L’Enfer plie devant toi':'Tu sors vivant de l’Enfer':o.st==3?'Défense parfaite':'La secte est sauvée':av>.9?'Si près du but !':enfer_()?'L’Enfer t’a repris':'Tu te réveilles, dix ans plus tôt'}</h2>${!win&&!t?defaite(av,b0,re,i):''}
+<div class="gain"><span>${ico('jade')}<b data-c="${o.jade}">+${o.jade}</b></span><span><i class="xp">XP</i><b>+${o.xp}</b></span></div>${merAide(win)}${win&&cur.m=='camp'&&cur.dif==3&&!nx&&IDS[i+1]?`<p class="gf enf">Niveau ${numLv(IDS[i+1])} en Enfer : gagne-le d’abord avec 3 lanternes, dans une autre difficulté.</p>`:''}${win&&cur.m=='camp'&&cur.dif<3&&o.st>2&&!o.enf0?`<p class="gf enf">Mode Enfer ouvert pour ce niveau${o.r1<GRADE_ENF?`. Grade conseillé : ${GRADE_ENF+1}, ${rname(GRADE_ENF)}`:''}</p>`:''}${o.r1>o.r0?`<p class="gf">Ta secte passe au grade ${o.r1+1} : ${rname(o.r1)}</p>`:''}
 ${g?`<div class="gift">${D[g[1]]?spriteUi(g[1]):`<img src="${pic('ico_coffre_ouvert')}" alt="">`}<div><small>${D[g[1]]?'Nouveau disciple':'Nouveau portail'}</small><b>${(D[g[1]]||P[g[1]]).n}</b><span>${(D[g[1]]||P[g[1]]).t}</span></div></div>`:''}
 ${ultRewards(o.ultGifts,o.ultMissed)}<div class="mas">${o.ma.map(([k,a,b])=>{const x=S.ma[k],n=b<10?MXP[b]:x,p=MXP[b-1];return`<div class="${b>a?'up':''}">${spriteUi(k,D[k].n)}<div class="bar" style="--v:${b<10?(x-p)/(n-p)*100:100}%"></div><small>${b>a?`Maîtrise ${b} !`:`Maîtrise ${b}`}</small></div>`}).join('')}</div>${up.length?`<p class="nt">${up.map(m=>`${D[m[0]].n} : ${(t=>t.charAt(0).toLowerCase()+t.slice(1))(vy(m[0],MP[m[2]-1]))}`).slice(0,2).join('. ')}.</p>`:''}
-${cur.m=='camp'&&win?serl(cur.id,S.se?.[cur.id]||0,o.s0):''}<p class="nt">${s.kills} ennemis vaincus, ${s.smash} impacts${s.triImpact?` dont ${s.triImpact} de Triade`:''}${s.per?`, ${s.per} vague${s.per>1?'s':''} périlleuse${s.per>1?'s':''}`:''}, meilleur enchaînement ${s.best}, ${s.tri} Triade${s.tri>1?'s':''}.</p>
+${cur.m=='camp'&&win?serl(cur.id,S.se?.[cur.id]||0,o.s0):''}${bilan_(s,g)}
 ${mem.length?`<h3>Garde un souvenir et recommence</h3><div class="opts">${mem.map((k,i)=>`<button class="cd ${CARD[k].r}" data-act="m${i}">${cardIn(k,1)}</button>`).join('')}</div>`:''}
 </div></div><small class="finScrollHint" aria-hidden="true" hidden>↓ Défiler pour voir la suite</small><div class="act"><button class="btn alt" data-act="map">${cur.m=='camp'?'Carte':'Défis'}</button><button class="btn ${nx?'alt':'go'}" data-act="again">Rejouer</button>${nx?'<button class="btn go" data-act="next">Niveau suivant</button>':''}</div></div></div>`;SH.hidden=false;paintC(SH);glisseFin();finSuite();SH.querySelector('.finSide>.act .go')?.focus({preventScroll:true})},win?900:350)}
 /* particules de l'accueil : pétales, poussière dorée */
