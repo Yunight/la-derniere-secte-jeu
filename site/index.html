@@ -1769,7 +1769,7 @@ body.gros .ult-collection .ult-card-body>small,body.gros .ult-collection .ult-ca
  #hub.techniques .ult-intro p{font-size:15px;line-height:1.22;margin:0 0 6px}
  #hub.techniques .ult-intro>b{font-size:34px;line-height:1}
  #hub.techniques .ult-back{grid-column:1;grid-row:3;margin:0;width:100%;min-width:0;padding-inline:4px;font-size:15.5px}
- body.gros #hub.techniques .ult-card .ult-mark{width:74px;height:74px}body.gros #hub.techniques .ult-card-body>b{font-size:20px}body.gros #hub.techniques .ult-card-body>span{font-size:16.5px;line-height:1.14}body.gros #hub.techniques .ult-card-body>small,body.gros #hub.techniques .ult-card-body>em{font-size:15px}
+ body.gros #hub.techniques .ult-card .ult-mark{width:58px;height:58px}body.gros #hub.techniques .ult-card.off .ult-card-body>em{font-size:14px}body.gros #hub.techniques .ult-card-body>b{font-size:20px}body.gros #hub.techniques .ult-card-body>span{font-size:16.5px;line-height:1.14}body.gros #hub.techniques .ult-card-body>small,body.gros #hub.techniques .ult-card-body>em{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){#hub.techniques .ult-card{transition:none}}
 
@@ -4107,7 +4107,7 @@ const HAUT={paume_r2:23,paume_r3o:21,paume_r3d:22,epee:13,epee_r2:8,arc_r2:20,ar
 const degF=(k,l,d)=>Math.round(D[k].d*[1,1.9,3][l-1]*(d?1.3:1));
 /* Collection des techniques : cartes natives, choix validé sur le profil. */
 const ultCurrent=()=>ultResolve(S.ultEquipped,S.ultBossMask);
-const ultCond=U=>U.world?'Bats '+lx(WORLDS[U.world-1].boss)+' au niveau '+U.world+'-10':'Technique de départ';
+const ultCond=U=>U.world?'Bats '+lx(WORLDS[U.world-1].boss)+' au niveau '+U.world+'\u2060-\u206010':'Technique de départ';
 const ultImg=id=>'<img src="'+pic('ult_'+id)+'" alt="" loading="lazy" decoding="async">';
 function ultCard(id){
  const U=ULT[id],ok=ultCanEquip(id,S.ultBossMask),eq=ultCurrent()===id;
