@@ -1874,16 +1874,32 @@ body.gros .tch .tl{font-size:20px}body.gros .tch .tdit{font-size:19px}
 /* Écrans très larges : la carte est une peinture déroulée entre deux baguettes (specs/combat-neuf.md). */
 .mrg{display:none}
 @media(min-width:1000px) and (min-height:621px){
- #stage.large .mrg{--l:calc(34px*var(--z,1));display:block;position:absolute;z-index:1;top:calc(-4px*var(--z,1));bottom:calc(-8px*var(--z,1));width:var(--l);left:calc(var(--ox) - var(--l)*.82);box-sizing:border-box;border:0 solid #0000;border-image:url(assets/chibi/ui_rouleau.webp) 124 0 124 96/calc(var(--l)*1.29) 0 calc(var(--l)*1.29) var(--l) stretch;pointer-events:none}
- #stage.large .mrg+.mrg{left:auto;right:calc(var(--ox) - var(--l)*.82);transform:scaleX(-1)}
+ #stage.large .mrg{--l:calc(34px*var(--z,1));display:block;position:absolute;z-index:1;top:calc(-4px*var(--z,1));bottom:calc(-8px*var(--z,1));width:var(--l);left:calc(var(--ox) - var(--l)*.97);box-sizing:border-box;border:0 solid #0000;border-image:url(assets/chibi/ui_rouleau.webp) 124 0 124 96/calc(var(--l)*1.29) 0 calc(var(--l)*1.29) var(--l) stretch;pointer-events:none}
+ #stage.large .mrg+.mrg{left:auto;right:calc(var(--ox) - var(--l)*.97);transform:scaleX(-1)}
  /* ombre portée de chaque baguette, et marge qui s'éteint vers le bord */
  #stage.large .mrg::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:60%;width:var(--ox);background:linear-gradient(270deg,#07090ccc,#07090c8c 30%,#07090ce6)}
- #stage.large .mrg::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:82%;width:calc(20px*var(--z,1));background:linear-gradient(90deg,#07090ca6,#07090c00)}
+ #stage.large .mrg::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:97%;width:calc(20px*var(--z,1));background:linear-gradient(90deg,#07090ca6,#07090c00)}
 }
 /* annonce de boss : sous la barre du haut, le terrain reste visible */
 @media(min-width:1000px) and (min-height:621px){#ban.boss:not(.p2){top:12px}#ban.boss:not(.p2) b{font-size:31px;padding:9px 84px}#ban.boss:not(.p2) img{display:none}
  :root #sheet .precombat .tm button[data-eq=hydromancien] small{font-size:12px;letter-spacing:-.05em;white-space:nowrap}}
 @media(min-width:1000px) and (max-width:1150px) and (min-height:621px){#ban.boss:not(.p2){top:58px}}
+/* Écrans denses : une seule chose à voir d'abord, sur PC (specs/ecrans-denses.md). */
+@media(min-width:1000px) and (min-height:621px){
+ /* quêtes : la récompense au bout de la barre, le titre d'abord */
+ #hub.quetes .faits .qv.pret .qt{bottom:58px}#hub.quetes .jour .qv.pret .qt{right:190px}#hub.quetes .qv.pret .btn{top:auto;bottom:8px;right:10px}
+ #hub.quetes .faits .qv.pret .btn{left:10px;right:10px;width:auto;min-height:44px;padding-block:0}#hub.quetes .faits .qv.pret small{display:none}#hub.quetes .faits .qv.pret .qt .bar{margin-top:5px!important}
+ /* choix de cartes : rareté ordinaire discrète, Yin et Yang en pastille, effets à la même hauteur */
+ #dlg.cds .cd .rt{padding:4px 4px 3px}#dlg.cds .cd.c .rt{background:#2b2a25;color:#cfc6b0;font-size:14px;font-weight:600;line-height:16px}
+ #dlg.cds .cd .yy{align-self:flex-start;padding:1px 11px 1px 3px;border-radius:14px}#dlg.cds .cd .yy img{width:24px;height:24px;margin:0}#dlg.cds .cd .yy small{margin-left:8px}
+ #dlg.cds .cd .tx em{font-size:20px;margin-top:2px}#dlg.cds .cd:is(.c,.r) .tx em{color:#3b2c16}#dlg.cds .cd .fx{min-height:46px;box-sizing:border-box}
+ #dlg.cds .cd .tys,#dlg.cds .cd .yy{min-height:28px;box-sizing:border-box}#dlg.cds .cd .tx:not(:has(.tys)) em{margin-top:37px}#dlg.cds .cd .tx:not(:has(.yy)) em{margin-top:37px}#dlg.cds .cd .tx:not(:has(.tys)):not(:has(.yy)) em{margin-top:72px}
+ /* fiche de niveau : places numérotées comme les touches du combat, état « Équipé » écrit */
+ #sheet .precombat .tm{counter-reset:pl}#sheet .precombat .tm button{position:relative;counter-increment:pl}#sheet .precombat .tm button::before{content:counter(pl);position:absolute;z-index:2;top:4px;left:5px;display:grid;place-items:center;width:20px;height:20px;border:1px solid #d8ad62;border-radius:50%;background:#0a1318e0;color:#ffe3a8;font:800 14px/1 "Alegreya Sans",sans-serif}
+ #sheet .precombat .p1-options button.pris>:is(svg,img){opacity:.55}#sheet .precombat .p1-options button.pris::after{content:"Équipé";top:3px;right:3px;padding:2px 6px;border-radius:2px;background:#2f6a45;color:#fff3dc;font:700 12.5px/1 "Alegreya Sans",sans-serif}:root #sheet .precombat .p1-options button.pris{border-color:#5fa274}
+ /* fiche d'un disciple au rang 3 : le ciblage a un titre, son explication à côté du choix */
+ #foot #tw:not(:has(.fie)) .doc.fiv{flex:0 0 268px;width:268px;grid-template-columns:118px 1fr;grid-template-rows:20px repeat(3,29px);column-gap:12px}#foot #tw:not(:has(.fie)) .fiv::before{content:"Ciblage";grid-area:1/1/2/3;font:400 18px/1 var(--t);color:#fff3dc}#foot #tw:not(:has(.fie)) .fiv small{grid-area:2/2/5/3;text-align:left;font-size:16px;line-height:1.15;color:#eee2c4}body.gros #foot #tw:not(:has(.fie)) .fiv small{font-size:18px!important}
+}
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -3188,8 +3204,9 @@ function cuireEnfer(i,M){const w=i.width,h=i.height,b=cvs(w,h),x=b.getContext('2
    const s=GX[X]*gy*(.35+q);d[n]=R+s*87;d[n+1]=G_+s*8;d[n+2]=B+s*13}}
  x.putImageData(D,0,0);
  /* le chemin garde une lueur de cendre chaude : on doit toujours le lire */
- if(M){const v=cvs(w>>2,h>>2),y=v.getContext('2d'),k=v.width/M.W;y.lineJoin=y.lineCap='round';y.strokeStyle='#ff9a78';for(const[z,a]of[[70,.3],[60,.4],[48,.5]]){y.globalAlpha=a;y.lineWidth=z*k;y.beginPath();for(const p of M.p)p.forEach(([X,Y],n)=>n?p[n+1]?y.arcTo(X*k,Y*k,p[n+1][0]*k,p[n+1][1]*k,70*k):y.lineTo(X*k,Y*k):y.moveTo(X*k,Y*k));y.stroke()}
-  x.globalCompositeOperation='lighter';x.globalAlpha=.2;x.imageSmoothingQuality='high';x.drawImage(v,0,0,w,h);x.globalCompositeOperation='source-over';x.globalAlpha=1}
+ if(M){const v=cvs(w>>2,h>>2),y=v.getContext('2d'),k=v.width/M.W;y.lineJoin=y.lineCap='round';y.strokeStyle='#8fc9cf';for(const[z,a]of[[70,.3],[60,.4],[48,.5]]){y.globalAlpha=a;y.lineWidth=z*k;y.beginPath();for(const p of M.p)p.forEach(([X,Y],n)=>n?p[n+1]?y.arcTo(X*k,Y*k,p[n+1][0]*k,p[n+1][1]*k,70*k):y.lineTo(X*k,Y*k):y.moveTo(X*k,Y*k));y.stroke()}
+  /* dalles de cendre, plus neutres : les ennemis rouges s'en détachent */
+  x.globalCompositeOperation='saturation';x.globalAlpha=1;x.imageSmoothingQuality='high';const gr=cvs(v.width,v.height),q=gr.getContext('2d');q.drawImage(v,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#8d8782';q.fillRect(0,0,gr.width,gr.height);x.drawImage(gr,0,0,w,h);x.globalCompositeOperation='lighter';x.globalAlpha=.5;x.imageSmoothingQuality='high';x.drawImage(v,0,0,w,h);x.globalCompositeOperation='source-over';x.globalAlpha=1}
  return b}
 /* contour : seuls les points vides collés au corps changent, le dessin reste intact */
 function contourEnfer(a,A,w,h){for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const j=Y*w+X;if(A[j]||!(X&&A[j-1]||X<w-1&&A[j+1]||Y&&A[j-w]||Y<h-1&&A[j+w]))continue;a[j*4]=255;a[j*4+1]=218;a[j*4+2]=190;a[j*4+3]=205}}
