@@ -1824,6 +1824,32 @@ body.gros .tch .tl{font-size:20px}body.gros .tch .tdit{font-size:19px}
  /* prochaine vague : peu de sortes d'ennemis, dessins plus grands */
  :root #act #nx:not(:has(>i:nth-child(4))):not(:has(>i>u))>i>:is(svg.spriteUi,img):first-child{width:40px;height:40px}:root #act #nx:not(:has(>i:nth-child(4))):not(:has(>i>u))>i{font-size:20px}
 }
+/* Méridiens allégés et part de chaque disciple en fin de combat, sur PC (specs/meridiens-et-fin.md). */
+.part{display:none}
+#sheet .fin .gf.enf{display:block;text-align:center}
+@media(min-width:1000px) and (min-height:621px){
+ /* seul le prochain rang est une case ; les autres sont de simples lignes */
+ #hub.meridiens .mer.explicit>section{background:linear-gradient(#0c181ff5,#0c181fe0);border-color:#a07a3c80}
+ #hub.meridiens .mrow.ok,#hub.meridiens .mrow.locked{background:#14222800;border-color:#0000;border-bottom-color:#ffffff14;box-shadow:none}
+ #hub.meridiens .mrow.ok .mname{color:#fff3dc}#hub.meridiens .mrow.ok .meffect{color:#dfe9df}#hub.meridiens .mrow.ok .mcost{opacity:.55}
+ #hub.meridiens .mrow.locked .mname{color:#b9beb6}#hub.meridiens .mrow.locked .meffect{color:#a3aba6}#hub.meridiens .mrow.locked .mrank{background:none;border-color:#6a6a5c;color:#b9beb6}#hub.meridiens .mrow.locked :is(.mstate,.mcost){color:#a3aba6}
+ #hub.meridiens .mrow .mstate{font-weight:600;font-size:13px}
+ #hub.meridiens .mrow.nx{background:linear-gradient(90deg,#4a3115,#2b1d10)!important;background-color:#3a2814!important;border-color:#d1a458;box-shadow:0 3px 10px #0008}
+ #hub.meridiens .mrow.nx .mrank{border-color:var(--k);box-shadow:0 0 0 1px var(--k)}
+ #hub.meridiens .mrow.nx.manque{background:#2a2118!important;border-color:#8a6c42;box-shadow:none}
+ #hub.meridiens .mrow:is(.ok,.locked):hover:not(.on){background:#1b2c33;border-color:#e2bf7480}
+ .fin .part{display:block;margin-top:8px}.fin .part h3{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #a07a3c66;font:400 20px/1.1 var(--t);color:#3b2314;text-align:left}
+ .fin .part ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.fin .part li{display:grid;grid-template-columns:30px minmax(0,168px) minmax(0,1fr) 92px;align-items:center;gap:10px;height:30px;text-align:left;font:600 16px/1 "Alegreya Sans",sans-serif;color:#2a1a10}
+ :root #sheet .fin .part li svg.spriteUi,:root #sheet .fin .part li img{width:30px;height:30px;object-fit:contain}
+ .fin .part li b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fin .part li span{text-align:right;white-space:nowrap}
+ .fin .part li i{height:10px;border:1px solid #8a6534;background:linear-gradient(90deg,#a3231b,#e28a3a) 0 0/var(--v) 100% no-repeat,#17262e}
+}
+/* fiche de niveau en texte agrandi : les noms, les vies et les serments grandissent aussi */
+@media(min-width:900px) and (min-height:621px){
+ :root body.gros #sheet .precombat .tm button small{font-size:17px!important;letter-spacing:-.01em}:root body.gros #sheet .precombat .en>span::after{font-size:16px;line-height:.95;position:relative;text-shadow:0 1px 2px #000,0 0 4px #000}:root body.gros #sheet .precombat .en>span{justify-content:flex-start;gap:0}:root body.gros #sheet .precombat .en>span :is(svg.spriteUi,img){margin-bottom:-16px}:root body.gros #sheet .precombat .en>span::after{margin-block:auto 0}
+ :root body.gros #sheet .precombat .p1-options button small{font:800 17px/1.1 "Alegreya Sans",sans-serif!important;letter-spacing:-.01em}:root body.gros #sheet .precombat .p1-options button[data-t=hydromancien] small{font-size:14px!important;letter-spacing:-.045em}:root body.gros #sheet .precombat .df button small{font-size:17px!important}
+ :root body.gros #sheet .precombat .ser li>span{font-size:18px!important;line-height:1.1}:root body.gros #sheet .precombat .ser li>b{font-size:17px!important}:root body.gros #sheet .precombat .ult-summary small{font-size:16px!important}
+}
 
 :root{--vh:1vh;--vw:1vw;--vmax:1vmax;--dvh:1dvh}
 html.rot{overflow:hidden;background:#0b1012;touch-action:none}
@@ -4176,13 +4202,17 @@ function champ(w,h){const e=Math.min(2,Math.max(1,devicePixelRatio||1)*(FINPC.ma
  pose_(cv,'source-over',1);pose_($('cl'),'multiply',1);pose_($('cg').firstElementChild,'screen',+getComputedStyle($('cg')).opacity);
  return v}
 const FINPC=matchMedia('(min-width:1000px) and (min-height:621px)');
+/* part de chaque disciple posé : autant de lignes que la place le permet, rien si l'écran est déjà plein */
+function partDegats(r,dt){const L=G.to.filter(t=>t.dd>0).sort((a,b)=>b.dd-a.dd),tot=L.reduce((a,t)=>a+t.dd,0);if(L.length<2||!tot)return;const s=document.createElement('section');s.className='part';
+ s.innerHTML=`<h3>Dégâts de tes disciples</h3><ul>${L.slice(0,6).map(t=>{const p=t.dd/tot*100;return`<li>${spriteUi(t.k+(t.l<2?'':t.l<3?'_r2':'_r3'+t.b))}<b>${fname(t.k,t.l,t.b)}</b><i style="--v:${(t.dd/L[0].dd*100).toFixed(1)}%"></i><span>${p<1?'moins de 1':Math.round(p)} %</span></li>`}).join('')}</ul>`;r.append(s);
+ const u=s.lastChild;while(u.children.length&&dt.scrollHeight>dt.clientHeight+1)u.lastChild.remove();if(u.children.length<2)s.remove()}
 function finChamp(){const f=SH.querySelector('.fin'),t=f?.querySelector('.top'),c=f?.querySelector('.finContent');if(!t)return;
  if(FINPC.matches){f.classList.add('champ');const d=document.createElement('div');d.className='fch';for(const q of[c.querySelector('.bigst'),c.querySelector('h2'),c.querySelector('.gain')])if(q)d.append(q);t.append(d);
   const g=document.createElement('div'),r=document.createElement('div');g.className=r.className='fco';for(const q of[...c.children])(q.matches('.bil,.mas,.mas~.nt,.gift,.ult-rewards')?r:g).append(q);const b=r.querySelector('.bil');if(b)r.prepend(b);
   if(!g.children.length||!r.children.length)c.classList.add('seule');c.append(g,r);const o=c.querySelector('.opts');if(o){/* les souvenirs, seul choix de la défaite, juste sous le meilleur disciple ; les maîtrises passent en bas */const h=o.previousElementSibling,m=r.querySelector('.mas'),K_=[...new Set(G.man)].filter(k=>CARD[k]&&!'ly'.includes(CARD[k].r)).slice(-2);
    [...o.children].forEach((q,i)=>{const a=CARD[K_[i]],im=q.querySelector('img')?.src;if(!a)return;q.className='sou '+a.r;q.innerHTML=`${im?`<img src="${im}" alt="">`:''}<span><small>${RAR[a.r]}</small><b>${a.n}</b><i>${a.p}${a.m?`<em>${a.m}</em>`:''}</i></span>`});if(b)b.after(h,o);else r.prepend(h,o);if(m){m.classList.add('bas_');c.append(m)}}
   /* le bandeau cède la place qui manque au texte, jusqu'à 150 */
-  const dt=f.querySelector('.finDetail'),fh=t.offsetHeight,x=dt.scrollHeight-dt.clientHeight;if(x>0)f.style.setProperty('--fh',Math.max(150,fh-x-2)+'px')}
+  const dt=f.querySelector('.finDetail'),fh=t.offsetHeight,x=dt.scrollHeight-dt.clientHeight;if(x>0)f.style.setProperty('--fh',Math.max(150,fh-x-2)+'px');else partDegats(r,dt)}
  let v=null;try{v=champ(t.clientWidth,t.clientHeight)}catch(e){}
  const im=t.querySelector('img');if(v){v.className='vue';v.setAttribute('role','img');v.setAttribute('aria-label','Ta défense à la fin du combat');im.replaceWith(v)}}
 /* ---------- Accueil : le temple du monde en cours et l'équipe du joueur (specs/accueil-equipe.md) ---------- */
