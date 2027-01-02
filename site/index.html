@@ -499,23 +499,23 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .nd{z-index:4;--taille:max(104px,calc(8.5*var(--vw)));--d:calc(var(--taille)*var(--porte-scale,1));--contact:#2d2b267d;position:absolute;transform:translate(-50%,-99.48%);width:var(--d);height:var(--d);color:#ffdf8c;font:max(16px,calc(var(--d)*.18))/1 var(--t);text-shadow:0 1px 2px #000}
 .nd.boss{--d:calc(1.4 * var(--taille)*var(--porte-scale,1))}.nd.peint{transform:translate(-50%,-99.61%)}
 .nd.off{opacity:1;color:#f4dfae}.nd>*{position:absolute;pointer-events:none}
-/* Seulement des contacts locaux, relevés sous les deux pieds de chaque PNG/WebP. */
-.nd[data-pays="1"]{--contact:#3a432c88}
-.nd[data-pays="2"]{--contact:#58302a84}
-.nd[data-pays="3"]{--contact:#28394e84}
-.nd[data-pays="4"]{--contact:#3a1c148c}
-.nd[data-pays="n"]{--contact:#38516e86}
-.nd[data-pays="5"]{--contact:#43516e70}
-.nd .socles{inset:auto 0 -2.4%;height:7%;background:radial-gradient(ellipse 12% 45% at 19% 55%,var(--contact) 6%,transparent 100%),radial-gradient(ellipse 12% 45% at 81% 55%,var(--contact) 6%,transparent 100%)}
+/* Ombre portée de chaque porte, cuite par outils/ombres_portes.py : même lumière et même teinte que le décor du monde. Cadre : 155 % x 40 % de la porte, décalé de 8 % et 5 %. */
+.nd[data-pays="1"]{--contact:#26302cb0;--ombre:url(assets/chibi/asc_ombre_1.webp)}
+.nd[data-pays="2"]{--contact:#3e1c2cb0;--ombre:url(assets/chibi/asc_ombre_2.webp)}
+.nd[data-pays="3"]{--contact:#1c2242a0;--ombre:url(assets/chibi/asc_ombre_3.webp)}
+.nd[data-pays="4"]{--contact:#280c0ec0;--ombre:url(assets/chibi/asc_ombre_4.webp)}
+.nd[data-pays="n"]{--contact:#24365ca0;--ombre:url(assets/chibi/asc_ombre_n.webp)}
+.nd[data-pays="5"]{--contact:#42426898;--ombre:url(assets/chibi/asc_ombre_5.webp)}
+.nd .socles{left:-8%;top:94.6%;width:155%;height:40%;background:var(--ombre) 0 0/100% 100% no-repeat}
 .nd .porte{inset:0;width:100%;height:100%}.nd b{left:0;top:37%;width:100%;transform:translateY(-50%);font-weight:400}
 .nd span{top:44%;left:21%;width:58%;display:flex;justify-content:space-evenly}
 .nd span img{width:32%;height:auto;transform-origin:50% 0;animation:balance 2.2s ease-in-out infinite alternate}
 .nd span img+img{animation-delay:-1.3s}.nd span img:last-child{animation-delay:-2.7s}
 @keyframes balance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .nd .drapeau{width:22%;bottom:0;left:91%}
-.nd .socle-drapeau{width:7%;height:2.5%;bottom:-.7%;left:94.7%;transform:translateX(-50%);background:radial-gradient(ellipse,var(--contact),transparent 72%)}
+.nd .socle-drapeau{width:20%;height:7%;bottom:-6.4%;left:94%;transform:skewX(52deg);transform-origin:0 0;background:linear-gradient(90deg,var(--contact) 9%,transparent 12%),radial-gradient(ellipse 30% 42% at 50% 56%,var(--contact),transparent);opacity:.62}
 .nd[data-lv="3-10"] .drapeau,.nd[data-lv="1-10"] .drapeau,.nd[data-lv="3-9"] .drapeau{left:-13%;transform:scaleX(-1)}
-.nd[data-lv="3-10"] .socle-drapeau,.nd[data-lv="1-10"] .socle-drapeau,.nd[data-lv="3-9"] .socle-drapeau{left:5.3%}
+.nd[data-lv="3-10"] .socle-drapeau,.nd[data-lv="1-10"] .socle-drapeau,.nd[data-lv="3-9"] .socle-drapeau{left:6%}
 .nd em{top:100%;left:50%;transform:translateX(-50%);padding:9px 26px;background:none;border:0 solid transparent;border-image:url(assets/chibi/ui_plaque.webp) 26 52 fill / 12px 24px stretch;color:#f6e8ce;font:clamp(16px,calc(1.3*var(--vw)),34px)/1.1 var(--t);text-align:center;white-space:nowrap;opacity:0}
 /* cinq noms décalés pour ne couvrir ni la porte voisine ni la liste des mondes */
 .nd[data-lv="2-9"] em{left:104%!important;top:48%;transform:none!important}
@@ -527,7 +527,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .nd[data-lv="5-10"] em{left:40%!important;transform:translateX(-86%)!important;top:108%}
 .nd:hover em,.nd:focus em,.nd.nx em{opacity:1}.nd.jure b{color:#fff;text-shadow:0 0 4px #ffad21}
 /* Une seule coupe du paysage devant chaque gardien. Les plans restent dans .wi. */
-.sanctuaire{position:absolute;width:33.49%;aspect-ratio:7/6;z-index:1;pointer-events:none}
+.sanctuaire,.bossVivant{position:absolute}.sanctuaire{width:33.49%;aspect-ratio:7/6;z-index:1;pointer-events:none}.bossVivant{z-index:1;pointer-events:none}
 /* porte peinte dans le décor : le bouton ne garde que le numéro, les lanternes, le cadenas et le drapeau */
 .nd.peint .socles{display:none}.nd.peint>.i{left:39%;top:66%;width:22%;height:auto}.nd.peint b{top:49.2%;font-size:.8em}.enfer .nd.peint b{top:51%}.nd.peint[data-lv="4-10"] b{top:46.8%}.enfer .nd.peint[data-lv="4-10"] b{top:47.6%}.nd.peint[data-lv="5-10"] b{top:49.9%}.nd.peint span{top:59%}
 .voyageur{position:absolute;left:0;top:0;width:clamp(48px,calc(4.7*var(--vw)),114px);aspect-ratio:86/92;pointer-events:none;z-index:4}
@@ -583,6 +583,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 
 /* Essai à l'encre (?encre=1) : le coup de pinceau passe sur le décor, sous la liste des mondes et la barre du haut. */
 .encreM{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.encreM .trait{position:absolute;left:-100%;top:-8%;width:300%;height:116%;visibility:hidden;will-change:transform}
+.encre .nd.peint[data-lv="1-10"] b{top:55%;left:-1.2%;font-size:.86em;text-shadow:0 1px 2px #000,0 0 5px #000}
 
 /* Tablettes matérielles Wuxia — 5 matières, 5 variantes physiquement dégradées, aucun effet plaqué.
    À ajouter APRÈS les règles .echelle/.porteEnfer existantes. Aucun texte dans les images. */
@@ -5479,6 +5480,56 @@ addEventListener('resize',()=>requestAnimationFrame(fgAjuste));document.fonts?.r
 function show(k,a,f){quitteMonde();const sc=H1.querySelector('.grid,.wm'),keep2=hub.k==k&&sc?[sc.scrollLeft,sc.scrollTop]:null,entreEcran=H1.hidden||hub.k!==k,deC=H1.hidden&&!!hub.k;hub.k=k;hub.a=a;hub.f=f;H1.hidden=false;H1.className=k=='bestiaire'?'bestiaire disciples':k;H1.innerHTML=SCR[k]();if(k=='monde'){wmap();decorPret()}else if(keep2){const q=H1.querySelector('.grid,.wm');q.scrollLeft=keep2[0];q.scrollTop=keep2[1]}
  attract=true;$('foot').inert=true;if(entreEcran){if(animHub){animHub.cancel();animHub=null}if(typeof H1.animate==='function'&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){const an=H1.animate([{opacity:deC?0:.65},{opacity:1}],{duration:deC?380:180,easing:'ease-out'});animHub=an;an.onfinish=()=>{if(animHub===an)animHub=null}}}apresShow(k)}
 onSave=()=>{if(!H1.hidden&&!SH.classList.contains('open'))show(hub.k||'accueil')};
+/* Boss vivant de la carte à l'encre : une petite toile WebGL posée sur le sanctuaire déforme le dessin selon assets/encre/vie_N.webp (outils/boss_vivants.py).
+ * Une seule toile, pour le boss à l'écran. Rien ne bouge en mode calme ou fluide, ni sans WebGL : le dessin fixe reste dessous. */
+const VIES={1:{cadre:[436,396,572,440],tete:[765,500],gueule:[764,538],lueur:[1,.62,.18]}};
+const VIE_F=`precision highp float;varying vec2 v;uniform sampler2D D,M;uniform vec4 R;uniform vec3 H,C;uniform vec2 K,G;uniform float t,B,J,S,P;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float b(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}
+void main(){vec2 p=R.xy+v*R.zw;vec3 m=texture2D(M,vec2(v.x,v.y*.5)).rgb,q=texture2D(M,vec2(v.x,.5+v.y*.5)).rgb;
+vec2 d=m.g*vec2((p.x-K.x)*.036*B,-13.*B),r=p-K;
+d+=m.r*(H.xy+H.z*vec2(-r.y,r.x));
+d.y+=q.r*10.*J;
+float w=sin(t*.9+p.x*.011)+.5*sin(t*2.3+p.x*.05+p.y*.03);
+d+=m.b*vec2(4.2*w,1.7*sin(t*1.7+p.x*.04)+.8*w);
+vec3 c=texture2D(D,(p-d)/vec2(1120.,960.),-.6).rgb;
+c+=C*q.b*S;
+float f=smoothstep(.38,.78,b(p*vec2(.011,.02)+vec2(-t*.11,t*.03)));c=mix(c,vec3(.93,.90,.85),q.g*f*.8);
+vec2 s=p-G-vec2(-10.*P,46.*P);float l=length(s*vec2(1.,1.25))/(14.+58.*P);
+c=mix(c,vec3(.95,.93,.89),(1.-smoothstep(.25,1.,l))*smoothstep(.12,.5,b(p*.035-vec2(0.,t*.5)))*(1.-P)*step(.001,P)*.85);
+vec2 e=min(v,1.-v)*R.zw;gl_FragColor=vec4(c,1.)*smoothstep(1.,12.,min(e.x,e.y));}`;
+function bossVivant(hote,T,C,signal){
+ const n=Object.keys(VIES).find(n=>ENCRE&&!S.enf&&encres.has('asc_vie_'+n)&&encres.has('asc_sanctuaire_'+n));if(!n)return null;
+ const img=hote.querySelector(`.sanctuaire[data-sanct="${n}"]`),V=VIES[n],[X,Y,W,H]=V.cadre,o=document.createElement('canvas'),g=o.getContext('webgl',{premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});
+ if(!img||!g)return null;
+ const s=SANCT[n].p,m=new Image;let pret=false,u={},t=0,cri=5,large=0;
+ o.className='bossVivant';o.setAttribute('aria-hidden','true');
+ o.style.cssText=`left:${s[0]+X*PXS/10}%;top:${(hautBoss(T,n)+Y*PXS)/(C.h/100)}%;width:${W*PXS/10}%;aspect-ratio:${W}/${H}`;
+ const sh=(k,c)=>{const q=g.createShader(k);g.shaderSource(q,c);g.compileShader(q);return q},pr=g.createProgram();
+ g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));g.attachShader(pr,sh(g.FRAGMENT_SHADER,VIE_F));g.linkProgram(pr);
+ if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;
+ g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);
+ for(const k of 'DMRHCKGtBJSP')u[k]=g.getUniformLocation(pr,k);
+ const tex=(i,e)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,e);for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)};
+ m.src=pic('../encre/vie_'+n);
+ Promise.all([img.decode(),m.decode()]).then(()=>{if(signal.aborted)return;tex(0,img);tex(1,m);g.uniform1i(u.D,0);g.uniform1i(u.M,1);g.uniform4f(u.R,X,Y,W,H);g.uniform2f(u.K,...V.tete);g.uniform2f(u.G,...V.gueule);g.uniform3f(u.C,...V.lueur);o.style.visibility='hidden';img.after(o);pret=true}).catch(()=>{});
+ signal.addEventListener('abort',()=>{g.getExtension('WEBGL_lose_context')?.loseContext();o.remove()},{once:true});
+ o.addEventListener('webglcontextlost',()=>{pret=false;o.remove()});
+ return{n,repos(){if(pret)o.style.visibility='hidden'},
+  /* y0 : haut de la vue, k : pixels par millième de largeur. */
+  anime(dt,y0,k){
+   if(!pret)return;const y=(hautBoss(T,n)+Y*PXS)*k-y0,vu=y<hote.clientHeight&&y+H*PXS*k>0;
+   o.style.visibility=vu?'':'hidden';if(!vu)return;
+   const l=Math.round(W*PXS*k*Math.min(devicePixelRatio||1,1.5));if(l!=large){large=l;o.width=l;o.height=Math.round(l*H/W);g.viewport(0,0,o.width,o.height)}
+   t+=dt;cri-=dt;if(cri<-2.6)cri=6+Math.random()*5;
+   /* souffle : inspiration courte, expiration longue. cri : il rugit 1,1 s, puis un souffle blanc sort de la gueule. */
+   const f=t/4.4%1,B=f<.38?.5-.5*Math.cos(Math.PI*f/.38):.5+.5*Math.cos(Math.PI*(f-.38)/.62),q=-cri,J=q>0?Math.min(1,q/.16)*clamp((1.25-q)/.35,0,1):0;
+   g.uniform1f(u.t,t%600);g.uniform1f(u.B,B+.5*J);g.uniform1f(u.J,J+.10*B);g.uniform1f(u.S,.28+.16*Math.sin(t*1.7)+.45*J);g.uniform1f(u.P,q>.1&&q<2.4?(q-.1)/2.3:0);
+   g.uniform3f(u.H,5*Math.sin(t*.53)+J*1.1*Math.sin(t*47),-4*B-6*J+1.6*Math.sin(t*.8),.022*Math.sin(t*.53+.6)-.03*J);
+   g.drawArrays(g.TRIANGLES,0,3)}}
+}
+
 /* L'ascension, de bas en haut. p : sentier peint, paliers compris ; n : niveaux ; l : lanternes et laves (x, y, rayon) ; c : cascades (x, y, largeur, hauteur). Tout en %. */
 const ASC=[
  {k:'asc_1b',w:1,m:'petales',p:[[51.1,97.2],[53.6,93.7],[56.2,90.1],[58.2,86.0],[59.0,81.7],[59.6,78.5],[53.6,76.0],[50.5,73.1],[46.4,71.8],[42.3,69.9],[39.7,66.2],[35.3,63.2],[40.0,61.2],[43.1,58.2],[47.1,56.9],[51.4,55.9],[54.8,53.2],[59.8,50.5],[54.8,48.0],[51.7,44.9],[47.6,43.6],[43.3,42.6],[39.5,40.5],[34.8,35.3],[39.2,33.6],[42.8,31.2],[47.1,30.1],[51.2,28.6],[54.3,25.4],[57.9,22.5],[55.0,17.6],[52.6,13.9],[50.2,10.3],[47.4,6.9],[44.4,3.7]],n:{"1-1":[59.6,78.5],"1-2":[35.3,63.2],"1-3":[59.8,50.5],"1-4":[34.8,35.3],"1-5":[57.9,22.5]},l:[[96.4,39.0,2.9],[20.1,39.8,2.9],[93.9,35.8,2.6],[57.2,66.2,2.6],[19.9,74.2,2.5],[21.7,58.8,2.5],[29.5,57.8,2.4],[95.0,27.8,2.4],[91.2,15.1,2.4],[27.9,82.2,2.4],[91.0,51.8,2.4],[26.4,61.5,2.3],[97.6,51.8,2.3],[26.1,41.3,2.3],[82.4,39.0,2.3],[12.9,64.5,2.3]],c:[[60.3,33.7,3.4,5],[80.5,69.8,5.5,7],[69.2,13.2,2.6,7]]},
@@ -5493,15 +5544,15 @@ const ASC=[
  {k:'asc_5',w:5,m:'or',p:[[87.8,87.7],[83.7,80.9],[78.9,75.5],[74.6,70.6],[68.2,73.4],[62.2,71.3],[56.2,67.0],[53.8,62.1],[57.9,53.6],[50.2,54.3],[45.5,51.1],[40.1,47.9],[37.3,45.7],[40.0,41.7],[46.7,41.7],[53.8,39.4],[57.4,36.2],[61.6,31.9],[52.6,31.9],[46.7,29.8],[41.4,26.6],[43.7,23.4],[50.4,22.3]],n:{"5-6":[74.6,70.6],"5-7":[57.9,53.6],"5-8":[40.0,41.7],"5-9":[61.6,31.9],"5-10":[50.4,22.3]},l:[[86.5,51.3,4.5],[97.6,51.9,4.0],[98.2,43.9,3.8],[70.0,24.5,3.3],[83.2,19.8,3.1],[39.3,20.4,3.1],[32.1,30.5,3.0],[30.2,45.7,2.7],[81.1,54.6,2.6],[69.2,34.9,2.6],[92.5,82.6,2.6],[80.5,30.6,2.5],[67.8,27.2,2.5],[87.3,79.0,2.5],[29.5,39.9,2.4],[38.8,26.5,2.4]],c:[[25.0,49.4,5.0,16.6],[36.6,65.5,4.8,10.6],[73.4,29.8,3.3,11.7],[71.4,40.9,3.1,11.7]]}
 ];
 /* chaque tableau descend de 15 % sur celui du dessous (bas fondu par outils/ascension.py) */
-const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_1_enfer", "asc_1b", "asc_1b_enfer", "asc_2", "asc_2_enfer", "asc_2b", "asc_2b_enfer", "asc_3", "asc_3_enfer", "asc_3b", "asc_3b_enfer", "asc_4", "asc_4_enfer", "asc_4b", "asc_4b_enfer", "asc_5", "asc_5_enfer", "asc_banniere", "asc_banniere_enfer", "asc_lanterne_allumee", "asc_lanterne_allumee_enfer", "asc_lanterne_eteinte", "asc_n", "asc_n_enfer", "asc_porte_1", "asc_porte_1_enfer", "asc_porte_1_fermee", "asc_porte_1_fermee_enfer", "asc_porte_2", "asc_porte_2_enfer", "asc_porte_2_fermee", "asc_porte_2_fermee_enfer", "asc_porte_3", "asc_porte_3_enfer", "asc_porte_3_fermee", "asc_porte_3_fermee_enfer", "asc_porte_4", "asc_porte_4_enfer", "asc_porte_4_fermee", "asc_porte_4_fermee_enfer", "asc_porte_5", "asc_porte_5_enfer", "asc_porte_5_fermee", "asc_porte_5_fermee_enfer", "asc_porte_n", "asc_porte_n_enfer", "asc_porte_n_fermee", "asc_porte_n_fermee_enfer", "asc_sanctuaire_1", "asc_sanctuaire_1_enfer", "asc_sanctuaire_2", "asc_sanctuaire_2_enfer", "asc_sanctuaire_3", "asc_sanctuaire_3_enfer", "asc_sanctuaire_4", "asc_sanctuaire_4_enfer", "asc_sanctuaire_5", "asc_sanctuaire_5_enfer", "asc_tablette_fermee", "ciel_carte", "ciel_diablotin", "ciel_dragon", "ciel_faucon", "ciel_grue", "ciel_hirondelle", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_1_enfer", "ciel_nuage_2", "ciel_nuage_2_enfer", "ciel_nuage_3", "ciel_nuage_3_enfer", "ciel_nuage_4", "ciel_nuage_4_enfer"]),scoreMonde=id=>S.enf?stars(id,3):Math.max(stars(id,0),stars(id,1),stars(id,2));
+const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_1_enfer", "asc_1b", "asc_1b_enfer", "asc_2", "asc_2_enfer", "asc_2b", "asc_2b_enfer", "asc_3", "asc_3_enfer", "asc_3b", "asc_3b_enfer", "asc_4", "asc_4_enfer", "asc_4b", "asc_4b_enfer", "asc_5", "asc_5_enfer", "asc_banniere", "asc_banniere_enfer", "asc_lanterne_allumee", "asc_lanterne_allumee_enfer", "asc_lanterne_eteinte", "asc_n", "asc_n_enfer", "asc_ombre_1", "asc_ombre_2", "asc_ombre_3", "asc_ombre_4", "asc_ombre_5", "asc_ombre_n", "asc_porte_1", "asc_porte_1_enfer", "asc_porte_1_fermee", "asc_porte_1_fermee_enfer", "asc_porte_2", "asc_porte_2_enfer", "asc_porte_2_fermee", "asc_porte_2_fermee_enfer", "asc_porte_3", "asc_porte_3_enfer", "asc_porte_3_fermee", "asc_porte_3_fermee_enfer", "asc_porte_4", "asc_porte_4_enfer", "asc_porte_4_fermee", "asc_porte_4_fermee_enfer", "asc_porte_5", "asc_porte_5_enfer", "asc_porte_5_fermee", "asc_porte_5_fermee_enfer", "asc_porte_n", "asc_porte_n_enfer", "asc_porte_n_fermee", "asc_porte_n_fermee_enfer", "asc_sanctuaire_1", "asc_sanctuaire_1_enfer", "asc_sanctuaire_2", "asc_sanctuaire_2_enfer", "asc_sanctuaire_3", "asc_sanctuaire_3_enfer", "asc_sanctuaire_4", "asc_sanctuaire_4_enfer", "asc_sanctuaire_5", "asc_sanctuaire_5_enfer", "asc_tablette_fermee", "ciel_carte", "ciel_diablotin", "ciel_dragon", "ciel_faucon", "ciel_grue", "ciel_hirondelle", "ciel_lanterne", "ciel_nuage_1", "ciel_nuage_1_enfer", "ciel_nuage_2", "ciel_nuage_2_enfer", "ciel_nuage_3", "ciel_nuage_3_enfer", "ciel_nuage_4", "ciel_nuage_4_enfer"]),scoreMonde=id=>S.enf?stars(id,3):Math.max(stars(id,0),stars(id,1),stars(id,2));
 /* mode Enfer : images cuites d'avance par outils/enfer.py */
 /* chaque montagne compte ses propres lanternes */
 const lanternesM=()=>IDS.reduce((n,i)=>n+(S.enf?stars(i,3):stars(i,0)+stars(i,1)+stars(i,2)),0);
 /* Essai de la carte à l'encre (specs/carte-encre.md) : seulement avec ?encre=1, hors Enfer. */
-const ENCRE=new URLSearchParams(location.search).get('encre')==='1',encres=new Set(["asc_1", "asc_1b", "asc_2b", "asc_nuage_1", "asc_nuage_2", "asc_nuage_3", "asc_nuage_4", "asc_sanctuaire_1"]);
+const ENCRE=new URLSearchParams(location.search).get('encre')==='1',encres=new Set(["asc_1", "asc_1b", "asc_2b", "asc_nuage_1", "asc_nuage_2", "asc_nuage_3", "asc_nuage_4", "asc_sanctuaire_1", "asc_vie_1"]);
 const picM=k=>ENCRE&&!S.enf&&encres.has(k)?pic('../encre/'+k.slice(4)):pic(S.enf&&artMonde.has(k+'_enfer')?k+'_enfer':k),ouvreM=id=>S.enf?enferOuvert(id):openLv(id),suiteM=()=>S.enf?IDS.find(k=>enferOuvert(k)&&!stars(k,3))||IDS.findLast(enferOuvert)||nextLv():nextLv();
 let ascension=null,avantMonde,marcheMonde,arriveeMonde=true;
-function quitteMonde(){H1.classList.remove('enfer');if(ascension){ascension.ctrl.abort();ascension=null}}
+function quitteMonde(){H1.classList.remove('enfer','encre');if(ascension){ascension.ctrl.abort();ascension=null}}
 function departMonde(){avantMonde=nextLv();quitteMonde()}
 function retourMonde(id){marcheMonde={id,de:IDS[IDS.indexOf(id)-1],ouvre:id.endsWith('-1')&&avantMonde==cur.id}}
 function ficheMonde(id){if(ascension?.film)ascension.fiche=id;else sheet(id)}
@@ -5669,10 +5720,11 @@ function wmap(){
  const vols=w.querySelector('.oiseaux'),bancs=[...w.querySelectorAll('.banc')],boutons=[...nav.querySelectorAll('button')],cadre=nav.querySelector('.cadreMonde'),noms=[...H1.querySelectorAll('.nomsMonde>span')],acteur=w.querySelector('.voyageur');
  const choisirFaune=fauneMonde(a,vols);
  const cible=C.pos[id],depart=C.pos[pas?.de]||cible,prochain=C.pos[suiteM()];
- H1.classList.toggle('enfer',!!S.enf);
+ H1.classList.toggle('enfer',!!S.enf);H1.classList.toggle('encre',ENCRE&&!S.enf);
  a.x=v.getContext('2d');a.or=prochain.l;
  // Boss encore debout dans ce mode : la lueur de leurs yeux bat doucement, le dessin ne bouge pas.
- a.yeux=Object.keys(SANCT).filter(n=>!scoreMonde(bossDe(n))&&openLv(n+'-1')).map(n=>({w:n,y:hautBoss(T,n),e:SANCT[n][S.enf?'enfer':'yeux'],ferme:!ouvreM(bossDe(n))}));
+ a.vie=bossVivant(w,T,C,ctrl.signal);
+ a.yeux=Object.keys(SANCT).filter(n=>n!=a.vie?.n&&!scoreMonde(bossDe(n))&&openLv(n+'-1')).map(n=>({w:n,y:hautBoss(T,n),e:SANCT[n][S.enf?'enfer':'yeux'],ferme:!ouvreM(bossDe(n))}));
  a.prochain=prochain;
  a.qi=w.querySelector('.nd.nx');
  a.part=Array.from({length:45},(_,i)=>({x:Math.random(),y:Math.random(),z:.5+Math.random(),p:i*2.4}));
@@ -5814,7 +5866,7 @@ function wmap(){
  }
  a.mode=()=>{
   a.fixe=calm||!!OPT.fluide;H1.classList.toggle('immobile',a.fixe);
-  if(a.fixe){fin();a.x.clearRect(0,0,a.large,a.haut);for(const b of bancs)b.style.removeProperty('--derive-y');a.dessineVoyageur?.(0)}
+  if(a.fixe){fin();a.x.clearRect(0,0,a.large,a.haut);for(const b of bancs)b.style.removeProperty('--derive-y');a.dessineVoyageur?.(0);a.vie?.repos()}
  };
  const duree=ouvre?5:pas?1.45:.9;
  a.avance=dt=>{
@@ -5886,6 +5938,7 @@ function mondeFx(dt){
  a.dessineVoyageur?.(t*1000);
  c.clearRect(0,0,W,H);
  const y0=s-H/2,u=clamp(T.length-.5-(s-.09*h)/h,0,T.length-1),i=Math.floor(u),f=clamp((u-i-.5)*h/H+.5,0,1);
+ a.vie?.anime(Math.min(dt,.1),y0,k);
  for(const {w,y,e,ferme} of a.yeux){
   const Y=y*k-y0;if(Y>H||Y+300*k<0)continue;
   c.globalAlpha=(ferme?.35:1)*(.5+.3*Math.sin(t*1.7+ +w));
