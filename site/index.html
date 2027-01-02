@@ -2181,6 +2181,9 @@ body.gros #rencontreVague span,body.gros #rencontreVague p{font-size:15px}
  #act:has(>#rencontreVague:not([hidden])){padding-block:0;gap:3px}
  /* Portrait sur toute la hauteur du volet : c'est lui qu'on reconnaît sur le chemin. */
  #act #rencontreVague{grid-template-columns:var(--por,44px) minmax(0,1fr);grid-template-rows:auto auto;gap:1px 7px;padding:3px 7px 3px 4px}
+ /* En pleine vague, le numéro et le reste à vaincre ne quittent jamais l'écran. */
+ #act:has(>#rencontreVague:not([hidden])):has(>#bGo[hidden]) #nx:has(.encT){display:block;flex:none;height:auto;min-height:0;padding:2px 4px 0}
+ #act:has(>#rencontreVague:not([hidden])):has(>#bGo[hidden]) #nx .enc>:not(.encT){display:none}
  #act:has(>#bGo[hidden]),#act:not(:has(>#bGo:not([hidden]))){--por:68px}
  #act #rencontreVague>.rs{grid-area:1/1/3/2;width:var(--por,44px);height:var(--por,44px);max-height:none}
  #act #rencontreVague header{grid-area:1/2;flex-wrap:nowrap;white-space:nowrap;line-height:18px}
@@ -2222,6 +2225,14 @@ body.gros #rencontreVague span,body.gros #rencontreVague p{font-size:15px}
  #sheet .champ .fin-priorite .ser>li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;align-items:start;gap:2px 7px;padding:4px 8px;border:1px solid #a07a3c66;background:#c9a57020}
  #sheet .champ .fin-priorite .ser>li>i{grid-row:1/3}
  #sheet .champ .fin-priorite .ser>li>b{grid-column:2;justify-self:start}
+ #sheet .champ .serre .avc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 18px}
+ #sheet .champ .serre .avc .vagues-fin{font-size:30px}
+ #sheet .champ .serre .avc>:is(p,.fui){grid-column:1/-1}
+ #sheet .champ .serre .fui li{padding-block:3px}
+ #sheet .champ .serre .fui :is(img,svg.spriteUi){width:36px;height:36px}
+ #sheet .champ .serre:has(.fui) .fuites-bilan{display:none}
+ #sheet .champ .serre{row-gap:8px}
+ #sheet .champ .serre .nt{margin-block:3px}
  #sheet .champ .fco>.bil,#sheet .champ .fco>.part{margin-top:0}
 }
 
@@ -4696,7 +4707,7 @@ function finChamp(){const f=SH.querySelector('.fin'),t=f?.querySelector('.top'),
    if(retire)m0.remove();r.prepend(p0);colonnes();
    /* Si le classement déborde, rendre la place aux maîtrises comme avant. */
    if(cale()>1){p0.remove();if(retire)parent.insertBefore(m0,suivant)}}
-  colonnes();cale()}
+  colonnes();/* encore trop long : vagues et jauge sur une ligne, sans répéter les fuites déjà expliquées */if(cale()>1){c.classList.add('serre');cale()}}
  let v=null;try{v=champ(t.clientWidth,t.clientHeight)}catch(e){}
  const im=t.querySelector('img');if(v){v.className='vue';v.setAttribute('role','img');v.setAttribute('aria-label','Ta défense à la fin du combat');im.replaceWith(v)}}
 /* ---------- Accueil : le temple du monde en cours et l'équipe du joueur (specs/accueil-equipe.md) ---------- */
@@ -4965,7 +4976,7 @@ const QIJ={smash:['illu_geomancien_r2','50% 10%'],tri:['illu_anneaux_r2','50% 14
 /* m monde, v décalage de la peinture [x,y,largeur], a acteurs [image, x des pieds, y des pieds, taille du corps, retourné], f effets [nom, case, x, y, taille]. Deux versions : du jour, puis haut fait. */
 const QSC={
  kills:[{m:1,v:[-150,-172,700],a:[['arc_attaque',88,128,84],['bandit_marche',330,124,80,1],['bandit_marche',276,131,82,1],['bandit_marche',222,127,82,1]],f:[['impact',2,206,84,62]]},{m:3,v:[-60,-172,700],a:[['epee_attaque',110,122,84],['bandit_marche',312,118,80,1],['bandit_marche',250,124,82,1]],f:[['tranche',2,196,84,84]]}],
- smash:[{m:2,v:[-60,-172,700],a:[['paume_attaque',84,128,86],['bandit_vol',176,78,74],['bandit_vol',318,84,74,1]],f:[['ecrase',2,248,108,130]]},{m:1,v:[-170,-172,700],a:[['paume_r2_attaque',92,122,86],['moine_vol',300,80,80,1]],f:[['ecrase',2,214,104,120]]}],
+ smash:[{m:2,v:[-60,-172,700],a:[['paume_attaque',84,128,86],['bandit_vol',176,78,74],['bandit_vol',318,84,74,1]],f:[['ecrase',2,248,108,130]]},{m:1,v:[-170,-172,700],a:[['paume_r2_attaque',92,122,86],['moine_vol',300,98,72,1]],f:[['ecrase',2,214,108,112]]}],
  tri:[{m:3,v:[-130,-172,700],a:[['epee_attaque',72,130,84],['arc_attaque',140,118,78],['lance_attaque',336,130,86,1],['bandit_vol',232,66,76,1]],f:[['critique',2,226,62,96]]},{m:5,v:[-60,-172,700],a:[['taiji_attaque',88,122,84],['anneaux_attaque',322,122,84,1],['moine_vol',206,88,74]],f:[['evolution',2,206,88,110]]}],
  react:[{m:4,v:[-120,-172,700],a:[['poison_attaque',80,128,84],['pyromancien_attaque',334,128,86,1],['golem_marche',208,128,92,1]],f:[['poison',2,158,104,66],['explosion',2,262,102,70]]},{m:1,v:[-70,-172,700],a:[['poison_r2_attaque',92,122,86],['bandit_marche',262,122,82,1]],f:[['poison',2,250,82,104]]}],
  win:[{m:5,v:[-120,-66,560],a:[['paume_repos',150,132,66],['epee_repos',205,136,68],['arc_repos',258,132,66]]}],
