@@ -4973,7 +4973,7 @@ function sim(o={ult:1}){const sv=attract,a0=cur;attract=true;if(o.lv){setCur(o.l
 
 /* ---------- Écrans hors combat ---------- */
 const H1=$('hub'),hub={k:null},pic=k=>`assets/chibi/${k}.webp`,ico=(k,c='')=>`<img class="i ${c}" src="${pic('ico_'+k)}" alt="">`,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const UI_BANNERS=new Set(["anneaux", "arc", "dagues", "epee", "eventail", "foudroyeur", "geomancien", "guqin", "hydromancien", "ivrogne", "lance", "paume", "poison", "pyromancien", "ruban", "taiji", "talisman", "tambour"]);
+const UI_BANNERS=new Set(["anneaux", "anneaux_r2", "anneaux_r3d", "anneaux_r3o", "arc", "arc_r2", "arc_r3d", "arc_r3o", "dagues", "dagues_r2", "dagues_r3d", "dagues_r3o", "epee", "epee_r2", "epee_r3d", "epee_r3o", "eventail", "eventail_r2", "eventail_r3d", "eventail_r3o", "foudroyeur", "foudroyeur_r2", "foudroyeur_r3d", "foudroyeur_r3o", "geomancien", "geomancien_r2", "geomancien_r3d", "geomancien_r3o", "guqin", "guqin_r2", "guqin_r3d", "guqin_r3o", "hydromancien", "hydromancien_r2", "hydromancien_r3d", "hydromancien_r3o", "ivrogne", "ivrogne_r2", "ivrogne_r3d", "ivrogne_r3o", "lance", "lance_r2", "lance_r3d", "lance_r3o", "paume", "paume_r2", "paume_r3d", "paume_r3o", "poison", "poison_r2", "poison_r3d", "poison_r3o", "pyromancien", "pyromancien_r2", "pyromancien_r3d", "pyromancien_r3o", "ruban", "ruban_r2", "ruban_r3d", "ruban_r3o", "taiji", "taiji_r2", "taiji_r3d", "taiji_r3o", "talisman", "talisman_r2", "talisman_r3d", "talisman_r3o", "tambour", "tambour_r2", "tambour_r3d", "tambour_r3o"]);
 /* Portraits et miniatures UI : une cellule repos exacte, jamais une planche entière. */
 function spriteUi(k,label='',extra='',unknown=false,oldArt=k){
  const n=k+'_repos',p=OPT.pixel&&PXP[n],cls=(extra?' '+extra:'')+(unknown?' spriteUnknown':'');
@@ -5005,7 +5005,7 @@ function uiFaceSprite(cv,k,l,b){
 const HERO_MEDIA='(min-width:1200px) and (min-height:621px) and (pointer:fine)';
 function heroKeyUi(s,f,form,unlocked){
  if(!OPT.pixel||!unlocked)return null;
- if(!f&&UI_BANNERS.has(s))return 'ban_'+s;
+ const kb=f?form:s;if(UI_BANNERS.has(kb))return 'ban_'+kb;
  return ILL.has('illu_'+form)?'illu_'+form:null;
 }
 function heroArtUi(k){
