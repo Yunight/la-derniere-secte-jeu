@@ -2287,7 +2287,14 @@ body.gros #rencontreVague span,body.gros #rencontreVague p{font-size:15px}
 #hub.disciples .evo-voies [data-f="3"]::before{content:"";position:absolute;left:50%;top:-5px;height:5px;border-left:2px solid #cda45c;pointer-events:none}
 /* Lot quatre : mêmes dimensions, nouveaux repères de lecture. */
 @media(min-width:1000px) and (min-height:621px){
- #sheet .champ .serre .avc>.fuite-vague{grid-column:1/-1}
+ /* la dernière fuite se lit sur la ligne des vagues : aucune hauteur en plus */
+ #sheet .champ .avc:has(>.fuite-vague){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 18px}
+ #sheet .champ .avc:has(>.fuite-vague)>*{grid-column:1/-1}
+ #sheet .champ .avc:has(>.fuite-vague)>.vagues-fin{grid-area:1/1}
+ #sheet .champ .avc>.fuite-vague{grid-area:1/2;justify-self:end;margin:0}
+ #sheet .champ .serre .avc:has(>.fuite-vague){grid-template-columns:auto minmax(0,1fr) auto}
+ #sheet .champ .serre .avc>.vagues-jauge{grid-area:1/2}
+ #sheet .champ .serre .avc>.fuite-vague{grid-area:1/3}
 }
 :root #sheet .precombat .tm.remplace [data-s]{box-shadow:inset 0 0 0 2px #ffc65b,0 2px 6px #2a1a1066}
 :root #sheet .precombat .tm.remplace [data-s]:is(:hover,:focus-visible,.vise){box-shadow:inset 0 0 0 3px #fff3c9}
@@ -5704,7 +5711,7 @@ const apv_=()=>`<figure class="apv" aria-hidden="true"><img class="dec" src="${p
 const apvS=()=>`${spriteUi('epee','','a')}<i class="cp"></i>${spriteUi('bandit','','b')}`;
 function apvMaj(k){const a=SH.querySelector('.apv');if(!a)return;if(k=='pixel')a.querySelector('.sc').innerHTML=apvS();for(const q of['num','flash','ips','fluide'])a.classList.toggle(q,!!OPT[q]);a.style.setProperty('--sec',(OPT.shake*5).toFixed(1)+'px')}
 function defaite(a,b,re){const P=x=>Math.floor(x*100),n=cur.n,d=n-G.w,F=Object.entries(G.st.fu||{}).sort((x,y)=>y[1]*(E[y[0]].boss?5:1)-x[1]*(E[x[0]].boss?5:1)).slice(0,2);
-return`<div class="avc"><strong class="vagues-fin">${G.w} vague${G.w===1?'':'s'} sur ${n}</strong><div class="ab vagues-jauge" aria-hidden="true" style="--vagues:${n}">${Array.from({length:n},(_,j)=>`<span${j==G.w?' class="en-cours"':''} style="--rempli:${clamp(a*n-j,0,1)*100}%"></span>`).join('')}${b?`<u style="left:${b*100}%"></u>`:''}</div>${d<=1||b?`<p>${d<=1?`<b>Dernière vague ! Il restait ${re} ennemi${re>1?'s':''}.</b>`:''}${b?P(a)>P(b)?` Record battu, tu étais à ${P(b)} %.`:` Ton record est à ${P(b)} %.`:''}</p>`:''}${Number.isInteger(G.st.vagueFuite)&&G.st.vagueFuite>=1&&G.st.vagueFuite<=Math.min(n,G.w+1)?`<p class="fuite-vague">Dernière fuite à la vague ${G.st.vagueFuite}.</p>`:''}${F.length?`<ul class="fui">${F.map(([k,q])=>`<li>${spriteUi(k)}<span><b>${E[k].n} : ${q} ${q>1?'sont':'est'} passé${E[k].fem?'e':''}${q>1?'s':''}</b>${conseilF(k)}</span></li>`).join('')}</ul>`:''}</div>`}
+return`<div class="avc"><strong class="vagues-fin">${G.w} vague${G.w===1?'':'s'} terminée${G.w===1?'':'s'} sur ${n}</strong><div class="ab vagues-jauge" aria-hidden="true" style="--vagues:${n}">${Array.from({length:n},(_,j)=>`<span${j==G.w?' class="en-cours"':''} style="--rempli:${clamp(a*n-j,0,1)*100}%"></span>`).join('')}${b?`<u style="left:${b*100}%"></u>`:''}</div>${d<=1||b?`<p>${d<=1?`<b>Dernière vague ! Il restait ${re} ennemi${re>1?'s':''}.</b>`:''}${b?P(a)>P(b)?` Record battu, tu étais à ${P(b)} %.`:` Ton record est à ${P(b)} %.`:''}</p>`:''}${Number.isInteger(G.st.vagueFuite)&&G.st.vagueFuite>=1&&G.st.vagueFuite<=Math.min(n,G.w+1)?`<p class="fuite-vague">Dernière fuite à la vague ${G.st.vagueFuite}.</p>`:''}${F.length?`<ul class="fui">${F.map(([k,q])=>`<li>${spriteUi(k)}<span><b>${E[k].n} : ${q} ${q>1?'sont':'est'} passé${E[k].fem?'e':''}${q>1?'s':''}</b>${conseilF(k)}</span></li>`).join('')}</ul>`:''}</div>`}
 function end(win){if(!attract)oubli();const av=avance(),re=Math.max(1,G.q.length+G.en.filter(e=>!e.gone).length);G.ph='over';fermerRencontre();if(win&&!attract)slo=.8;if(attract)return;if(seen==2)S.vu.vol=1;const pk_=cur.id+'.'+cur.dif,b0=cur.m=='camp'&&(S.pr??={})[pk_]||0;if(!win&&cur.m=='camp')S.pr[pk_]=Math.max(b0,av);const o=reward(win),s=G.st,t=cur.m=='tour',i=IDS.indexOf(cur.id),nx=win&&cur.m=='camp'&&(cur.dif<3||enferOuvert(IDS[i+1]))&&IDS[i+1],mem=!win&&cur.m=='camp'?[...new Set(G.man)].filter(k=>CARD[k]&&!'ly'.includes(CARD[k].r)).slice(-2):[];paused=false;
  const g=o.gifts[0],up=o.ma.filter(m=>m[2]>m[1]);for(const x of o.gifts)atGagne(x[1]);for(const x of o.gifts)if(D[x[1]]){S.news[x[1]]=1;if(S.team.length<6)S.team.push(x[1])}save();
  acts={ultimes(){closeSheet();show('techniques')},next(){closeSheet();retourMonde(nx);if(cur.dif==3)S.enf=1;show('monde',nx);ficheMonde(nx)},again(){keep=null;play(cur.o)},map(){if(SH.querySelector('.fin.win')&&nx)retourMonde(nx);toMenu()},mer(){closeSheet();show('meridiens')},m0(){keep=mem[0];play(cur.o)},m1(){keep=mem[1];play(cur.o)}};
