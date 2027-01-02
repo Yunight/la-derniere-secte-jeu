@@ -581,6 +581,9 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .enfer .wi{animation:entreEnfer .9s ease-out}
 @keyframes entreEnfer{from{opacity:0}to{opacity:1}}
 
+/* Essai à l'encre (?encre=1) : le coup de pinceau passe sur le décor, sous la liste des mondes et la barre du haut. */
+.encreM{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.encreM .trait{position:absolute;left:-100%;top:-8%;width:300%;height:116%;visibility:hidden;will-change:transform}
+
 /* Tablettes matérielles Wuxia — 5 matières, 5 variantes physiquement dégradées, aucun effet plaqué.
    À ajouter APRÈS les règles .echelle/.porteEnfer existantes. Aucun texte dans les images. */
 #hub.monde .echelle [data-monde="1"]{--panneau:url(assets/chibi/ui_monde_1.webp)}
@@ -5213,7 +5216,9 @@ const PASM=.85,hautM=n=>1+PASM*(n-1),artMonde=new Set(["asc_1", "asc_1_enfer", "
 /* mode Enfer : images cuites d'avance par outils/enfer.py */
 /* chaque montagne compte ses propres lanternes */
 const lanternesM=()=>IDS.reduce((n,i)=>n+(S.enf?stars(i,3):stars(i,0)+stars(i,1)+stars(i,2)),0);
-const picM=k=>pic(S.enf&&artMonde.has(k+'_enfer')?k+'_enfer':k),ouvreM=id=>S.enf?enferOuvert(id):openLv(id),suiteM=()=>S.enf?IDS.find(k=>enferOuvert(k)&&!stars(k,3))||IDS.findLast(enferOuvert)||nextLv():nextLv();
+/* Essai de la carte à l'encre (specs/carte-encre.md) : seulement avec ?encre=1, hors Enfer. */
+const ENCRE=new URLSearchParams(location.search).get('encre')==='1',encres=new Set(["asc_1", "asc_1b", "asc_2b", "asc_nuage_1", "asc_nuage_2", "asc_nuage_3", "asc_nuage_4", "asc_sanctuaire_1"]);
+const picM=k=>ENCRE&&!S.enf&&encres.has(k)?pic('../encre/'+k.slice(4)):pic(S.enf&&artMonde.has(k+'_enfer')?k+'_enfer':k),ouvreM=id=>S.enf?enferOuvert(id):openLv(id),suiteM=()=>S.enf?IDS.find(k=>enferOuvert(k)&&!stars(k,3))||IDS.findLast(enferOuvert)||nextLv():nextLv();
 let ascension=null,avantMonde,marcheMonde,arriveeMonde=true;
 function quitteMonde(){H1.classList.remove('enfer');if(ascension){ascension.ctrl.abort();ascension=null}}
 function departMonde(){avantMonde=nextLv();quitteMonde()}
@@ -5335,7 +5340,7 @@ function carteMonde(){
   const haut=((1+s)*PASM+[.05,-.02][i%2])*100/hT,by=haut*C.h/100-l*2.1,bh=l*10*300/700;
   const trous=Object.values(C.pos).filter(p=>p.x>x*10-90&&p.x<(x+l)*10+90&&p.y>by-28&&p.y<by+bh+65).map(p=>`radial-gradient(ellipse clamp(48px,5vw,120px) clamp(30px,3vw,72px) at ${(p.x/10-x)*100/l}% ${(p.y-by)*100/bh-17}%,transparent 42%,#000 100%)`);
   const masque=trous.length?`mask-image:${trous.join(',')};mask-composite:intersect;`:'';
-  return `<div class="banc" data-plan="${plan}" style="${masque}top:${haut}%;left:${x}%;width:${l}%;margin-top:-${l*.21}%;--sens:${i%2?-1:1};--duree:${160/[4,7,10,14][plan]}s">${k?`<img src="${picM(k)}" alt="">`:'<i></i>'}</div>`
+  return `<div class="banc" data-plan="${plan}" style="${masque}top:${haut}%;left:${x}%;width:${l}%;margin-top:-${l*.21}%;--sens:${i%2?-1:1};--duree:${160/[4,7,10,14][plan]}s">${k?`<img src="${picM(s<T.length-3||!ENCRE||S.enf?k:k.replace('ciel_','asc_'))}" alt="">`:'<i></i>'}</div>`
  }).join('');
  const air=[0,1].map(i=>`<div class="vol v${i}" hidden aria-hidden="true"></div>`).join('');
  const echelle=WORLDS.map((w,i)=>{
@@ -5349,7 +5354,7 @@ function carteMonde(){
  const brume=WORLDS.map((w,i)=>{
   const n=i+1,ferme=!openLv(n+'-1'),a=T.findIndex(t=>t.w==n),b=T.filter(t=>t.w==n).length;
   if(!ferme&&ouvre!=n)return '';
-  return `<div class="merCiel${ferme?'':' ouverture'}" style="bottom:${(a&&a*PASM+.1)*100/hT}%;height:${(b*PASM-(a?0:-.1)+(a+b==T.length?.05:0))*100/hT}%"><i>${mer(0)}</i><i>${mer(1)}</i>${ferme?`<div class="cartouche">${ico('cadenas')}<span><b>${w.n}</b>Bats ${lx(WORLDS[i-1].boss)} pour ouvrir ce monde</span></div>`:''}</div>`
+  return `<div class="merCiel${ferme?'':' ouverture'}" style="bottom:${(a&&a*PASM+.1)*100/hT}%;height:${(b*PASM-(a?0:-.1)+(a+b==T.length?.05:0))*100/hT}%"><i>${mer(0)}</i><i>${mer(1)}</i>${ferme?`<div class="cartouche" data-ferme="${n}">${ico('cadenas')}<span><b>${w.n}</b>Bats ${lx(WORLDS[i-1].boss)} pour ouvrir ce monde</span></div>`:''}</div>`
  }).join('');
  const niveaux=IDS.filter(k=>openLv(parseInt(k)+'-1')).sort((a,b)=>C.pos[a].y-C.pos[b].y).map(k=>{
   const {x,y}=C.pos[k],o=ouvreM(k),w=parseInt(k),num=numLv(k),b=!!LV[k].b,s=scoreMonde(k);
@@ -5360,7 +5365,7 @@ function carteMonde(){
  }).join('');
  const lampes=artMonde.has('ciel_lanterne')?[[30,.62],[52,.5],[72,.7],[40,.34],[63,.88],[86,.6]].map(([x,y],i)=>`<span class="lampion" style="left:${x}%;top:${((T.findIndex(t=>t.w==3)<0?1:T.length-1-T.findIndex(t=>t.w==3))*PASM+y)*100/hT}%;width:${2.2+i%3*.5}%;--duree:${34+i*5}s;animation-delay:-${i*9.7}s"><img src="${pic('ciel_lanterne')}" alt=""></span>`).join(''):'';
  return top_(`<span class="nomsMonde">${WORLDS.map(w=>`<span>${w.n}</span>`).join('')}</span>`).replace(ico('lanterne')+starSum(),`<img class="i" src="${picM('asc_lanterne_allumee')}" alt="Lanternes ${S.enf?'d’Enfer':'de la montagne'}">${lanternesM()}`)+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${sanctuaires}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
- <div class="air"><canvas></canvas></div><nav class="echelle" aria-label="Mondes"><i class="cadreMonde" aria-hidden="true"></i>${echelle}</nav>${enferVu()?`<button class="porteEnfer" aria-pressed="${!!S.enf}">${S.enf?'Quitter l’Enfer':'Mode Enfer'}</button>`:''}
+ <div class="air"><canvas></canvas></div>${ENCRE?`<div class="encreM" aria-hidden="true"><img class="trait" src="${pic('../encre/trait')}" alt=""></div>`:''}<nav class="echelle" aria-label="Mondes"><i class="cadreMonde" aria-hidden="true"></i>${echelle}</nav>${enferVu()?`<button class="porteEnfer" aria-pressed="${!!S.enf}">${S.enf?'Quitter l’Enfer':'Mode Enfer'}</button>`:''}
  ${ouvre?`<div class="annonce">${WORLDS[ouvre-1].n}</div><button class="passer">Passer</button>`:''}`
 }
 
@@ -5437,7 +5442,27 @@ function wmap(){
   if(n)marque(n);
   const de=a.scroll/a.k,l=Math.abs(y-de)/(PASM*562.5);
   if(a.fixe||l<.01){centre(y);defile();return}
+  if(n&&pinceau){trait(y,n);return}
   a.vers={de,y,n,t:0,d:n?clamp(.6+.17*l,.65,1.6):.32};nav.classList.add('voyage')
+ }
+ // Coup de pinceau : il couvre le décor, la vue change dessous, il s'en va. Vers le ciel il part de la gauche, vers la terre de la droite.
+ const pinceau=ENCRE?H1.querySelector('.trait'):null;
+ pinceau?.decode().catch(()=>{});
+ async function trait(y,n){
+  if(a.trait){a.trait.y=y;a.trait.n=n;return}
+  const g=a.trait={y,n},s=y*a.k<a.scroll?1:-1,pose=(x,o)=>({transform:`translate3d(${x*s}%,0,0) scaleX(${s})`,...o});
+  nav.classList.add('voyage');
+  const va=(de,vers,duration,easing)=>pinceau.animate([pose(de),pose(vers)],{duration,easing,fill:'forwards'}).finished.catch(()=>{});
+  pinceau.style.visibility='visible';
+  await va(-70,-2.5,430,'cubic-bezier(.3,.1,.35,1)');if(ctrl.signal.aborted)return;
+  centre(g.y);a.trait=null;defile();
+  // L'encre reste posée tant que les dessins du monde choisi ne sont pas prêts, 400 ms au plus.
+  const imgs=[...w.querySelectorAll('.tableau img')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+  await Promise.race([Promise.all(imgs.map(e=>e.decode().catch(()=>{}))),new Promise(f=>setTimeout(f,400))]);
+  if(ctrl.signal.aborted||a.trait)return;
+  nav.classList.remove('voyage');
+  await va(-2.5,2.5,90,'linear');if(a.trait)return;
+  await va(2.5,70,480,'cubic-bezier(.55,0,.8,.6)');if(!a.trait)pinceau.style.visibility=''
  }
  function arrete(){if(a.vers){a.vers=null;nav.classList.remove('voyage');defile()}}
  a.glisse=dt=>{
@@ -5448,7 +5473,7 @@ function wmap(){
   a.scroll=w.scrollTop+a.haut/2;
   const i=clamp(T.length-1-Math.floor((a.scroll-.07*a.h)/a.p),0,T.length-1),n=T[i].w;
   if(i!=a.plan){a.plan=i;vols.style.transform=`translateY(${(T.length-1-i)*PASM*100}%)`}
-  if(!a.vers?.n){if(n!=a.actif){a.actif=n;choisirFaune(n)}marque(n)}
+  if(!a.vers?.n&&!a.trait){if(n!=a.actif){a.actif=n;choisirFaune(n)}marque(n)}
   if(!a.fixe)bancs.forEach((b,j)=>{const dy=a.scroll-a.p*(1+Math.floor(j/2));b.style.visibility=Math.abs(dy)<a.haut*.5+a.h*.35?'':'hidden';b.style.setProperty('--derive-y',`${clamp(dy,-a.h,a.h)*(.025+.025*Number(b.dataset.plan))}px`)})
  }
  // Même taille pour les cinq noms : celle où le plus long tient sur sa tablette, quelle que soit la police.
@@ -5509,9 +5534,11 @@ function wmap(){
  ecoute(nav,'click',e=>{
   const n=+e.target.closest('button')?.dataset.monde;if(!n)return;
   fin();
-  // Le tableau du prochain niveau si c'est son monde, sinon celui du boss. On laisse le toit et la tête sous la barre du haut.
-  const nx=suiteM(),i=parseInt(nx)==n?T.findIndex(t=>t.n[nx]):T.findLastIndex(t=>t.w==n),marge=T[i].g?[0,.07,.07,.16,.13,.02][n]:.07;
-  glisse(((T.length-1-i)*PASM-marge)*562.5+a.haut/(2*a.k),n)
+  // Monde terminé : son niveau 1, posé vers le bas pour voir la suite du chemin. Monde en cours : le niveau où l'on en est. Monde fermé : le rouleau qui dit comment l'ouvrir.
+  const L=IDS.filter(k=>parseInt(k)==n),v=a.haut/a.k;
+  if(!openLv(L[0])){const c=w.querySelector(`[data-ferme="${n}"]`);glisse((c.offsetTop+c.offsetHeight/2+c.offsetParent.offsetTop)/a.k-v*.2,n);return}
+  const k=L.every(scoreMonde)?L[0]:L.find(k=>ouvreM(k)&&!scoreMonde(k))||L.findLast(ouvreM)||L[0];
+  glisse(C.pos[k].y+(k==L[0]?-v*.24:decal(k)),n)
  });
  const bascule=H1.querySelector('.porteEnfer');
  if(bascule)ecoute(bascule,'click',()=>{S.enf=S.enf?0:1;save();show('monde')});
