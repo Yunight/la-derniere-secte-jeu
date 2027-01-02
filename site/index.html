@@ -490,7 +490,6 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
  .echelle [data-monde="5"]::before{background-blend-mode:normal,normal,normal,color,normal}
 }
 .echelle .ferme{color:#d8d0c2}
-.echelle [aria-current=true]::after{content:"";position:absolute;right:5.2%;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);background:#ffd878;border:1px solid #fff3c9;box-shadow:0 0 0 2px #302318;pointer-events:none}
 .echelle [aria-current=true]{color:#fff3d2}
 #hub.monde .echelle button:focus-visible{outline:none}
 #hub.monde .echelle button:focus-visible>span{outline:2px solid #fff3c9;outline-offset:3px;border-radius:4px;box-shadow:0 0 0 4px #091a20}
@@ -520,7 +519,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .nd em{top:100%;left:50%;transform:translateX(-50%);padding:9px 26px;background:none;border:0 solid transparent;border-image:url(assets/chibi/ui_plaque.webp) 26 52 fill / 12px 24px stretch;color:#f6e8ce;font:clamp(16px,calc(1.3*var(--vw)),34px)/1.1 var(--t);text-align:center;white-space:nowrap;opacity:0}
 /* cinq noms décalés pour ne couvrir ni la porte voisine ni la liste des mondes */
 .nd[data-lv="2-9"] em{left:104%!important;top:48%;transform:none!important}
-.nd[data-lv="4-10"] em{left:50%!important;transform:translateX(-64%)!important}
+.nd[data-lv="4-10"] em{left:50%!important;transform:translateX(-61%)!important}
 .nd[data-lv="3-10"] em{left:54%!important;top:134%;transform:translateX(-50%)!important}
 .nd.nx[data-lv="2-9"] em{left:165%!important}.nd.nx[data-lv="3-9"] em{margin-left:16px}.nd.nx[data-lv="5-5"] em{margin-top:14px}
 .nd[data-lv="5-4"] em{left:-3%!important;top:46%;transform:translateX(-100%)!important}
@@ -565,7 +564,7 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 .monde.immobile .vol,.monde.immobile .lampion,.monde.immobile .air canvas{display:none}
 @media(max-height:560px){
  .monde .tb{padding:4px 10px 12px}.monde .tb h1{font-size:21px}.monde .rk span{display:none}
- .echelle{width:100px;left:2px}.echelle button{height:50px;grid-template-columns:22px 56px;place-content:center;font-size:0}.echelle b{display:block;color:#ffe9b0;font:18px/1 var(--t)}.echelle small{font-size:13px;margin:0}.echelle [aria-current=true]::after{right:4%;width:5px;height:5px}
+ .echelle{width:100px;left:2px}.echelle button{height:50px;grid-template-columns:22px 56px;place-content:center;font-size:0}.echelle b{display:block;color:#ffe9b0;font:18px/1 var(--t)}.echelle small{font-size:13px;margin:0}
  .nd{--taille:max(64px,calc(8.5*var(--vw)))}.nd em{font-size:13px;padding:6px 21px}
  .nd.boss em{font-size:12px;padding:7px 14px}
  .cartouche,.annonce{padding:6px 10px}.passer{bottom:5px;right:5px}.porteEnfer{width:100px;left:2px;bottom:6px;height:44px;font-size:15px}
@@ -597,7 +596,22 @@ h1,h2,h3,.big b,#ban b{font-weight:800!important}
 #hub.monde .echelle button{background:var(--panneau) center/100% 100% no-repeat;background-color:transparent;overflow:visible}
 #hub.monde .echelle button::before,#hub.monde .echelle button::after{content:none;display:none;-webkit-mask:none;mask:none;background:none;animation:none}
 #hub.monde .echelle button>span{display:block;position:relative;z-index:2;width:max-content;line-height:1.04;text-shadow:0 1px 3px #160d08,0 1px 1px #000}
-#hub.monde .echelle [aria-current=true]>span::after{content:"";position:absolute;right:-.95em;top:50%;width:.32em;aspect-ratio:1;transform:translateY(-50%) rotate(45deg);background:#ffd878;border:1px solid #fff3c9;box-shadow:0 0 0 2px #302318;pointer-events:none}
+/* Monde affiché : tablette en taille pleine dans un grand cadre doré, les autres en retrait. Le cadre glisse de l'une à l'autre. */
+#hub.monde .echelle button{transform:translateY(calc(var(--ecart,0)*var(--retrait))) scale(.92);opacity:.8}
+#hub.monde .echelle.pret button{transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .35s}
+#hub.monde .pret .cadreMonde{transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+#hub.monde .echelle{--retrait:5px;--moulure:clamp(15px,calc(1.15*var(--vw)),34px);--marge:min(calc(.42*var(--vw)),14px)}
+#hub.monde .echelle button:is(:hover,:focus-visible){opacity:1}
+#hub.monde .echelle [aria-current=true]{transform:none;opacity:1}
+#hub.monde .echelle [aria-current=true]>span{color:#fff6d8}
+#hub.monde .cadreMonde{position:absolute;top:0;left:0;right:0;z-index:-1;pointer-events:none}
+#hub.monde .cadreMonde::before{content:"";position:absolute;inset:calc(var(--marge)*-1);border:0 solid #0000;border-image:url(assets/chibi/ui_cadre_monde.webp) 115 fill/var(--moulure) stretch}
+#hub.monde.immobile :is(.echelle.pret button,.pret .cadreMonde,.nomsMonde.pret>span){transition:none}
+#hub.monde .nomsMonde{display:grid;justify-items:center}
+#hub.monde .nomsMonde>span{grid-area:1/1;opacity:0;transform:translateY(.35em);white-space:nowrap}
+#hub.monde .nomsMonde.pret>span{transition:opacity .22s,transform .4s cubic-bezier(.3,.9,.3,1)}
+#hub.monde .nomsMonde>.vu{opacity:1;transform:none}#hub.monde .nomsMonde.pret>.vu{transition-delay:.14s}
+@media(max-height:560px){#hub.monde .echelle{--retrait:2px;--moulure:13px;--marge:3px}}
 #hub.monde .echelle .ferme>span{color:#d8d0c2}
 #hub.monde .echelle [data-monde="3"]>span{top:.22em}
 #hub.monde .porteEnfer{isolation:isolate;background:url(assets/chibi/ui_mode_enfer.webp) center/100% 100% no-repeat;text-shadow:0 2px 2px #210400,0 0 2px #000;color:#fff4d8;overflow:visible}
@@ -5196,15 +5210,15 @@ function carteMonde(){
    <i class="socles" aria-hidden="true"></i>${k==nx?'<i class="anneau-porte" aria-hidden="true"></i>':''}${b?(o?'':ico('cadenas')):`<img class="porte" src="${picM(porte)}" alt="">`}<b>${num}</b>${o?`<span>${lanternes}</span>`:''}${s?`<i class="socle-drapeau" aria-hidden="true"></i><img class="drapeau" src="${picM('asc_banniere')}" alt="">`:''}<em>${esc(LV[k].n)}${S.enf&&!o?'<small>3 lanternes pour ouvrir</small>':''}</em></button>`
  }).join('');
  const lampes=artMonde.has('ciel_lanterne')?[[30,.62],[52,.5],[72,.7],[40,.34],[63,.88],[86,.6]].map(([x,y],i)=>`<span class="lampion" style="left:${x}%;top:${((T.findIndex(t=>t.w==3)<0?1:T.length-1-T.findIndex(t=>t.w==3))*PASM+y)*100/hT}%;width:${2.2+i%3*.5}%;--duree:${34+i*5}s;animation-delay:-${i*9.7}s"><img src="${pic('ciel_lanterne')}" alt=""></span>`).join(''):'';
- return top_(S.enf?'L’Enfer':'L’Ascension').replace(ico('lanterne')+starSum(),`<img class="i" src="${picM('asc_lanterne_allumee')}" alt="Lanternes ${S.enf?'d’Enfer':'de la montagne'}">${lanternesM()}`)+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${sanctuaires}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
- <div class="air"><canvas></canvas></div><nav class="echelle" aria-label="Mondes">${echelle}</nav>${enferVu()?`<button class="porteEnfer" aria-pressed="${!!S.enf}">${S.enf?'Quitter l’Enfer':'Mode Enfer'}</button>`:''}
+ return top_(`<span class="nomsMonde">${WORLDS.map(w=>`<span>${w.n}</span>`).join('')}</span>`).replace(ico('lanterne')+starSum(),`<img class="i" src="${picM('asc_lanterne_allumee')}" alt="Lanternes ${S.enf?'d’Enfer':'de la montagne'}">${lanternesM()}`)+`<div class="wm" id="wm" tabindex="0" aria-label="Ascension"><div class="wi" style="aspect-ratio:1000/${C.h}"><div class="fonds">${fonds}</div><div class="oiseaux">${air}</div>${nuages}${sanctuaires}${lampes}${brume}${niveaux}<div class="voyageur"><img src="${pic('epee')}" alt=""><canvas hidden aria-hidden="true"></canvas></div></div></div>
+ <div class="air"><canvas></canvas></div><nav class="echelle" aria-label="Mondes"><i class="cadreMonde" aria-hidden="true"></i>${echelle}</nav>${enferVu()?`<button class="porteEnfer" aria-pressed="${!!S.enf}">${S.enf?'Quitter l’Enfer':'Mode Enfer'}</button>`:''}
  ${ouvre?`<div class="annonce">${WORLDS[ouvre-1].n}</div><button class="passer">Passer</button>`:''}`
 }
 
 function wmap(){
  const a=ascension,{T,C,id,pas,ouvre,ctrl}=a,w=$('wm'),v=H1.querySelector('.air canvas'),nav=H1.querySelector('.echelle');
  const ecoute=(el,k,f,capture=false)=>el.addEventListener(k,f,{capture,signal:ctrl.signal});
- const vols=w.querySelector('.oiseaux'),bancs=[...w.querySelectorAll('.banc')],boutons=[...nav.children],acteur=w.querySelector('.voyageur');
+ const vols=w.querySelector('.oiseaux'),bancs=[...w.querySelectorAll('.banc')],boutons=[...nav.querySelectorAll('button')],cadre=nav.querySelector('.cadreMonde'),noms=[...H1.querySelectorAll('.nomsMonde>span')],acteur=w.querySelector('.voyageur');
  const choisirFaune=fauneMonde(a,vols);
  const cible=C.pos[id],depart=C.pos[pas?.de]||cible,prochain=C.pos[suiteM()];
  H1.classList.toggle('enfer',!!S.enf);
@@ -5261,11 +5275,31 @@ function wmap(){
   const tete=hautBoss(T,w)+(SANCT[w].tete-(w==5?0:72))*PXS,d=Math.min(0,tete+v*.42-y);
   return d<-v*.34?0:d
  };
+ // Monde affiché : le cadre glisse jusqu'à sa tablette et son nom remplace l'ancien en haut.
+ function marque(n){
+  if(n==a.marque)return;a.marque=n;
+  boutons.forEach((b,j)=>{b.setAttribute('aria-current',j+1==n?'true':'false');b.style.setProperty('--ecart',Math.sign(n-1-j))});
+  noms.forEach((e,j)=>{e.classList.toggle('vu',j+1==n);e.setAttribute('aria-hidden',j+1!=n)});poseCadre()
+ }
+ function poseCadre(){const b=boutons[a.marque-1];if(b){cadre.style.height=b.offsetHeight+'px';cadre.style.transform=`translateY(${b.offsetTop}px)`}}
+ // Voyage doux vers une hauteur du décor (en millièmes de largeur). n : monde choisi, annoncé dès le départ.
+ function glisse(y,n){
+  const v=a.haut/(2*a.k);y=clamp(y,v,Math.max(v,C.h-v));
+  if(n)marque(n);
+  const de=a.scroll/a.k,l=Math.abs(y-de)/(PASM*562.5);
+  if(a.fixe||l<.01){centre(y);defile();return}
+  a.vers={de,y,n,t:0,d:n?clamp(.6+.17*l,.65,1.6):.32};nav.classList.add('voyage')
+ }
+ function arrete(){if(a.vers){a.vers=null;nav.classList.remove('voyage');defile()}}
+ a.glisse=dt=>{
+  const g=a.vers;g.t=Math.min(g.d,g.t+dt);const q=g.t/g.d;
+  centre(lerp(g.de,g.y,g.n?q*q*q*(q*(q*6-15)+10):1-(1-q)**3));if(q>=1)arrete()
+ };
  function defile(){
   a.scroll=w.scrollTop+a.haut/2;
   const i=clamp(T.length-1-Math.floor((a.scroll-.07*a.h)/a.p),0,T.length-1),n=T[i].w;
   if(i!=a.plan){a.plan=i;vols.style.transform=`translateY(${(T.length-1-i)*PASM*100}%)`}
-  if(n!=a.actif){a.actif=n;choisirFaune(n);boutons.forEach((b,j)=>b.setAttribute('aria-current',j+1==n?'true':'false'))}
+  if(!a.vers?.n){if(n!=a.actif){a.actif=n;choisirFaune(n)}marque(n)}
   if(!a.fixe)bancs.forEach((b,j)=>{const dy=a.scroll-a.p*(1+Math.floor(j/2));b.style.visibility=Math.abs(dy)<a.haut*.5+a.h*.35?'':'hidden';b.style.setProperty('--derive-y',`${clamp(dy,-a.h,a.h)*(.025+.025*Number(b.dataset.plan))}px`)})
  }
  // Même taille pour les cinq noms : celle où le plus long tient sur sa tablette, quelle que soit la police.
@@ -5283,9 +5317,10 @@ function wmap(){
   a.d=a.qi.offsetWidth;
   v.width=Math.min(1280,a.large);v.height=Math.round(v.width*a.haut/a.large);
   a.x.setTransform(v.width/a.large,0,0,v.height/a.haut,0,0);
-  tailleNoms();centre(y||depart.y+decal(pas?.de||id));placeProchain();defile()
+  tailleNoms();poseCadre();centre(y||depart.y+decal(pas?.de||id));placeProchain();defile()
  }
  function fin(){
+  arrete();
   if(!a.film)return;
   a.film=false;centre(cible.y+decal(id));placeProchain();
   H1.classList.remove('grimpe','revele','enRoute');w.querySelector('.fissure')?.classList.remove('fissure');H1.querySelectorAll('.ouverture,.annonce,.passer').forEach(e=>e.remove());
@@ -5311,6 +5346,8 @@ function wmap(){
   }
  };
  tailleMonde();a.mode();
+ // Première pose sans glissement : les transitions ne servent qu'aux changements de monde.
+ setTimeout(()=>{nav.classList.add('pret');noms[0]?.parentNode.classList.add('pret')},150);
  if(a.film){H1.classList.add('grimpe');if(pas)H1.classList.add('enRoute');a.avance(0);defile()}
  ecoute(window,'resize',tailleMonde);ecoute(w,'scroll',defile);
  ecoute(w,'wheel',e=>{
@@ -5325,7 +5362,7 @@ function wmap(){
   fin();
   // Le tableau du prochain niveau si c'est son monde, sinon celui du boss. On laisse le toit et la tête sous la barre du haut.
   const nx=suiteM(),i=parseInt(nx)==n?T.findIndex(t=>t.n[nx]):T.findLastIndex(t=>t.w==n),marge=T[i].g?[0,.07,.07,.16,.13,.02][n]:.07;
-  centre(((T.length-1-i)*PASM-marge)*562.5+a.haut/(2*a.k))
+  glisse(((T.length-1-i)*PASM-marge)*562.5+a.haut/(2*a.k),n)
  });
  const bascule=H1.querySelector('.porteEnfer');
  if(bascule)ecoute(bascule,'click',()=>{S.enf=S.enf?0:1;save();show('monde')});
@@ -5333,7 +5370,7 @@ function wmap(){
   if(!SH.hidden||!$('dlg').hidden||e.altKey||e.ctrlKey||e.metaKey)return;
   const d={ArrowUp:-.22,ArrowDown:.22,PageUp:-.85,PageDown:.85,Home:-Infinity,End:Infinity}[e.key];
   if(d==null)return;
-  e.stopImmediatePropagation();e.preventDefault();fin();w.scrollTop=clamp(w.scrollTop+d*a.haut,0,C.h*a.k)
+  e.stopImmediatePropagation();e.preventDefault();const y=a.vers&&!a.vers.n?a.vers.y:a.scroll/a.k;fin();glisse(y+clamp(d,-99,99)*a.haut/a.k)
  },true);
  let drag=null,bloque=false;
  ecoute(w,'pointerdown',e=>{
@@ -5356,7 +5393,7 @@ function mondeFx(dt){
  const a=ascension;if(!a)return;
  if(a.fixe!=(calm||!!OPT.fluide))a.mode();
  if(a.fixe)return;
- if(a.film)a.avance(dt);
+ if(a.film)a.avance(dt);else if(a.vers)a.glisse(dt);
  const {x:c,large:W,haut:H,k,C,T,scroll:s,p:h}=a,t=a.temps+=dt;
  a.dessineVoyageur?.(t*1000);
  c.clearRect(0,0,W,H);
